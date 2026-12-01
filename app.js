@@ -1,3 +1,14 @@
+// ================= ڕێکخستنی Firebase Cloud Firestore =================
+// لە Firebase Console > Project Settings > Your apps زانیارییەکانی خۆت لێرە دابنێ
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "safeguard-495b8.firebaseapp.com",
+  projectId: "safeguard-495b8",
+  storageBucket: "safeguard-495b8.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
 const LOCAL_API_URL = "http://localhost/copyright_api/check_hash.php";
 const STORAGE_KEY = "safeguard_hashes_v1";
 
@@ -14,12 +25,29 @@ function logTerminal(tag, message, type = "normal") {
   cyberLog.scrollTop = cyberLog.scrollHeight;
 }
 
-logTerminal("BOOT", "SafeGuard Cyber Shield v3.2 initialized.", "info");
+logTerminal("BOOT", "SafeGuard Cyber Shield v3.3 initialized.", "info");
 logTerminal("MATRIX", "Dual-direction code stream active (DOWN + UP).", "normal");
+
+// چالاککردنی پەیوەندی بە Cloud Firestore
+let firestoreDb = null;
+if (typeof firebase !== "undefined" && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    firestoreDb = firebase.firestore();
+    logTerminal("CLOUD", `Connected to Firebase Firestore (${firebaseConfig.projectId}).`, "normal");
+  } catch (err) {
+    logTerminal("CLOUD-ERR", `Firebase init failed: ${err.message}`, "danger");
+  }
+} else {
+  logTerminal("CLOUD-WARN", "Firebase config pending -> running in Local Vault mode.", "warn");
+}
 
 // ================= پاشبنەمای کۆدی جووڵاوی دوو ئاراستە =================
 (function initDualMatrixRain() {
   const matrixCanvas = document.getElementById("matrixCanvas");
+  if (!matrixCanvas) return;
   const mCtx = matrixCanvas.getContext("2d");
 
   const chars = "01アイウエオカキクケコサシスセソタチツテトABCDEF0123456789#$%&*<>/{}[]";
@@ -77,7 +105,7 @@ logTerminal("MATRIX", "Dual-direction code stream active (DOWN + UP).", "normal"
   drawFrame();
 })();
 
-// ================= گۆڕینی نێوان بەشەکان =================
+// ================= گۆڕینی نێوان بەشەکان و کاریگەریی 3D =================
 const tabButtons = document.querySelectorAll(".tab-btn");
 const toolSections = document.querySelectorAll(".tool-section");
 
@@ -106,7 +134,7 @@ document.querySelectorAll(".tilt-card").forEach((card) => {
   });
 });
 
-// ================= بەشی ١: پاراستنی وێنە (pHash Shield) =================
+// ================= بەشی ١: پاراستنی وێنە (pHash + Firestore) =================
 const imageInput = document.getElementById("imageInput");
 const pickImageBtn = document.getElementById("pickImageBtn");
 const uploadBox = document.getElementById("uploadBox");
@@ -124,8 +152,12 @@ pickImageBtn.addEventListener("click", () => imageInput.click());
 
 clearHashesBtn.addEventListener("click", () => {
   localStorage.removeItem(STORAGE_KEY);
-  logTerminal("DB", "Local demo hash registry cleared.", "warn");
-  setStatus("neutral", "داتابەیس پاککرایەوە", "هەموو هاشە تۆمارکراوەکانی دیمۆ سڕانەوە.");
+  logTerminal("VAULT", "Local browser hash cache cleared.", "warn");
+  setStatus(
+    "neutral",
+    "تۆماری ناوخۆیی پاککرایەوە",
+    "تۆماری ناوخۆیی براوسەر سڕایەوە (تۆمارە پارێزراوەکانی داتابەیسی Firestore بە پارێزراوی دەمێننەوە)."
+  );
 });
 
 imageInput.addEventListener("change", (event) => {
@@ -182,7 +214,7 @@ function getHammingDistance(hash1, hash2) {
   return distance;
 }
 
-function checkInBrowserStorage(hash, userId) {
+function checkInBrowserStorage(hash, ownerId) {
   const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
   for (const item of stored) {
@@ -190,32 +222,80 @@ function checkInBrowserStorage(hash, userId) {
     if (dist <= 5) {
       return {
         status: "blocked",
-        message: `ئاگاداری! ئەم وێنەیە پێشتر تۆمار کراوە یان هاوشێوەیە (مەودای هامینگ: ${dist}).`
+        message: `ئاگاداری! ئەم وێنەیە پێشتر بە ناسنامەی (${item.ownerId || "123"}) تۆمار کراوە یان هاوشێوەیە (مەودای هامینگ: ${dist}).`
       };
     }
   }
 
-  stored.push({ hash, userId, createdAt: new Date().toISOString() });
+  stored.push({ hash, ownerId, createdAt: new Date().toISOString() });
   localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
 
   return {
     status: "safe",
-    message: "وێنەکە پشکنینی بۆ کرا و پەنجەمۆرە ٦٤-بتییەکەی بە سەلامەتی تۆمار کرا."
+    message: `وێنەکە پشکنینی بۆ کرا و پەنجەمۆرە ٦٤-بتییەکەی بە ناسنامەی (${ownerId}) تۆمار کرا.`
+  };
+}
+
+async function checkInFirebaseFirestore(hash, ownerId) {
+  const snapshot = await firestoreDb.collection("protected_hashes").get();
+
+  for (const doc of snapshot.docs) {
+    const data = doc.data();
+    if (!data.hash) continue;
+
+    const dist = getHammingDistance(hash, data.hash);
+    if (dist <= 5) {
+      return {
+        status: "blocked",
+        message: `قەدەغەکراو! ئەم وێنەیە پێشتر بە ناوی خاوەن ناسنامەی (${data.ownerId || "نەناسراو"}) لە داتابەیسی ئۆنلاین تۆمار کراوە (جیاوازی هامینگ: ${dist}).`
+      };
+    }
+  }
+
+  await firestoreDb.collection("protected_hashes").add({
+    hash: hash,
+    ownerId: ownerId,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  return {
+    status: "safe",
+    message: `وێنەکە پشکنینی بۆ کرا و پەنجەمۆرەکەی بە ناوی خاوەن ناسنامەی (${ownerId}) لە داتابەیسی ئۆنلاینی Firestore تۆمار کرا.`
   };
 }
 
 async function sendHashToServer(hash) {
-  const userId = userIdInput.value.trim() || "123";
-  setStatus("neutral", "خەریکی سکان...", "بەراوردکردنی پەنجەمۆری بینراوی وێنە لەناو سیستەمدا.");
+  const ownerId = userIdInput.value.trim() || "123";
+  setStatus("neutral", "خەریکی سکان...", "بەراوردکردنی پەنجەمۆری بینراوی وێنە لە تۆماری پاراستندا.");
   logTerminal("pHash", `Generated 64-bit hash: ${hash.slice(0, 18)}...`, "info");
 
+  // ١. ئەگەر Firebase Cloud Firestore بەسترابووەوە
+  if (firestoreDb) {
+    try {
+      logTerminal("FIREBASE", "Querying Firestore protected_hashes collection...", "info");
+      const cloudResult = await checkInFirebaseFirestore(hash, ownerId);
+
+      if (cloudResult.status === "blocked") {
+        setStatus("blocked", "قەدەغەکراو / مافی پارێزراو", cloudResult.message);
+        logTerminal("BLOCK", "Copyright match found in Firestore!", "danger");
+      } else {
+        setStatus("safe", "سەلامەت و تۆمارکراو (Online DB)", cloudResult.message);
+        logTerminal("CLOUD-OK", "Hash registered in Firestore successfully.", "normal");
+      }
+      return;
+    } catch (err) {
+      logTerminal("FB-ERR", `Firestore error (${err.message}) -> switching to local vault.`, "warn");
+    }
+  }
+
+  // ٢. ئەگەر لەسەر localhost بوو و XAMPP کراوە بوو
   const isLocalHost =
     window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 
   if (isLocalHost) {
     const formData = new URLSearchParams();
     formData.append("image_hash", hash);
-    formData.append("user_id", userId);
+    formData.append("user_id", ownerId);
 
     try {
       const response = await fetch(LOCAL_API_URL, {
@@ -226,26 +306,27 @@ async function sendHashToServer(hash) {
       const result = await response.json();
       if (result.status === "blocked") {
         setStatus("blocked", "قەدەغەکراو / کۆپیرایت", result.message);
-        logTerminal("ALERT", "Duplicate/protected image detected via API!", "danger");
+        logTerminal("ALERT", "Duplicate/protected image detected via Local API!", "danger");
         return;
       }
       if (result.status === "safe") {
         setStatus("safe", "سەلامەت و تۆمارکراو", result.message);
-        logTerminal("OK", "Image hash registered cleanly on server.", "normal");
+        logTerminal("OK", "Image hash registered cleanly on local server.", "normal");
         return;
       }
     } catch (_) {
-      logTerminal("NET", "Local XAMPP offline -> switching to Client Vault mode.", "warn");
+      logTerminal("NET", "Local XAMPP offline -> using Browser Hash Vault.", "warn");
     }
   }
 
-  const localResult = checkInBrowserStorage(hash, userId);
+  // ٣. پاشەکەوتکردن لە کۆگای ناوخۆیی براوسەر
+  const localResult = checkInBrowserStorage(hash, ownerId);
   if (localResult.status === "blocked") {
-    setStatus("blocked", "قەدەغەکراو / کۆپیرایت", localResult.message);
-    logTerminal("BLOCK", "Match found in hash vault! Image blocked.", "danger");
+    setStatus("blocked", "قەدەغەکراو / کۆپیرایت (Local Vault)", localResult.message);
+    logTerminal("BLOCK", "Match found in local vault! Image blocked.", "danger");
   } else {
-    setStatus("safe", "سەلامەت و تۆمارکراو", localResult.message);
-    logTerminal("SAFE", "No collision found. Hash saved to vault.", "normal");
+    setStatus("safe", "سەلامەت و تۆمارکراو (Local Vault)", localResult.message);
+    logTerminal("SAFE", "No collision found. Hash saved to local vault.", "normal");
   }
 }
 
@@ -264,7 +345,7 @@ function processImageFile(file) {
   reader.readAsDataURL(file);
 }
 
-// ================= بەشی ٢: پشکنینی لینکی ساختە =================
+// ================= بەشی ٢: هەڵسەنگێنەری مەترسیی لینکی ساختە =================
 const urlInput = document.getElementById("urlInput");
 const analyzeUrlBtn = document.getElementById("analyzeUrlBtn");
 const linkResultBox = document.getElementById("linkResultBox");
@@ -404,7 +485,7 @@ function runUrlAnalysis() {
 
   if (analysis.risk >= 50) {
     linkVerdictBadge.className = "status-pill blocked";
-    linkVerdictBadge.textContent = "مەترسیدار • ئەگەری ساختەبوون زۆر بەرزە";
+    linkVerdictBadge.textContent = "ئاستی مەترسی بەرز • ئەگەری ساختەبوون زۆرە";
     linkVerdictTitle.textContent = "ئاگاداربە! ئەم لینکە مەکەرەوە و زانیاری تێدا مەنووسە";
     riskProgressBar.style.background = "#ff2a5f";
     logTerminal("PHISH", `HIGH RISK (${analysis.risk}%) -> ${analysis.host}`, "danger");
@@ -416,7 +497,7 @@ function runUrlAnalysis() {
     logTerminal("WARN", `SUSPICIOUS (${analysis.risk}%) -> ${analysis.host}`, "warn");
   } else {
     linkVerdictBadge.className = "status-pill safe";
-    linkVerdictBadge.textContent = "سەلامەت • هیچ نیشانەیەکی ساختە نەدۆزرایەوە";
+    linkVerdictBadge.textContent = "مەترسی نزم • نیشانەی ساختە نەدۆزرایەوە";
     linkVerdictTitle.textContent = "پێکهاتەی لینکەکە سروشتی و پارێزراوە";
     riskProgressBar.style.background = "#00ff88";
     logTerminal("SAFE", `CLEAN (${analysis.risk}%) -> ${analysis.host}`, "normal");
@@ -456,12 +537,11 @@ async function loadNsfwModelSafe() {
     return cachedNsfwModel;
   } catch (err) {
     cachedNsfwModel = null;
-    logTerminal("AI-WARN", `External AI model blocked/unavailable (${err.message}). Using Local Skin Engine.`, "warn");
+    logTerminal("AI-WARN", `External AI model unavailable (${err.message}). Using Local Skin Engine.`, "warn");
     return null;
   }
 }
 
-// پشکنینی ناوخۆیی ڕێژەی دەرکەوتنی جەستە و پێست لەسەر Canvas
 function evaluateFrameSkinExposure(context2d, width, height) {
   const { data } = context2d.getImageData(0, 0, width, height);
   let skinPixels = 0;
@@ -613,7 +693,6 @@ async function analyzeVideoFile(file) {
         frameRisk = Math.max(pornScore, hentaiScore, sexyScore * 0.85);
         topLabel = predictions[0]?.className || "Neutral";
       } else {
-        // ئەگەر Brave Shields مۆدێلە دەرەکییەکەی بلۆک کردبوو، بزوێنەری ناوخۆیی کار دەکات
         frameRisk = evaluateFrameSkinExposure(videoCtx, 224, 224);
         topLabel = frameRisk >= 0.55 ? "Explicit/Skin-Exposure" : "Safe";
       }
