@@ -14,10 +14,10 @@ function logTerminal(tag, message, type = "normal") {
   cyberLog.scrollTop = cyberLog.scrollHeight;
 }
 
-logTerminal("BOOT", "SafeGuard Cyber Shield v3.0 initialized.", "info");
+logTerminal("BOOT", "SafeGuard Cyber Shield v3.2 initialized.", "info");
 logTerminal("MATRIX", "Dual-direction code stream active (DOWN + UP).", "normal");
 
-// ================= پاشبنەمای کۆدی جووڵاوی دوو ئاراستە (بۆ خوارەوە و سەرەوە) =================
+// ================= پاشبنەمای کۆدی جووڵاوی دوو ئاراستە =================
 (function initDualMatrixRain() {
   const matrixCanvas = document.getElementById("matrixCanvas");
   const mCtx = matrixCanvas.getContext("2d");
@@ -46,7 +46,6 @@ logTerminal("MATRIX", "Dual-direction code stream active (DOWN + UP).", "normal"
   window.addEventListener("resize", setupMatrix);
 
   function drawFrame() {
-    // شاردنەوەی هێواش بۆ دروستکردنی کلکی کۆدەکان لە هەردوو ئاراستەکەدا
     mCtx.fillStyle = "rgba(2, 6, 11, 0.085)";
     mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
 
@@ -57,27 +56,18 @@ logTerminal("MATRIX", "Dual-direction code stream active (DOWN + UP).", "normal"
       const char = chars[Math.floor(Math.random() * chars.length)];
       const x = i * fontSize;
       const y = drops[i] * fontSize;
-
-      // ستوونە جووتەکان: لە سەرەوە بەرەو خوارەوە (سەوزی نیۆن)
-      // ستوونە تاکەکان: لە خوارەوە بەرەو سەرەوە (شینی سایبەری)
       const isGoingDown = i % 2 === 0;
 
       if (isGoingDown) {
         mCtx.fillStyle = Math.random() > 0.92 ? "#d8ffec" : "#00ff88";
         mCtx.fillText(char, x, y);
         drops[i] += speeds[i];
-
-        if (drops[i] > maxRows && Math.random() > 0.96) {
-          drops[i] = 0;
-        }
+        if (drops[i] > maxRows && Math.random() > 0.96) drops[i] = 0;
       } else {
         mCtx.fillStyle = Math.random() > 0.92 ? "#e0fbff" : "#00e5ff";
         mCtx.fillText(char, x, y);
         drops[i] -= speeds[i];
-
-        if (drops[i] < 0 && Math.random() > 0.96) {
-          drops[i] = maxRows;
-        }
+        if (drops[i] < 0 && Math.random() > 0.96) drops[i] = maxRows;
       }
     }
 
@@ -104,7 +94,6 @@ tabButtons.forEach((btn) => {
   });
 });
 
-// کاریگەریی لاربوونەوەی 3D
 document.querySelectorAll(".tilt-card").forEach((card) => {
   card.addEventListener("mousemove", (e) => {
     const rect = card.getBoundingClientRect();
@@ -438,7 +427,7 @@ function runUrlAnalysis() {
     .join("");
 }
 
-// ================= بەشی ٣: فلتەری ڤیدیۆی نەشیاو (AI NSFW Shield) =================
+// ================= بەشی ٣: فلتەری ڤیدیۆی نەشیاو (AI + Local Skin Engine) =================
 const videoInput = document.getElementById("videoInput");
 const pickVideoBtn = document.getElementById("pickVideoBtn");
 const videoUploadBox = document.getElementById("videoUploadBox");
@@ -449,15 +438,70 @@ const videoRiskText = document.getElementById("videoRiskText");
 const videoProgressBar = document.getElementById("videoProgressBar");
 const videoDetailsText = document.getElementById("videoDetailsText");
 const videoCanvas = document.getElementById("videoFrameCanvas");
-const videoCtx = videoCanvas.getContext("2d");
+const videoCtx = videoCanvas.getContext("2d", { willReadFrequently: true });
 
-let nsfwModelPromise = null;
-function getNsfwModel() {
-  if (!nsfwModelPromise) {
-    logTerminal("AI", "Loading TensorFlow NSFW neural model...", "info");
-    nsfwModelPromise = nsfwjs.load();
+let cachedNsfwModel = null;
+
+async function loadNsfwModelSafe() {
+  if (cachedNsfwModel) return cachedNsfwModel;
+  if (typeof nsfwjs === "undefined") return null;
+
+  try {
+    if (typeof tf !== "undefined" && tf.getBackend() !== "cpu") {
+      await tf.ready();
+    }
+    logTerminal("AI", "Loading neural NSFW classifier...", "info");
+    cachedNsfwModel = await nsfwjs.load();
+    logTerminal("AI", "Neural model loaded successfully.", "normal");
+    return cachedNsfwModel;
+  } catch (err) {
+    cachedNsfwModel = null;
+    logTerminal("AI-WARN", `External AI model blocked/unavailable (${err.message}). Using Local Skin Engine.`, "warn");
+    return null;
   }
-  return nsfwModelPromise;
+}
+
+// پشکنینی ناوخۆیی ڕێژەی دەرکەوتنی جەستە و پێست لەسەر Canvas
+function evaluateFrameSkinExposure(context2d, width, height) {
+  const { data } = context2d.getImageData(0, 0, width, height);
+  let skinPixels = 0;
+  let centerSkinPixels = 0;
+  let totalPixels = 0;
+  let centerTotal = 0;
+
+  const minX = Math.floor(width * 0.2);
+  const maxX = Math.floor(width * 0.8);
+  const minY = Math.floor(height * 0.15);
+  const maxY = Math.floor(height * 0.85);
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const idx = (y * width + x) * 4;
+      const r = data[idx];
+      const g = data[idx + 1];
+      const b = data[idx + 2];
+
+      const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+      const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+
+      const isRgbSkin = r > 95 && g > 40 && b > 20 && r > g && r > b && Math.abs(r - g) > 15;
+      const isYccSkin = cb >= 77 && cb <= 127 && cr >= 133 && cr <= 173;
+      const isSkin = isRgbSkin && isYccSkin;
+
+      totalPixels++;
+      if (isSkin) skinPixels++;
+
+      if (x >= minX && x <= maxX && y >= minY && y <= maxY) {
+        centerTotal++;
+        if (isSkin) centerSkinPixels++;
+      }
+    }
+  }
+
+  const overallRatio = skinPixels / Math.max(totalPixels, 1);
+  const centerRatio = centerSkinPixels / Math.max(centerTotal, 1);
+  const combined = Math.max(overallRatio * 1.35, centerRatio * 1.25);
+  return Math.min(1, combined);
 }
 
 pickVideoBtn.addEventListener("click", () => videoInput.click());
@@ -486,36 +530,39 @@ videoUploadBox.addEventListener("drop", (event) => {
 
 function seekVideoTo(video, seconds) {
   return new Promise((resolve) => {
-    if (Math.abs(video.currentTime - seconds) < 0.02) {
+    const target = Math.min(Math.max(seconds, 0.1), Math.max((video.duration || 1) - 0.1, 0.1));
+    if (Math.abs(video.currentTime - target) < 0.03) {
       resolve();
       return;
     }
+
     const timer = setTimeout(() => {
       video.removeEventListener("seeked", onSeeked);
       resolve();
-    }, 2500);
+    }, 3000);
 
     const onSeeked = () => {
       clearTimeout(timer);
       video.removeEventListener("seeked", onSeeked);
       resolve();
     };
+
     video.addEventListener("seeked", onSeeked);
-    video.currentTime = seconds;
+    video.currentTime = target;
   });
 }
 
 async function analyzeVideoFile(file) {
   videoResultBox.hidden = false;
   videoVerdictBadge.className = "status-pill neutral";
-  videoVerdictBadge.textContent = "خەریکی سکانکردنی AI...";
-  videoVerdictTitle.textContent = "پشکنینی فرەیمەکانی ڤیدیۆ لەناو براوسەر";
-  videoDetailsText.textContent = "تکایە چەند چرکەیەک چاوەڕێ بکە تا فرەیمە سەرەکییەکان شیدەکرێنەوە...";
+  videoVerdictBadge.textContent = "خەریکی سکانکردن...";
+  videoVerdictTitle.textContent = "شیکردنەوەی فرەیمەکانی ڤیدیۆ لەناو براوسەر";
+  videoDetailsText.textContent = "تکایە چەند چرکەیەک چاوەڕێ بکە تا فرەیمەکان دەپشکنرێن...";
   videoRiskText.textContent = "0%";
-  videoProgressBar.style.width = "12%";
+  videoProgressBar.style.width = "10%";
   videoProgressBar.style.background = "#00e5ff";
 
-  logTerminal("VIDEO", `Scanning local video: ${file.name}`, "info");
+  logTerminal("VIDEO", `Scanning local video: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`, "info");
 
   const videoUrl = URL.createObjectURL(file);
   const tempVideo = document.createElement("video");
@@ -523,47 +570,65 @@ async function analyzeVideoFile(file) {
   tempVideo.muted = true;
   tempVideo.playsInline = true;
   tempVideo.preload = "auto";
+  tempVideo.crossOrigin = "anonymous";
 
   try {
     await new Promise((resolve, reject) => {
-      tempVideo.addEventListener("loadedmetadata", resolve, { once: true });
-      tempVideo.addEventListener("error", reject, { once: true });
+      const timeout = setTimeout(() => reject(new Error("کاتی کردنەوەی ڤیدیۆ تەواو بوو (Timeout)")), 10000);
+      tempVideo.addEventListener("loadeddata", () => {
+        clearTimeout(timeout);
+        resolve();
+      }, { once: true });
+      tempVideo.addEventListener("error", () => {
+        clearTimeout(timeout);
+        reject(new Error("فۆرمات یان کۆدێکی ئەم ڤیدیۆیە (وەک H.265/HEVC) لەلایەن براوسەرەوە پشتگیری ناکرێت"));
+      }, { once: true });
+      tempVideo.load();
     });
 
-    if (typeof nsfwjs === "undefined") {
-      throw new Error("NSFWJS CDN unavailable");
-    }
+    const model = await loadNsfwModelSafe();
+    const duration = Math.max(tempVideo.duration || 2, 1);
+    const sampleCount = Math.min(8, Math.max(4, Math.floor(duration)));
 
-    const model = await getNsfwModel();
-    const duration = Math.max(tempVideo.duration || 1, 1);
-    const sampleCount = Math.min(8, Math.max(3, Math.floor(duration)));
     let maxUnsafeScore = 0;
-    let flaggedFrameTime = null;
+    let flaggedFrameTime = "0.0";
     let detectedCategory = "Neutral";
 
     for (let i = 0; i < sampleCount; i++) {
       const targetTime = (duration / (sampleCount + 1)) * (i + 1);
       await seekVideoTo(tempVideo, targetTime);
 
+      videoCtx.clearRect(0, 0, 224, 224);
       videoCtx.drawImage(tempVideo, 0, 0, 224, 224);
-      const predictions = await model.classify(videoCanvas);
 
-      const pornScore = predictions.find((p) => p.className === "Porn")?.probability || 0;
-      const hentaiScore = predictions.find((p) => p.className === "Hentai")?.probability || 0;
-      const sexyScore = predictions.find((p) => p.className === "Sexy")?.probability || 0;
+      let frameRisk = 0;
+      let topLabel = "Neutral";
 
-      const frameRisk = Math.max(pornScore, hentaiScore, sexyScore * 0.75);
+      if (model) {
+        const predictions = await model.classify(videoCanvas);
+        const pornScore = predictions.find((p) => p.className === "Porn")?.probability || 0;
+        const hentaiScore = predictions.find((p) => p.className === "Hentai")?.probability || 0;
+        const sexyScore = predictions.find((p) => p.className === "Sexy")?.probability || 0;
+
+        frameRisk = Math.max(pornScore, hentaiScore, sexyScore * 0.85);
+        topLabel = predictions[0]?.className || "Neutral";
+      } else {
+        // ئەگەر Brave Shields مۆدێلە دەرەکییەکەی بلۆک کردبوو، بزوێنەری ناوخۆیی کار دەکات
+        frameRisk = evaluateFrameSkinExposure(videoCtx, 224, 224);
+        topLabel = frameRisk >= 0.55 ? "Explicit/Skin-Exposure" : "Safe";
+      }
+
       const stepProgress = Math.round(((i + 1) / sampleCount) * 100);
       videoProgressBar.style.width = `${stepProgress}%`;
-      logTerminal("FRAME", `Checked frame ${i + 1}/${sampleCount} @ ${targetTime.toFixed(1)}s -> top: ${predictions[0].className}`, "info");
+      logTerminal("FRAME", `Frame ${i + 1}/${sampleCount} @ ${targetTime.toFixed(1)}s -> ${topLabel} (${Math.round(frameRisk * 100)}%)`, "info");
 
       if (frameRisk > maxUnsafeScore) {
         maxUnsafeScore = frameRisk;
         flaggedFrameTime = targetTime.toFixed(1);
-        detectedCategory = predictions[0].className;
+        detectedCategory = topLabel;
       }
 
-      if (pornScore >= 0.6 || hentaiScore >= 0.6 || sexyScore >= 0.8) {
+      if (frameRisk >= 0.65) {
         break;
       }
     }
@@ -572,7 +637,7 @@ async function analyzeVideoFile(file) {
     videoRiskText.textContent = `${riskPercent}%`;
     videoProgressBar.style.width = `${riskPercent}%`;
 
-    if (riskPercent >= 55) {
+    if (riskPercent >= 50) {
       videoVerdictBadge.className = "status-pill blocked";
       videoVerdictBadge.textContent = "قەدەغەکراو • ناوەرۆکی نەشیاو دۆزرایەوە";
       videoVerdictTitle.textContent = "ئەم ڤیدیۆیە دیمەنی ڕووت یان نەشیاوی تێدایە و بلۆک کرا";
@@ -581,18 +646,20 @@ async function analyzeVideoFile(file) {
       logTerminal("BLOCK", `Explicit content detected at ${flaggedFrameTime}s (${riskPercent}%).`, "danger");
     } else {
       videoVerdictBadge.className = "status-pill safe";
-      videoVerdictBadge.textContent = "سەلامەت • پشکنینی AIـی تێپەڕاند";
+      videoVerdictBadge.textContent = "سەلامەت • پشکنینەکەی تێپەڕاند";
       videoVerdictTitle.textContent = "هیچ دیمەنێکی ڕووت یان نەشیاو نەدۆزرایەوە";
       videoDetailsText.textContent = `${sampleCount} فرەیمی جیاواز لە ڤیدیۆکە پشکنران و ناوەرۆکەکە سەلامەتە.`;
       videoProgressBar.style.background = "#00ff88";
-      logTerminal("SAFE", `Video passed AI moderation (${sampleCount} frames clean).`, "normal");
+      logTerminal("SAFE", `Video passed moderation (${sampleCount} frames clean).`, "normal");
     }
   } catch (err) {
     videoVerdictBadge.className = "status-pill warning";
-    videoVerdictBadge.textContent = "هەڵە لە پشکنین";
-    videoVerdictTitle.textContent = "نەتوانرا پشکنین بۆ ئەم ڤیدیۆیە بکرێت";
-    videoDetailsText.textContent = "دڵنیابە لە بوونی ئینتەرنێت بۆ بارکردنی مۆدێلی AI و فۆرماتی ڤیدیۆکە (MP4/WEBM).";
-    logTerminal("ERR", `Video analysis aborted: ${err.message}`, "danger");
+    videoVerdictBadge.textContent = "هەڵە لە خوێندنەوەی ڤیدیۆ";
+    videoVerdictTitle.textContent = "نەتوانرا ئەم ڤیدیۆیە بکرێتەوە";
+    videoDetailsText.textContent = `هۆکار: ${err.message}`;
+    videoProgressBar.style.width = "100%";
+    videoProgressBar.style.background = "#ffb800";
+    logTerminal("ERR", `Video scan failed: ${err.message}`, "danger");
   } finally {
     URL.revokeObjectURL(videoUrl);
   }
