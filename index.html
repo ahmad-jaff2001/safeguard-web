@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeGuard // Cyber Security & AI Shield</title>
+  <title>SafeGuard // سیستەمی پاراستنی مافی وێنە، فلتەری ڤیدیۆ و پشکنینی لینکی ساختە</title>
+  <meta
+    name="description"
+    content="پلاتفۆرمی کوردی SafeGuard بۆ دروستکردنی پەنجەمۆری بینراوی وێنە (pHash)، فلتەرکردنی زیرەکانەی ڤیدیۆی نەشیاو، و هەڵسەنگاندنی مەترسیی لینکە ساختەکان ڕاستەوخۆ لەناو براوسەردا."
+  />
+  <meta property="og:title" content="SafeGuard — قەڵغانی پاراستنی دیجیتاڵی و زیرەکی دەستکرد" />
+  <meta
+    property="og:description"
+    content="پاراستنی مافی وێنە بە تەکنەلۆژیای pHash، فلتەری AI بۆ ڤیدیۆ، و پشکنینی لینکە فێڵاوییەکان بەبێ ناردنی فایلە تایبەتەکانت بۆ سێرڤەر."
+  />
+  <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -17,7 +27,7 @@
           <span>SG</span>
         </div>
         <div>
-          <h1>SafeGuard <span class="badge-cyber">CYBER v3.2</span></h1>
+          <h1>SafeGuard <span class="badge-cyber">CYBER v3.3</span></h1>
           <p class="mono-sub">
             <span class="pulse-dot"></span>
             SYSTEM ONLINE // قەڵغانی پاراستنی دیجیتاڵی و زیرەکی دەستکرد
@@ -42,25 +52,25 @@
   <main class="container">
     <section class="hero-3d glass-cyber tilt-card">
       <div class="hero-content">
-        <span class="pill-cyber" dir="ltr">&gt;_ ZERO-UPLOAD ARCHITECTURE • 100% LOCAL PRIVACY</span>
+        <span class="pill-cyber" dir="ltr">&gt;_ CLIENT-SIDE PROCESSING • ZERO MEDIA UPLOAD</span>
         <h2>سیستەمی یەکگرتووی سایبەری بۆ پاراستنی وێنە، فلتەری ڤیدیۆ و ڕاوکردنی لینکی ساختە</h2>
         <p>
-          سەرجەم کردارەکانی دروستکردنی پەنجەمۆری ٦٤-بتی وێنە، شیکردنەوەی زیرەکی دەستکردی ڤیدیۆ،
-          و پشکنینی لینکە فێڵاوییەکان ڕاستەوخۆ لەناو ئامێرەکەتدا ئەنجام دەدرێن بێ دەرچوونی هیچ فایلێکی تایبەت.
+          سەرجەم کردارەکانی دروستکردنی پەنجەمۆری ٦٤-بتی وێنە، سکانکردنی فرەیمەکانی ڤیدیۆ بە زیرەکی دەستکرد،
+          و هەڵسەنگاندنی مەترسیی لینکە گوماناوییەکان ڕاستەوخۆ لەناو براوسەرەکەتدا ئەنجام دەدرێن بێ بارکردنی هیچ وێنە و ڤیدیۆیەک بۆ سێرڤەر.
         </p>
 
         <div class="stats-grid">
           <div class="stat-box">
             <strong dir="ltr">64-BIT</strong>
-            <span>پەنجەمۆری pHash</span>
+            <span>پەنجەمۆری بینراوی pHash</span>
           </div>
           <div class="stat-box">
             <strong dir="ltr">0 KB</strong>
-            <span>ناردنی فایلی ئەسڵی</span>
+            <span>ناردنی وێنە و ڤیدیۆ بۆ سێرڤەر</span>
           </div>
           <div class="stat-box">
             <strong dir="ltr">AI + 10X</strong>
-            <span>پێوەری فلتەر و لینک</span>
+            <span>پێوەری فلتەر و مەترسیی لینک</span>
           </div>
         </div>
       </div>
@@ -87,16 +97,16 @@
         <div class="panel-header">
           <div>
             <h3><span class="accent-code">[01]</span> قەڵغانی پاراستنی مافی وێنە (pHash Shield)</h3>
-            <p>وێنەکە دەگۆڕدرێت بۆ کۆدی ژمارەیی ٦٤-بتی و بە مەودای هامینگ دەپشکنرێت بۆ ڕێگریکردن لە بڵاوبوونەوەی دووبارە.</p>
+            <p>وێنەکە لەناو براوسەر دەگۆڕدرێت بۆ کۆدی ٦٤-بتی و لەگەڵ تۆماری پاراستن (Hash Vault) بەراورد دەکرێت.</p>
           </div>
 
           <div class="panel-controls">
-            <div class="user-id-box">
-              <label for="userIdInput" dir="ltr">ID:</label>
+            <div class="user-id-box" title="ناسنامەی خاوەن وێنە بۆ تۆمارکردنی مافی خاوەندارێتی">
+              <label for="userIdInput">ناسنامەی خاوەن وێنە (ID):</label>
               <input type="text" id="userIdInput" value="123" />
             </div>
             <button type="button" id="clearHashesBtn" class="btn-ghost">
-              پاککردنەوەی داتابەیس
+              پاککردنەوەی تۆماری دیمۆ
             </button>
           </div>
         </div>
@@ -119,11 +129,11 @@
           </div>
 
           <div class="sub-panel">
-            <h4>ئەنجامی پشکنینی قەڵغان</h4>
+            <h4>ئەنجامی پشکنینی تۆماری پاراستن (Hash Vault)</h4>
             <div id="statusBadge" class="status-pill neutral">چاوەڕوانی سکان...</div>
             <p id="statusMessage" class="status-text"></p>
 
-            <label for="hashOutput" class="field-label">کۆدی pHash (٦٤ بت):</label>
+            <label for="hashOutput" class="field-label">کۆدی pHash (٦٤ بت) — تۆمارکراو لە کۆگای ناوخۆیی براوسەر:</label>
             <textarea id="hashOutput" rows="3" dir="ltr" readonly placeholder="010101..."></textarea>
           </div>
         </div>
@@ -135,8 +145,8 @@
       <div class="glass-cyber main-panel">
         <div class="panel-header">
           <div>
-            <h3><span class="accent-code">[02]</span> شیکەرەوەی سایبەری لینکی ساختە (Phishing Scanner)</h3>
-            <p>پێش کلیککردن لە هەر لینکێکی گوماناوی، لێرە بیپشکنە بۆ دۆزینەوەی فێڵی دزینی هەژمار و دۆمەینی ساختە.</p>
+            <h3><span class="accent-code">[02]</span> هەڵسەنگێنەری مەترسیی لینکی ساختە (Phishing Risk Analyzer)</h3>
+            <p>شیکردنەوەی پێکهاتەی لینک و دۆمەین بۆ خەمڵاندنی ئاستی مەترسی (Heuristic Analysis) پێش کردنەوەی.</p>
           </div>
         </div>
 
@@ -148,7 +158,7 @@
             placeholder="https://example.com یان لینکە گوماناوییەکە لێرە دابنێ..."
           />
           <button type="button" class="btn-cyber cyan" id="analyzeUrlBtn">
-            سکانکردنی لینک
+            هەڵسەنگاندنی مەترسی
           </button>
         </div>
 
@@ -170,10 +180,10 @@
             <div class="score-header">
               <div>
                 <span id="linkVerdictBadge" class="status-pill neutral">ئەنجام</span>
-                <h4 id="linkVerdictTitle">شیکردنەوەی لینک</h4>
+                <h4 id="linkVerdictTitle">ئەنجامی هەڵسەنگاندنی لینک</h4>
               </div>
               <div class="risk-meter-box">
-                <span class="risk-label">ئاستی مەترسی</span>
+                <span class="risk-label">ڕێژەی مەترسی</span>
                 <strong id="riskScoreText" dir="ltr">0%</strong>
               </div>
             </div>
@@ -246,20 +256,20 @@
     <section class="features-grid">
       <article class="glass-cyber feature-card tilt-card">
         <div class="feat-tag" dir="ltr">MODULE // 01</div>
-        <h4>پاراستنی ١٠٠٪ـی تایبەتمەندی</h4>
-        <p>وێنە و ڤیدیۆ ئەسڵییەکان هەرگیز ئامێرەکەت جێناهێڵن؛ تەنها کۆدی هاش و شیکاری لۆکاڵی ئەنجام دەدرێت.</p>
+        <h4>تایبەتمەندیی ناوخۆیی (Local Privacy)</h4>
+        <p>وێنە و ڤیدیۆ ئەسڵییەکان هەرگیز بارناکرێنە سەر سێرڤەر؛ تەنها کۆدی هاش و شیکاری لەناو براوسەری خۆتدا دەکرێت.</p>
       </article>
 
       <article class="glass-cyber feature-card tilt-card">
         <div class="feat-tag" dir="ltr">MODULE // 02</div>
-        <h4>مەودای هامینگ (Hamming)</h4>
-        <p>ناسینەوەی وێنە تۆمارکراوەکان تەنانەت دوای گۆڕینی قەبارە، ڕووناکی، یان دانانی فلتەر لەلایەن هەڕەشەکارەوە.</p>
+        <h4>خۆڕاگری بەرامبەر دەستکاریی سووک</h4>
+        <p>بە مەودای هامینگ (Hamming Distance) وێنە تۆمارکراوەکان دەناسێتەوە تەنانەت دوای گۆڕینی قەبارە، ڕووناکی، یان فلتەری سووک.</p>
       </article>
 
       <article class="glass-cyber feature-card tilt-card">
         <div class="feat-tag" dir="ltr">MODULE // 03</div>
-        <h4>فلتەری AI و دژە فیشینگ</h4>
-        <p>شیکردنەوەی قووڵی لینکە فێڵاوییەکان و سکانکردنی زیرەکانەی فرەیمەکانی ڤیدیۆ لەناو براوسەردا.</p>
+        <h4>هەڵسەنگاندنی لینک و فلتەری AI</h4>
+        <p>دیاریکردنی ڕێژەی مەترسیی لینکە گوماناوییەکان و سکانکردنی زیرەکانەی فرەیمەکانی ڤیدیۆ لەناو ئامێرەکەتدا.</p>
       </article>
     </section>
   </main>
@@ -267,7 +277,6 @@
   <canvas id="hashCanvas" width="8" height="8" hidden></canvas>
   <canvas id="videoFrameCanvas" width="224" height="224" hidden></canvas>
 
-  <!-- وەشانی جێگیری TFJS 3.21.0 + NSFWJS 2.4.2 -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/nsfwjs@2.4.2/dist/nsfwjs.min.js"></script>
   <script src="app.js"></script>
