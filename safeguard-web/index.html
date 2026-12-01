@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeGuard 3D — سیستەمی پاراستنی وێنە و پشکنینی لینکی ساختە</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ڕووناکی و تۆپە 3Dـیەکانی پاشبنەما بۆ دەرکەوتنی کاریگەریی شووشەیی -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <header class="glass-nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo-3d">
+          <span>SG</span>
+        </div>
+        <div>
+          <h1>SafeGuard <span class="badge-pro">3D Shield</span></h1>
+          <p>قەڵغانی زیرەک بۆ پاراستنی تایبەتمەندی و ئاسایشی دیجیتاڵی</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <button type="button" class="tab-btn active" data-target="imageSection">
+          پاراستنی وێنە (pHash)
+        </button>
+        <button type="button" class="tab-btn" data-target="linkSection">
+          پشکنینی لینکی ساختە
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- بەشی پێشەکی 3D -->
+    <section class="hero-3d glass-card tilt-card">
+      <div class="hero-content">
+        <span class="pill-glow">Client-Side Security • 100% Privacy</span>
+        <h2>سیستەمی یەکگرتووی پاراستنی مافی وێنە و ئاشکراکردنی لینکە ساختەکان</h2>
+        <p>
+          پەنجەمۆری بینراوی وێنەکانت بپارێزە بێ ئەوەی وێنەکە مۆبایل و کۆمپیوتەرەکەت جێبهێڵێت،
+          و پێش کلیککردن لە هەر لینکێک دڵنیابەرەوە لە سەلامەتی و ڕاستەقینەبوونی.
+        </p>
+
+        <div class="stats-3d-row">
+          <div class="stat-glass">
+            <strong>64-Bit</strong>
+            <span>پەنجەمۆری pHash</span>
+          </div>
+          <div class="stat-glass">
+            <strong>0 KB</strong>
+            <span>ناردنی وێنەی ئەسڵی</span>
+          </div>
+          <div class="stat-glass">
+            <strong>10+ پێوەر</strong>
+            <span>شیکردنەوەی لینکی ساختە</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="shield-3d-stage">
+          <div class="shield-ring ring-outer"></div>
+          <div class="shield-ring ring-inner"></div>
+          <div class="shield-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L4 5.5v6.2c0 5.2 3.4 10 8 11.3 4.6-1.3 8-6.1 8-11.3V5.5L12 2z" />
+              <path d="M9 12.2l2.1 2.1 4.2-4.5" />
+            </svg>
+            <span>SAFEGUARD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بەشی یەکەم: پاراستنی مافی وێنە و ڕووبەڕووبوونەوەی هەڕەشە -->
+    <section id="imageSection" class="tool-section active">
+      <div class="glass-card main-panel">
+        <div class="panel-header">
+          <div>
+            <h3>قەڵغانی پاراستنی مافی وێنە (pHash Shield)</h3>
+            <p>وێنەکە لەناو براوسەرەکەتدا دەگۆڕدرێت بۆ کۆدی هاش و تەنها هاشەکە دەپشکنرێت.</p>
+          </div>
+          <div class="user-id-box">
+            <label for="userIdInput">User ID</label>
+            <input type="text" id="userIdInput" value="123" />
+          </div>
+        </div>
+
+        <div class="upload-zone" id="uploadBox">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+          <div class="upload-icon-3d">🖼️</div>
+          <button type="button" class="btn-3d primary" id="pickImageBtn">
+            هەڵبژاردن و پشکنینی وێنە
+          </button>
+          <p class="hint">یان وێنەکە ڕابکێشە بۆ ناو ئەم چوارچێوە شووشەییە (PNG, JPG, WEBP)</p>
+        </div>
+
+        <div class="result-grid" id="previewGrid" hidden>
+          <div class="glass-subcard">
+            <h4>پێشبینینی وێنەی هەڵبژێردراو</h4>
+            <div class="img-frame">
+              <img id="imagePreview" alt="Selected preview" />
+            </div>
+          </div>
+
+          <div class="glass-subcard">
+            <h4>ئەنجامی پشکنینی داتابەیس</h4>
+            <div id="statusBadge" class="status-pill neutral">چاوەڕوانی پشکنین</div>
+            <p id="statusMessage" class="status-text"></p>
+
+            <label for="hashOutput" class="field-label">کۆدی pHash (٦٤ بت):</label>
+            <textarea id="hashOutput" rows="3" readonly placeholder="کۆدی هاش لێرە دەردەکەوێت..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بەشی دووەم: شیکردنەوەی لینکی ساختە (Phishing Link Analyzer) -->
+    <section id="linkSection" class="tool-section">
+      <div class="glass-card main-panel">
+        <div class="panel-header">
+          <div>
+            <h3>پشکنەری زیرەکی لینکی ساختە (Phishing & Scam Detector)</h3>
+            <p>هەر لینکێکی گوماناوی لێرە دابنێ تا پێش کردنەوەی بزانیت ساختەیە یان فەرمی و سەلامەتە.</p>
+          </div>
+        </div>
+
+        <div class="link-input-group">
+          <input
+            type="text"
+            id="urlInput"
+            dir="ltr"
+            placeholder="https://example.com یان لینکە گوماناوییەکە لێرە دابنێ..."
+          />
+          <button type="button" class="btn-3d cyan" id="analyzeUrlBtn">
+            شیکردنەوەی لینک
+          </button>
+        </div>
+
+        <div class="quick-samples">
+          <span>نموونەی تاقیکردنەوە:</span>
+          <button type="button" class="sample-chip safe-chip" data-url="https://www.facebook.com/security">
+            لینکی فەرمی Facebook
+          </button>
+          <button type="button" class="sample-chip danger-chip" data-url="http://faceb00k-security-verify.xyz/login-account">
+            لینکی ساختەی دزینی هەژمار
+          </button>
+          <button type="button" class="sample-chip warn-chip" data-url="https://bit.ly/free-gift-2026">
+            لینکی کورتکراوەی گوماناوی
+          </button>
+        </div>
+
+        <div id="linkResultBox" class="link-result-wrapper" hidden>
+          <div class="glass-subcard score-card">
+            <div class="score-header">
+              <div>
+                <span id="linkVerdictBadge" class="status-pill neutral">ئەنجام</span>
+                <h4 id="linkVerdictTitle">شیکردنەوەی لینک</h4>
+              </div>
+              <div class="risk-meter-box">
+                <span class="risk-label">ڕێژەی مەترسی</span>
+                <strong id="riskScoreText">0%</strong>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div id="riskProgressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+
+            <p id="linkDomainInfo" class="domain-meta" dir="ltr"></p>
+            <ul id="linkFindingsList" class="findings-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- کارتە 3D و شووشەییەکانی تایبەتمەندییە گرنگەکان -->
+    <section class="features-3d-grid">
+      <article class="glass-card feature-card tilt-card">
+        <div class="feat-icon">🛡️</div>
+        <h4>پاراستنی ١٠٠٪ـی تایبەتمەندی</h4>
+        <p>وێنە ئەسڵییەکە هەرگیز ناچێتە سەر سێرڤەر؛ تەنها کۆدی ژمارەیی pHash لەناو ئامێرەکەت دروست دەبێت.</p>
+      </article>
+
+      <article class="glass-card feature-card tilt-card">
+        <div class="feat-icon">🧬</div>
+        <h4>مەودای هامینگ (Hamming Distance)</h4>
+        <p>تەنانەت ئەگەر وێنەکە فلتەر بکرێت یان قەبارەی بگۆڕدرێت، سیستەمەکە دەیناسێتەوە و ڕێگری لێ دەکات.</p>
+      </article>
+
+      <article class="glass-card feature-card tilt-card">
+        <div class="feat-icon">🔗</div>
+        <h4>دژە فیشینگ و لینکی ساختە</h4>
+        <p>ئاشکراکردنی دۆمەینە لاساییکراوەکان (وەک faceb00k)، پرۆتۆکۆڵی ناپارێزراو، و وشە فێڵاوییەکان.</p>
+      </article>
+    </section>
+  </main>
+
+  <canvas id="hashCanvas" width="8" height="8" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
