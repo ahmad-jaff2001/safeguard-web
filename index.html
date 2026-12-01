@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeGuard // سیستەمی پاراستنی مافی وێنە، فلتەری ڤیدیۆ و پشکنینی لینکی ساختە</title>
+  <title>SafeGuard // سیستەمی پاراستنی مافی وێنە، فلتەری ڤیدیۆ و هاوشێوەسازی SDK</title>
   <meta
     name="description"
-    content="پلاتفۆرمی کوردی SafeGuard بۆ دروستکردنی پەنجەمۆری بینراوی وێنە (pHash)، فلتەرکردنی زیرەکانەی ڤیدیۆی نەشیاو، و هەڵسەنگاندنی مەترسیی لینکە ساختەکان ڕاستەوخۆ لەناو براوسەردا."
+    content="پلاتفۆرمی کوردی SafeGuard بۆ پاراستنی مافی وێنە (pHash)، فلتەرکردنی ڤیدیۆی نەشیاو بە AI، شیکردنەوەی لینکی ساختە، و هاوشێوەسازی ڕێگریکردنی پێشوەختە لە سۆشیال میدیا."
   />
-  <meta property="og:title" content="SafeGuard — قەڵغانی پاراستنی دیجیتاڵی و زیرەکی دەستکرد" />
+  <meta property="og:title" content="SafeGuard CYBER v4.0 — قەڵغانی پاراستنی دیجیتاڵی و زیرەکی دەستکرد" />
   <meta
     property="og:description"
-    content="پاراستنی مافی وێنە بە تەکنەلۆژیای pHash، فلتەری AI بۆ ڤیدیۆ، و پشکنینی لینکە فێڵاوییەکان بەبێ ناردنی فایلە تایبەتەکانت بۆ سێرڤەر."
+    content="سیستەمی یەکگرتووی پاراستنی تایبەتمەندی و ڕێگریکردنی پێشوەختە لە بڵاوبوونەوەی وێنە و ڤیدیۆی قەدەغەکراو لە سۆشیال میدیا و چاتدا."
   />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- پاشبنەمای کۆدی جووڵاوی دوو ئاراستە -->
   <canvas id="matrixCanvas"></canvas>
   <div class="scanlines"></div>
 
@@ -27,10 +28,10 @@
           <span>SG</span>
         </div>
         <div>
-          <h1>SafeGuard <span class="badge-cyber">CYBER v3.3</span></h1>
+          <h1>SafeGuard <span class="badge-cyber">CYBER v4.0</span></h1>
           <p class="mono-sub">
             <span class="pulse-dot"></span>
-            SYSTEM ONLINE // قەڵغانی پاراستنی دیجیتاڵی و زیرەکی دەستکرد
+            SDK ACTIVE // قەڵغانی پاراستنی دیجیتاڵی و زیرەکی دەستکرد
           </p>
         </div>
       </div>
@@ -45,18 +46,22 @@
         <button type="button" class="tab-btn" data-target="videoSection">
           <span class="tab-code">[03]</span> فلتەری ڤیدیۆ (AI)
         </button>
+        <button type="button" class="tab-btn" data-target="simulatorSection">
+          <span class="tab-code">[04]</span> هاوشێوەسازی سۆشیال میدیا
+        </button>
       </nav>
     </div>
   </header>
 
   <main class="container">
+    <!-- بەشی پێشەکی 3D -->
     <section class="hero-3d glass-cyber tilt-card">
       <div class="hero-content">
-        <span class="pill-cyber" dir="ltr">&gt;_ CLIENT-SIDE PROCESSING • ZERO MEDIA UPLOAD</span>
-        <h2>سیستەمی یەکگرتووی سایبەری بۆ پاراستنی وێنە، فلتەری ڤیدیۆ و ڕاوکردنی لینکی ساختە</h2>
+        <span class="pill-cyber" dir="ltr">&gt;_ CLIENT-SIDE PRE-MODERATION SDK • ZERO MEDIA UPLOAD</span>
+        <h2>سیستەمی یەکگرتووی سایبەری بۆ پاراستنی وێنە، فلتەری ڤیدیۆ و ڕێگریکردنی پێشوەختە</h2>
         <p>
           سەرجەم کردارەکانی دروستکردنی پەنجەمۆری ٦٤-بتی وێنە، سکانکردنی فرەیمەکانی ڤیدیۆ بە زیرەکی دەستکرد،
-          و هەڵسەنگاندنی مەترسیی لینکە گوماناوییەکان ڕاستەوخۆ لەناو براوسەرەکەتدا ئەنجام دەدرێن بێ بارکردنی هیچ وێنە و ڤیدیۆیەک بۆ سێرڤەر.
+          و هەڵسەنگاندنی مەترسیی لینکە گوماناوییەکان ڕاستەوخۆ لەناو براوسەردا ئەنجام دەدرێن بێ بارکردنی هیچ فایلێکی تایبەت بۆ سێرڤەر.
         </p>
 
         <div class="stats-grid">
@@ -69,8 +74,8 @@
             <span>ناردنی وێنە و ڤیدیۆ بۆ سێرڤەر</span>
           </div>
           <div class="stat-box">
-            <strong dir="ltr">AI + 10X</strong>
-            <span>پێوەری فلتەر و مەترسیی لینک</span>
+            <strong dir="ltr">4 MODULES</strong>
+            <span>پاراستن، AI، لینک و SDK</span>
           </div>
         </div>
       </div>
@@ -97,7 +102,7 @@
         <div class="panel-header">
           <div>
             <h3><span class="accent-code">[01]</span> قەڵغانی پاراستنی مافی وێنە (pHash Shield)</h3>
-            <p>وێنەکە لەناو براوسەر دەگۆڕدرێت بۆ کۆدی ٦٤-بتی و لەگەڵ تۆماری پاراستن (Hash Vault) بەراورد دەکرێت.</p>
+            <p>وێنەکە دەگۆڕدرێت بۆ کۆدی ٦٤-بتی و لە تۆماری پاراستن (Firestore / Hash Vault) پاشەکەوت دەکرێت تا لە هەموو شوێنێک بلۆک بکرێت.</p>
           </div>
 
           <div class="panel-controls">
@@ -106,7 +111,7 @@
               <input type="text" id="userIdInput" value="123" />
             </div>
             <button type="button" id="clearHashesBtn" class="btn-ghost">
-              پاککردنەوەی تۆماری دیمۆ
+              پاککردنەوەی تۆماری ناوخۆیی
             </button>
           </div>
         </div>
@@ -115,7 +120,7 @@
           <input type="file" id="imageInput" accept="image/*" hidden />
           <div class="cyber-icon">🧬</div>
           <button type="button" class="btn-cyber green" id="pickImageBtn">
-            هەڵبژاردن و سکانکردنی وێنە
+            هەڵبژاردن و تۆمارکردنی وێنە
           </button>
           <p class="hint">یان وێنەکە ڕابکێشە بۆ ناو ناوچەی سکان (PNG, JPG, WEBP)</p>
         </div>
@@ -133,7 +138,7 @@
             <div id="statusBadge" class="status-pill neutral">چاوەڕوانی سکان...</div>
             <p id="statusMessage" class="status-text"></p>
 
-            <label for="hashOutput" class="field-label">کۆدی pHash (٦٤ بت) — تۆمارکراو لە کۆگای ناوخۆیی براوسەر:</label>
+            <label for="hashOutput" class="field-label">کۆدی pHash (٦٤ بت):</label>
             <textarea id="hashOutput" rows="3" dir="ltr" readonly placeholder="010101..."></textarea>
           </div>
         </div>
@@ -241,6 +246,119 @@
       </div>
     </section>
 
+    <!-- بەشی ٤: هاوشێوەسازی سۆشیال میدیا و مەسنجەر (Live SDK Simulator) -->
+    <section id="simulatorSection" class="tool-section">
+      <div class="glass-cyber main-panel">
+        <div class="panel-header">
+          <div>
+            <h3><span class="accent-code">[04]</span> هاوشێوەسازی سۆشیال میدیا و چات (SafeGuard SDK Demo)</h3>
+            <p>ببینە چۆن کاتێک SafeGuard بە چات یان پۆستکردنەوە دەبەسترێتەوە، پێش داگرتنی دوگمەی ناردن فایلە قەدەغەکراو و نەشیاوەکان بلۆک دەکات.</p>
+          </div>
+
+          <div class="sim-mode-switch">
+            <button type="button" class="mode-pill active" data-mode="chat">💬 چاتی مەسنجەر</button>
+            <button type="button" class="mode-pill" data-mode="post">🌐 پۆستی سۆشیال میدیا</button>
+          </div>
+        </div>
+
+        <div class="sim-workspace">
+          <!-- پەنجەرەی مۆبایل / چات یان پۆست -->
+          <div class="sim-device glass-sub-device">
+            <div class="sim-device-header">
+              <div class="sim-user">
+                <span class="sim-avatar">👤</span>
+                <div>
+                  <strong id="simHeaderTitle">گفتوگۆی تایبەت (Messenger Simulation)</strong>
+                  <small id="simHeaderSub">پارێزراوە بە SafeGuard Pre-Upload SDK</small>
+                </div>
+              </div>
+              <span class="sdk-tag" dir="ltr">SDK: ON</span>
+            </div>
+
+            <div class="sim-feed" id="simFeed">
+              <div class="sim-msg incoming">
+                <p>سڵاو! لێرە هەر وێنەیەک یان ڤیدیۆیەک هەڵبژێرە بۆ ناردن تا ببینی چۆن SafeGuard پێش دەرچوون لە مۆبایلەکەت دەیپشکنێت.</p>
+                <span>سیستەم • ئامادەیە</span>
+              </div>
+            </div>
+
+            <!-- پێشبینینی فایل پێش ناردن -->
+            <div class="sim-staging" id="simStaging" hidden>
+              <div class="staging-preview">
+                <img id="simThumbImg" alt="Preview" hidden />
+                <div id="simThumbVid" class="vid-badge" hidden>🎬 ڤیدیۆ</div>
+                <div class="staging-meta">
+                  <strong id="simFileName">file.jpg</strong>
+                  <span id="simSdkScanState" class="scan-state scanning">خەریکی پشکنینی SDK...</span>
+                </div>
+              </div>
+              <button type="button" id="simCancelMediaBtn" class="btn-cancel-x" title="لابردن">✕</button>
+            </div>
+
+            <!-- هۆشداری بلۆککردن پێش ناردن -->
+            <div id="simBlockBanner" class="sim-block-alert" hidden>
+              <strong>⛔ ناردن ڕاگیرا (Blocked Before Upload)</strong>
+              <p id="simBlockReason">ئەم فایلە مافی پارێزراوە یان ناوەرۆکی نەشیاوی تێدایە و ڕێگە نادرێت بنێردرێت.</p>
+            </div>
+
+            <div class="sim-composer">
+              <input type="file" id="simMediaInput" accept="image/*,video/mp4,video/webm,video/*" hidden />
+              <button type="button" id="simAttachBtn" class="btn-attach" title="هاوپێچکردنی وێنە یان ڤیدیۆ">
+                📎 وێنە / ڤیدیۆ
+              </button>
+              <input type="text" id="simTextInput" placeholder="نامەیەک بنووسە یان فایلێک هاوپێچ بکە..." />
+              <button type="button" id="simSendBtn" class="btn-cyber green sim-send">
+                ناردن ➤
+              </button>
+            </div>
+          </div>
+
+          <!-- پەنجەرەی شیکردنەوەی زیندووی SDK لە تەنیشتی -->
+          <div class="sim-pipeline sub-panel">
+            <h4>قۆناغەکانی کارکردنی SafeGuard SDK لەناو ئامێردا</h4>
+            <p class="pipeline-desc">
+              تاقی بکەرەوە: سەرەتا وێنەیەک لە بەشی <strong>[01]</strong> تۆمار بکە، پاشان وەرە ئێرە و هەمان وێنە (یان ڤیدیۆیەکی نەشیاو) هەڵبژێرە بۆ ناردن!
+            </p>
+
+            <div class="pipeline-steps">
+              <div class="pipe-step" id="stepIntercept">
+                <span class="step-num">1</span>
+                <div>
+                  <strong>وەستاندنی ناردن (Intercept)</strong>
+                  <p>قفڵکردنی دوگمەی ناردن تا فایلەکە لەناو مۆبایلدا دەپشکنرێت.</p>
+                </div>
+              </div>
+
+              <div class="pipe-step" id="stepInspect">
+                <span class="step-num">2</span>
+                <div>
+                  <strong>دروستکردنی pHash / سکانکردنی AI</strong>
+                  <p id="stepInspectDetail">0 KB دەنێردرێت بۆ سێرڤەر؛ پشکنین تەنها لەناو ئامێردا دەکرێت.</p>
+                </div>
+              </div>
+
+              <div class="pipe-step" id="stepVault">
+                <span class="step-num">3</span>
+                <div>
+                  <strong>بەراوردکردن لەگەڵ تۆماری پاراستن</strong>
+                  <p id="stepVaultDetail">پشکنینی مەودای هامینگ لە داتابەیسی هاشە پارێزراوەکان.</p>
+                </div>
+              </div>
+
+              <div class="pipe-step" id="stepDecision">
+                <span class="step-num">4</span>
+                <div>
+                  <strong>بڕیاری کۆتایی (Allow / Block)</strong>
+                  <p id="stepDecisionDetail">چاوەڕوانی هەڵبژاردنی فایل لە لای ڕاست...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تێرمیناڵی زیندوو -->
     <section class="glass-cyber terminal-box">
       <div class="terminal-bar" dir="ltr">
         <div class="term-dots">
@@ -248,28 +366,29 @@
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <span class="term-title">root@safeguard-shield:~# live_monitor --stream=dual</span>
+        <span class="term-title">root@safeguard-shield:~# live_monitor --sdk=pre-moderation</span>
       </div>
       <div id="cyberLog" class="terminal-body" dir="ltr"></div>
     </section>
 
+    <!-- کارتەکانی خوارەوە -->
     <section class="features-grid">
       <article class="glass-cyber feature-card tilt-card">
-        <div class="feat-tag" dir="ltr">MODULE // 01</div>
+        <div class="feat-tag" dir="ltr">ARCHITECTURE // 01</div>
         <h4>تایبەتمەندیی ناوخۆیی (Local Privacy)</h4>
         <p>وێنە و ڤیدیۆ ئەسڵییەکان هەرگیز بارناکرێنە سەر سێرڤەر؛ تەنها کۆدی هاش و شیکاری لەناو براوسەری خۆتدا دەکرێت.</p>
       </article>
 
       <article class="glass-cyber feature-card tilt-card">
-        <div class="feat-tag" dir="ltr">MODULE // 02</div>
-        <h4>خۆڕاگری بەرامبەر دەستکاریی سووک</h4>
-        <p>بە مەودای هامینگ (Hamming Distance) وێنە تۆمارکراوەکان دەناسێتەوە تەنانەت دوای گۆڕینی قەبارە، ڕووناکی، یان فلتەری سووک.</p>
+        <div class="feat-tag" dir="ltr">ARCHITECTURE // 02</div>
+        <h4>بلۆککردنی پێشوەختە (Pre-Upload SDK)</h4>
+        <p>پێش ئەوەی وێنە دزراوەکە یان ڤیدیۆ نەشیاوەکە لە مەسنجەر و سۆشیال میدیا بنێردرێت، لە سەرچاوەوە ڕادەگیرێت.</p>
       </article>
 
       <article class="glass-cyber feature-card tilt-card">
-        <div class="feat-tag" dir="ltr">MODULE // 03</div>
-        <h4>هەڵسەنگاندنی لینک و فلتەری AI</h4>
-        <p>دیاریکردنی ڕێژەی مەترسیی لینکە گوماناوییەکان و سکانکردنی زیرەکانەی فرەیمەکانی ڤیدیۆ لەناو ئامێرەکەتدا.</p>
+        <div class="feat-tag" dir="ltr">ARCHITECTURE // 03</div>
+        <h4>داتابەیسی هاش و فلتەری AI</h4>
+        <p>بەستنەوە بە Firebase Cloud Firestore بۆ ناسینەوەی خێرای هاشەکان لە هەموو مۆبایل و کۆمپیوتەرێکەوە.</p>
       </article>
     </section>
   </main>
@@ -277,11 +396,11 @@
   <canvas id="hashCanvas" width="8" height="8" hidden></canvas>
   <canvas id="videoFrameCanvas" width="224" height="224" hidden></canvas>
 
+  <!-- کتێبخانەکانی AI و Firebase Firestore -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/nsfwjs@2.4.2/dist/nsfwjs.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
