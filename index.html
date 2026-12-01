@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- پاشبنەمای کۆدی جووڵاوی دوو ئاراستە (بۆ خوارەوە و بۆ سەرەوە لە تەنیشت یەک) -->
   <canvas id="matrixCanvas"></canvas>
   <div class="scanlines"></div>
 
@@ -18,7 +17,7 @@
           <span>SG</span>
         </div>
         <div>
-          <h1>SafeGuard <span class="badge-cyber">CYBER v3.0</span></h1>
+          <h1>SafeGuard <span class="badge-cyber">CYBER v3.2</span></h1>
           <p class="mono-sub">
             <span class="pulse-dot"></span>
             SYSTEM ONLINE // قەڵغانی پاراستنی دیجیتاڵی و زیرەکی دەستکرد
@@ -41,7 +40,6 @@
   </header>
 
   <main class="container">
-    <!-- بەشی سەرەکی 3D -->
     <section class="hero-3d glass-cyber tilt-card">
       <div class="hero-content">
         <span class="pill-cyber" dir="ltr">&gt;_ ZERO-UPLOAD ARCHITECTURE • 100% LOCAL PRIVACY</span>
@@ -97,7 +95,7 @@
               <label for="userIdInput" dir="ltr">ID:</label>
               <input type="text" id="userIdInput" value="123" />
             </div>
-            <button type="button" id="clearHashesBtn" class="btn-ghost" title="پاککردنەوەی هاشە تۆمارکراوەکانی دیمۆ">
+            <button type="button" id="clearHashesBtn" class="btn-ghost">
               پاککردنەوەی داتابەیس
             </button>
           </div>
@@ -197,17 +195,17 @@
         <div class="panel-header">
           <div>
             <h3><span class="accent-code">[03]</span> قەڵغانی زیرەکی فلتەرکردنی ڤیدیۆ (AI NSFW Detector)</h3>
-            <p>ڤیدیۆکە لەناو خودی براوسەرەکەتدا فرەیم بە فرەیم بە زیرەکی دەستکرد دەپشکنرێت بۆ ئاشکراکردنی دیمەنی نەشیاو و ڕووت.</p>
+            <p>ڤیدیۆکە لەناو خودی براوسەرەکەتدا فرەیم بە فرەیم دەپشکنرێت بۆ ئاشکراکردنی دیمەنی نەشیاو و ڕووت.</p>
           </div>
         </div>
 
         <div class="upload-zone" id="videoUploadBox">
-          <input type="file" id="videoInput" accept="video/*" hidden />
+          <input type="file" id="videoInput" accept="video/mp4,video/webm,video/ogg,video/*" hidden />
           <div class="cyber-icon">🎬</div>
           <button type="button" class="btn-cyber green" id="pickVideoBtn">
             هەڵبژاردن و فلتەرکردنی ڤیدیۆ
           </button>
-          <p class="hint">یان ڤیدیۆکە ڕابکێشە بۆ ناو ناوچەی پشکنین (MP4, WEBM, MOV)</p>
+          <p class="hint">یان ڤیدیۆکە ڕابکێشە بۆ ناو ناوچەی پشکنین (MP4, WEBM)</p>
         </div>
 
         <div id="videoResultBox" class="result-wrapper" hidden>
@@ -233,7 +231,6 @@
       </div>
     </section>
 
-    <!-- تێرمیناڵی زیندووی چالاکییەکان (Live Hacker Console) -->
     <section class="glass-cyber terminal-box">
       <div class="terminal-bar" dir="ltr">
         <div class="term-dots">
@@ -246,7 +243,6 @@
       <div id="cyberLog" class="terminal-body" dir="ltr"></div>
     </section>
 
-    <!-- سێ کارتی 3Dـی کۆتایی -->
     <section class="features-grid">
       <article class="glass-cyber feature-card tilt-card">
         <div class="feat-tag" dir="ltr">MODULE // 01</div>
@@ -271,8 +267,9 @@
   <canvas id="hashCanvas" width="8" height="8" hidden></canvas>
   <canvas id="videoFrameCanvas" width="224" height="224" hidden></canvas>
 
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/nsfwjs@4.1.0/dist/nsfwjs.min.js"></script>
+  <!-- وەشانی جێگیری TFJS 3.21.0 + NSFWJS 2.4.2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/nsfwjs@2.4.2/dist/nsfwjs.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
