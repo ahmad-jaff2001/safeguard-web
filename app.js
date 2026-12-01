@@ -1,5 +1,4 @@
 // ================= ڕێکخستنی Firebase Cloud Firestore =================
-// لە Firebase Console > Project Settings > Your apps زانیارییەکانی خۆت لێرە دابنێ
 const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
   authDomain: "safeguard-495b8.firebaseapp.com",
@@ -25,10 +24,9 @@ function logTerminal(tag, message, type = "normal") {
   cyberLog.scrollTop = cyberLog.scrollHeight;
 }
 
-logTerminal("BOOT", "SafeGuard Cyber Shield v3.3 initialized.", "info");
+logTerminal("BOOT", "SafeGuard Cyber Shield v4.0 initialized.", "info");
 logTerminal("MATRIX", "Dual-direction code stream active (DOWN + UP).", "normal");
 
-// چالاککردنی پەیوەندی بە Cloud Firestore
 let firestoreDb = null;
 if (typeof firebase !== "undefined" && firebaseConfig.apiKey !== "YOUR_API_KEY") {
   try {
@@ -41,7 +39,7 @@ if (typeof firebase !== "undefined" && firebaseConfig.apiKey !== "YOUR_API_KEY")
     logTerminal("CLOUD-ERR", `Firebase init failed: ${err.message}`, "danger");
   }
 } else {
-  logTerminal("CLOUD-WARN", "Firebase config pending -> running in Local Vault mode.", "warn");
+  logTerminal("CLOUD-WARN", "Firebase config pending -> running in Local Hash Vault mode.", "warn");
 }
 
 // ================= پاشبنەمای کۆدی جووڵاوی دوو ئاراستە =================
@@ -134,6 +132,75 @@ document.querySelectorAll(".tilt-card").forEach((card) => {
   });
 });
 
+// ================= فەنکشنە هاوبەشەکانی pHash و پشکنینی تۆماری پاراستن =================
+const canvas = document.getElementById("hashCanvas");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+function computeAverageHashFromImage(imgElement) {
+  ctx.clearRect(0, 0, 8, 8);
+  ctx.drawImage(imgElement, 0, 0, 8, 8);
+  const { data } = ctx.getImageData(0, 0, 8, 8);
+
+  const luminances = [];
+  let sum = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+    luminances.push(lum);
+    sum += lum;
+  }
+
+  const avg = Math.floor(sum / luminances.length);
+  return luminances.map((val) => (val >= avg ? "1" : "0")).join("");
+}
+
+function getHammingDistance(hash1, hash2) {
+  let distance = 0;
+  const len = Math.min(hash1.length, hash2.length);
+  for (let i = 0; i < len; i++) {
+    if (hash1[i] !== hash2[i]) distance++;
+  }
+  return distance;
+}
+
+// پشکنینی بێ تۆمارکردن (تەنها بۆ هاوشێوەسازی پێش ناردن لە سۆشیال میدیا)
+async function queryProtectedHashOnly(hash) {
+  if (firestoreDb) {
+    try {
+      const snapshot = await firestoreDb.collection("protected_hashes").get();
+      for (const doc of snapshot.docs) {
+        const data = doc.data();
+        if (!data.hash) continue;
+        const dist = getHammingDistance(hash, data.hash);
+        if (dist <= 5) {
+          return {
+            matched: true,
+            source: "Firebase Cloud Firestore",
+            ownerId: data.ownerId || "123",
+            distance: dist
+          };
+        }
+      }
+    } catch (_) {
+      // گەڕانەوە بۆ پشکنینی ناوخۆیی
+    }
+  }
+
+  const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  for (const item of stored) {
+    const dist = getHammingDistance(hash, item.hash);
+    if (dist <= 5) {
+      return {
+        matched: true,
+        source: "Local Hash Vault",
+        ownerId: item.ownerId || "123",
+        distance: dist
+      };
+    }
+  }
+
+  return { matched: false };
+}
+
 // ================= بەشی ١: پاراستنی وێنە (pHash + Firestore) =================
 const imageInput = document.getElementById("imageInput");
 const pickImageBtn = document.getElementById("pickImageBtn");
@@ -145,8 +212,6 @@ const statusBadge = document.getElementById("statusBadge");
 const statusMessage = document.getElementById("statusMessage");
 const userIdInput = document.getElementById("userIdInput");
 const clearHashesBtn = document.getElementById("clearHashesBtn");
-const canvas = document.getElementById("hashCanvas");
-const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
 pickImageBtn.addEventListener("click", () => imageInput.click());
 
@@ -156,7 +221,7 @@ clearHashesBtn.addEventListener("click", () => {
   setStatus(
     "neutral",
     "تۆماری ناوخۆیی پاککرایەوە",
-    "تۆماری ناوخۆیی براوسەر سڕایەوە (تۆمارە پارێزراوەکانی داتابەیسی Firestore بە پارێزراوی دەمێننەوە)."
+    "تۆماری ناوخۆیی براوسەر سڕایەوە (تۆمارەکانی داتابەیسی Firestore بە پارێزراوی دەمێننەوە)."
   );
 });
 
@@ -188,32 +253,6 @@ function setStatus(type, label, message) {
   statusMessage.textContent = message;
 }
 
-function computeAverageHashFromImage(imgElement) {
-  ctx.clearRect(0, 0, 8, 8);
-  ctx.drawImage(imgElement, 0, 0, 8, 8);
-  const { data } = ctx.getImageData(0, 0, 8, 8);
-
-  const luminances = [];
-  let sum = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-    luminances.push(lum);
-    sum += lum;
-  }
-
-  const avg = Math.floor(sum / luminances.length);
-  return luminances.map((val) => (val >= avg ? "1" : "0")).join("");
-}
-
-function getHammingDistance(hash1, hash2) {
-  let distance = 0;
-  const len = Math.min(hash1.length, hash2.length);
-  for (let i = 0; i < len; i++) {
-    if (hash1[i] !== hash2[i]) distance++;
-  }
-  return distance;
-}
-
 function checkInBrowserStorage(hash, ownerId) {
   const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
@@ -232,7 +271,7 @@ function checkInBrowserStorage(hash, ownerId) {
 
   return {
     status: "safe",
-    message: `وێنەکە پشکنینی بۆ کرا و پەنجەمۆرە ٦٤-بتییەکەی بە ناسنامەی (${ownerId}) تۆمار کرا.`
+    message: `وێنەکە پشکنینی بۆ کرا و پەنجەمۆرە ٦٤-بتییەکەی بە ناسنامەی (${ownerId}) تۆمار کرا. ئێستا دەتوانیت لە بەشی [04] تاقی بکەیتەوە!`
   };
 }
 
@@ -260,7 +299,7 @@ async function checkInFirebaseFirestore(hash, ownerId) {
 
   return {
     status: "safe",
-    message: `وێنەکە پشکنینی بۆ کرا و پەنجەمۆرەکەی بە ناوی خاوەن ناسنامەی (${ownerId}) لە داتابەیسی ئۆنلاینی Firestore تۆمار کرا.`
+    message: `وێنەکە پشکنینی بۆ کرا و پەنجەمۆرەکەی بە ناوی خاوەن ناسنامەی (${ownerId}) لە Firestore تۆمار کرا. ئێستا لە بەشی [04] بلۆک دەکرێت!`
   };
 }
 
@@ -269,7 +308,6 @@ async function sendHashToServer(hash) {
   setStatus("neutral", "خەریکی سکان...", "بەراوردکردنی پەنجەمۆری بینراوی وێنە لە تۆماری پاراستندا.");
   logTerminal("pHash", `Generated 64-bit hash: ${hash.slice(0, 18)}...`, "info");
 
-  // ١. ئەگەر Firebase Cloud Firestore بەسترابووەوە
   if (firestoreDb) {
     try {
       logTerminal("FIREBASE", "Querying Firestore protected_hashes collection...", "info");
@@ -288,7 +326,6 @@ async function sendHashToServer(hash) {
     }
   }
 
-  // ٢. ئەگەر لەسەر localhost بوو و XAMPP کراوە بوو
   const isLocalHost =
     window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 
@@ -306,20 +343,17 @@ async function sendHashToServer(hash) {
       const result = await response.json();
       if (result.status === "blocked") {
         setStatus("blocked", "قەدەغەکراو / کۆپیرایت", result.message);
-        logTerminal("ALERT", "Duplicate/protected image detected via Local API!", "danger");
         return;
       }
       if (result.status === "safe") {
         setStatus("safe", "سەلامەت و تۆمارکراو", result.message);
-        logTerminal("OK", "Image hash registered cleanly on local server.", "normal");
         return;
       }
     } catch (_) {
-      logTerminal("NET", "Local XAMPP offline -> using Browser Hash Vault.", "warn");
+      // گەڕانەوە بۆ یادگەی ناوخۆیی
     }
   }
 
-  // ٣. پاشەکەوتکردن لە کۆگای ناوخۆیی براوسەر
   const localResult = checkInBrowserStorage(hash, ownerId);
   if (localResult.status === "blocked") {
     setStatus("blocked", "قەدەغەکراو / کۆپیرایت (Local Vault)", localResult.message);
@@ -475,7 +509,6 @@ function runUrlAnalysis() {
     riskProgressBar.style.background = "#ff2a5f";
     linkDomainInfo.textContent = "";
     linkFindingsList.innerHTML = `<li class="flag-danger">تکایە لینکەکە بە تەواوی دابنێ.</li>`;
-    logTerminal("URL", "Invalid URL syntax provided.", "danger");
     return;
   }
 
@@ -508,16 +541,7 @@ function runUrlAnalysis() {
     .join("");
 }
 
-// ================= بەشی ٣: فلتەری ڤیدیۆی نەشیاو (AI + Local Skin Engine) =================
-const videoInput = document.getElementById("videoInput");
-const pickVideoBtn = document.getElementById("pickVideoBtn");
-const videoUploadBox = document.getElementById("videoUploadBox");
-const videoResultBox = document.getElementById("videoResultBox");
-const videoVerdictBadge = document.getElementById("videoVerdictBadge");
-const videoVerdictTitle = document.getElementById("videoVerdictTitle");
-const videoRiskText = document.getElementById("videoRiskText");
-const videoProgressBar = document.getElementById("videoProgressBar");
-const videoDetailsText = document.getElementById("videoDetailsText");
+// ================= فەنکشنی هاوبەشی پشکنینی ڤیدیۆ (AI + Local Skin Engine) =================
 const videoCanvas = document.getElementById("videoFrameCanvas");
 const videoCtx = videoCanvas.getContext("2d", { willReadFrequently: true });
 
@@ -531,13 +555,10 @@ async function loadNsfwModelSafe() {
     if (typeof tf !== "undefined" && tf.getBackend() !== "cpu") {
       await tf.ready();
     }
-    logTerminal("AI", "Loading neural NSFW classifier...", "info");
     cachedNsfwModel = await nsfwjs.load();
-    logTerminal("AI", "Neural model loaded successfully.", "normal");
     return cachedNsfwModel;
-  } catch (err) {
+  } catch (_) {
     cachedNsfwModel = null;
-    logTerminal("AI-WARN", `External AI model unavailable (${err.message}). Using Local Skin Engine.`, "warn");
     return null;
   }
 }
@@ -580,33 +601,8 @@ function evaluateFrameSkinExposure(context2d, width, height) {
 
   const overallRatio = skinPixels / Math.max(totalPixels, 1);
   const centerRatio = centerSkinPixels / Math.max(centerTotal, 1);
-  const combined = Math.max(overallRatio * 1.35, centerRatio * 1.25);
-  return Math.min(1, combined);
+  return Math.min(1, Math.max(overallRatio * 1.35, centerRatio * 1.25));
 }
-
-pickVideoBtn.addEventListener("click", () => videoInput.click());
-
-videoInput.addEventListener("change", (event) => {
-  const file = event.target.files?.[0];
-  if (file) {
-    analyzeVideoFile(file);
-    videoInput.value = "";
-  }
-});
-
-videoUploadBox.addEventListener("dragover", (event) => {
-  event.preventDefault();
-  videoUploadBox.classList.add("dragover");
-});
-
-videoUploadBox.addEventListener("dragleave", () => videoUploadBox.classList.remove("dragover"));
-
-videoUploadBox.addEventListener("drop", (event) => {
-  event.preventDefault();
-  videoUploadBox.classList.remove("dragover");
-  const file = event.dataTransfer.files?.[0];
-  if (file && file.type.startsWith("video/")) analyzeVideoFile(file);
-});
 
 function seekVideoTo(video, seconds) {
   return new Promise((resolve) => {
@@ -632,18 +628,7 @@ function seekVideoTo(video, seconds) {
   });
 }
 
-async function analyzeVideoFile(file) {
-  videoResultBox.hidden = false;
-  videoVerdictBadge.className = "status-pill neutral";
-  videoVerdictBadge.textContent = "خەریکی سکانکردن...";
-  videoVerdictTitle.textContent = "شیکردنەوەی فرەیمەکانی ڤیدیۆ لەناو براوسەر";
-  videoDetailsText.textContent = "تکایە چەند چرکەیەک چاوەڕێ بکە تا فرەیمەکان دەپشکنرێن...";
-  videoRiskText.textContent = "0%";
-  videoProgressBar.style.width = "10%";
-  videoProgressBar.style.background = "#00e5ff";
-
-  logTerminal("VIDEO", `Scanning local video: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`, "info");
-
+async function inspectVideoRisk(file, onProgress) {
   const videoUrl = URL.createObjectURL(file);
   const tempVideo = document.createElement("video");
   tempVideo.src = videoUrl;
@@ -654,21 +639,21 @@ async function analyzeVideoFile(file) {
 
   try {
     await new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error("کاتی کردنەوەی ڤیدیۆ تەواو بوو (Timeout)")), 10000);
+      const timeout = setTimeout(() => reject(new Error("کاتی کردنەوەی ڤیدیۆ تەواو بوو")), 10000);
       tempVideo.addEventListener("loadeddata", () => {
         clearTimeout(timeout);
         resolve();
       }, { once: true });
       tempVideo.addEventListener("error", () => {
         clearTimeout(timeout);
-        reject(new Error("فۆرمات یان کۆدێکی ئەم ڤیدیۆیە (وەک H.265/HEVC) لەلایەن براوسەرەوە پشتگیری ناکرێت"));
+        reject(new Error("فۆرمات یان کۆدێکی ئەم ڤیدیۆیە لەلایەن براوسەرەوە پشتگیری ناکرێت"));
       }, { once: true });
       tempVideo.load();
     });
 
     const model = await loadNsfwModelSafe();
     const duration = Math.max(tempVideo.duration || 2, 1);
-    const sampleCount = Math.min(8, Math.max(4, Math.floor(duration)));
+    const sampleCount = Math.min(7, Math.max(4, Math.floor(duration)));
 
     let maxUnsafeScore = 0;
     let flaggedFrameTime = "0.0";
@@ -697,9 +682,9 @@ async function analyzeVideoFile(file) {
         topLabel = frameRisk >= 0.55 ? "Explicit/Skin-Exposure" : "Safe";
       }
 
-      const stepProgress = Math.round(((i + 1) / sampleCount) * 100);
-      videoProgressBar.style.width = `${stepProgress}%`;
-      logTerminal("FRAME", `Frame ${i + 1}/${sampleCount} @ ${targetTime.toFixed(1)}s -> ${topLabel} (${Math.round(frameRisk * 100)}%)`, "info");
+      if (onProgress) {
+        onProgress(Math.round(((i + 1) / sampleCount) * 100));
+      }
 
       if (frameRisk > maxUnsafeScore) {
         maxUnsafeScore = frameRisk;
@@ -707,29 +692,89 @@ async function analyzeVideoFile(file) {
         detectedCategory = topLabel;
       }
 
-      if (frameRisk >= 0.65) {
-        break;
-      }
+      if (frameRisk >= 0.65) break;
     }
 
     const riskPercent = Math.min(100, Math.round(maxUnsafeScore * 100));
-    videoRiskText.textContent = `${riskPercent}%`;
-    videoProgressBar.style.width = `${riskPercent}%`;
+    return {
+      isUnsafe: riskPercent >= 50,
+      riskPercent,
+      flaggedFrameTime,
+      detectedCategory,
+      sampleCount
+    };
+  } finally {
+    URL.revokeObjectURL(videoUrl);
+  }
+}
 
-    if (riskPercent >= 50) {
+// ================= بەشی ٣: فلتەری ڤیدیۆی سەربەخۆ =================
+const videoInput = document.getElementById("videoInput");
+const pickVideoBtn = document.getElementById("pickVideoBtn");
+const videoUploadBox = document.getElementById("videoUploadBox");
+const videoResultBox = document.getElementById("videoResultBox");
+const videoVerdictBadge = document.getElementById("videoVerdictBadge");
+const videoVerdictTitle = document.getElementById("videoVerdictTitle");
+const videoRiskText = document.getElementById("videoRiskText");
+const videoProgressBar = document.getElementById("videoProgressBar");
+const videoDetailsText = document.getElementById("videoDetailsText");
+
+pickVideoBtn.addEventListener("click", () => videoInput.click());
+
+videoInput.addEventListener("change", (event) => {
+  const file = event.target.files?.[0];
+  if (file) {
+    analyzeVideoFile(file);
+    videoInput.value = "";
+  }
+});
+
+videoUploadBox.addEventListener("dragover", (event) => {
+  event.preventDefault();
+  videoUploadBox.classList.add("dragover");
+});
+
+videoUploadBox.addEventListener("dragleave", () => videoUploadBox.classList.remove("dragover"));
+
+videoUploadBox.addEventListener("drop", (event) => {
+  event.preventDefault();
+  videoUploadBox.classList.remove("dragover");
+  const file = event.dataTransfer.files?.[0];
+  if (file && file.type.startsWith("video/")) analyzeVideoFile(file);
+});
+
+async function analyzeVideoFile(file) {
+  videoResultBox.hidden = false;
+  videoVerdictBadge.className = "status-pill neutral";
+  videoVerdictBadge.textContent = "خەریکی سکانکردن...";
+  videoVerdictTitle.textContent = "شیکردنەوەی فرەیمەکانی ڤیدیۆ لەناو براوسەر";
+  videoDetailsText.textContent = "تکایە چەند چرکەیەک چاوەڕێ بکە تا فرەیمەکان دەپشکنرێن...";
+  videoRiskText.textContent = "0%";
+  videoProgressBar.style.width = "12%";
+  videoProgressBar.style.background = "#00e5ff";
+
+  try {
+    const res = await inspectVideoRisk(file, (pct) => {
+      videoProgressBar.style.width = `${pct}%`;
+    });
+
+    videoRiskText.textContent = `${res.riskPercent}%`;
+    videoProgressBar.style.width = `${res.riskPercent}%`;
+
+    if (res.isUnsafe) {
       videoVerdictBadge.className = "status-pill blocked";
       videoVerdictBadge.textContent = "قەدەغەکراو • ناوەرۆکی نەشیاو دۆزرایەوە";
       videoVerdictTitle.textContent = "ئەم ڤیدیۆیە دیمەنی ڕووت یان نەشیاوی تێدایە و بلۆک کرا";
-      videoDetailsText.textContent = `لە چرکەی (${flaggedFrameTime}s) ناوەرۆکی نەشیاو (${detectedCategory}) بە ڕێژەی ${riskPercent}% دەستنیشان کرا.`;
+      videoDetailsText.textContent = `لە چرکەی (${res.flaggedFrameTime}s) ناوەرۆکی نەشیاو (${res.detectedCategory}) بە ڕێژەی ${res.riskPercent}% دەستنیشان کرا.`;
       videoProgressBar.style.background = "#ff2a5f";
-      logTerminal("BLOCK", `Explicit content detected at ${flaggedFrameTime}s (${riskPercent}%).`, "danger");
+      logTerminal("BLOCK", `Explicit video detected (${res.riskPercent}%).`, "danger");
     } else {
       videoVerdictBadge.className = "status-pill safe";
       videoVerdictBadge.textContent = "سەلامەت • پشکنینەکەی تێپەڕاند";
       videoVerdictTitle.textContent = "هیچ دیمەنێکی ڕووت یان نەشیاو نەدۆزرایەوە";
-      videoDetailsText.textContent = `${sampleCount} فرەیمی جیاواز لە ڤیدیۆکە پشکنران و ناوەرۆکەکە سەلامەتە.`;
+      videoDetailsText.textContent = `${res.sampleCount} فرەیمی جیاواز لە ڤیدیۆکە پشکنران و ناوەرۆکەکە سەلامەتە.`;
       videoProgressBar.style.background = "#00ff88";
-      logTerminal("SAFE", `Video passed moderation (${sampleCount} frames clean).`, "normal");
+      logTerminal("SAFE", "Video passed AI moderation cleanly.", "normal");
     }
   } catch (err) {
     videoVerdictBadge.className = "status-pill warning";
@@ -738,8 +783,224 @@ async function analyzeVideoFile(file) {
     videoDetailsText.textContent = `هۆکار: ${err.message}`;
     videoProgressBar.style.width = "100%";
     videoProgressBar.style.background = "#ffb800";
-    logTerminal("ERR", `Video scan failed: ${err.message}`, "danger");
-  } finally {
-    URL.revokeObjectURL(videoUrl);
   }
 }
+
+// ================= بەشی ٤: هاوشێوەسازی سۆشیال میدیا و مەسنجەر (SDK Simulator) =================
+const modePills = document.querySelectorAll(".mode-pill");
+const simHeaderTitle = document.getElementById("simHeaderTitle");
+const simSendBtn = document.getElementById("simSendBtn");
+const simAttachBtn = document.getElementById("simAttachBtn");
+const simMediaInput = document.getElementById("simMediaInput");
+const simTextInput = document.getElementById("simTextInput");
+const simFeed = document.getElementById("simFeed");
+const simStaging = document.getElementById("simStaging");
+const simThumbImg = document.getElementById("simThumbImg");
+const simThumbVid = document.getElementById("simThumbVid");
+const simFileName = document.getElementById("simFileName");
+const simSdkScanState = document.getElementById("simSdkScanState");
+const simCancelMediaBtn = document.getElementById("simCancelMediaBtn");
+const simBlockBanner = document.getElementById("simBlockBanner");
+const simBlockReason = document.getElementById("simBlockReason");
+
+const stepIntercept = document.getElementById("stepIntercept");
+const stepInspect = document.getElementById("stepInspect");
+const stepVault = document.getElementById("stepVault");
+const stepDecision = document.getElementById("stepDecision");
+const stepInspectDetail = document.getElementById("stepInspectDetail");
+const stepVaultDetail = document.getElementById("stepVaultDetail");
+const stepDecisionDetail = document.getElementById("stepDecisionDetail");
+
+let simMode = "chat";
+let stagedMedia = null; // { approved: boolean, dataUrl: string|null, isVideo: boolean, name: string }
+
+modePills.forEach((pill) => {
+  pill.addEventListener("click", () => {
+    modePills.forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    simMode = pill.dataset.mode;
+
+    if (simMode === "chat") {
+      simHeaderTitle.textContent = "گفتوگۆی تایبەت (Messenger Simulation)";
+      simSendBtn.textContent = "ناردن ➤";
+      simTextInput.placeholder = "نامەیەک بنووسە یان فایلێک هاوپێچ بکە...";
+    } else {
+      simHeaderTitle.textContent = "بڵاوکردنەوەی پۆستی گشتی (Social Post Simulation)";
+      simSendBtn.textContent = "بڵاوکردنەوە (Post)";
+      simTextInput.placeholder = "شتێک بنووسە بۆ پۆستکردن لەگەڵ وێنە یان ڤیدیۆ...";
+    }
+  });
+});
+
+function resetPipelineSteps() {
+  [stepIntercept, stepInspect, stepVault, stepDecision].forEach((el) => {
+    el.classList.remove("active-ok", "active-block");
+  });
+  stepInspectDetail.textContent = "0 KB دەنێردرێت بۆ سێرڤەر؛ پشکنین تەنها لەناو ئامێردا دەکرێت.";
+  stepVaultDetail.textContent = "پشکنینی مەودای هامینگ لە داتابەیسی هاشە پارێزراوەکان.";
+  stepDecisionDetail.textContent = "چاوەڕوانی هەڵبژاردنی فایل...";
+}
+
+function clearStagedMedia() {
+  stagedMedia = null;
+  simStaging.hidden = true;
+  simBlockBanner.hidden = true;
+  simThumbImg.hidden = true;
+  simThumbVid.hidden = true;
+  simSendBtn.disabled = false;
+  resetPipelineSteps();
+}
+
+simCancelMediaBtn.addEventListener("click", clearStagedMedia);
+simAttachBtn.addEventListener("click", () => simMediaInput.click());
+
+simMediaInput.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  simMediaInput.value = "";
+
+  resetPipelineSteps();
+  simBlockBanner.hidden = true;
+  simStaging.hidden = false;
+  simFileName.textContent = file.name;
+  simSdkScanState.className = "scan-state scanning";
+  simSdkScanState.textContent = "SDK خەریکی پشکنینە پێش ناردن...";
+
+  // قۆناغی ١: قفڵکردنی دوگمەی ناردن
+  simSendBtn.disabled = true;
+  stepIntercept.classList.add("active-ok");
+  logTerminal("SDK-HOOK", `Intercepted file "${file.name}" before upload.`, "info");
+
+  if (file.type.startsWith("image/")) {
+    simThumbVid.hidden = true;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      simThumbImg.src = dataUrl;
+      simThumbImg.hidden = false;
+
+      simThumbImg.onload = async () => {
+        const hash = computeAverageHashFromImage(simThumbImg);
+        stepInspect.classList.add("active-ok");
+        stepInspectDetail.textContent = `پەنجەمۆری pHash دروستکرا (${hash.slice(0, 16)}...) بەبێ ناردنی وێنەکە.`;
+
+        const match = await queryProtectedHashOnly(hash);
+        if (match.matched) {
+          stepVault.classList.add("active-block");
+          stepVaultDetail.textContent = `هاوشێوەی وێنەی تۆمارکراوی خاوەن ناسنامەی (${match.ownerId}) لە ${match.source}!`;
+          stepDecision.classList.add("active-block");
+          stepDecisionDetail.textContent = "بلۆک کرا! دوگمەی ناردن قفڵ کرا تا وێنەکە نەچێتە سەر سێرڤەر.";
+
+          simSdkScanState.className = "scan-state blocked";
+          simSdkScanState.textContent = "بلۆک کرا • مافی پارێزراوە";
+          simBlockReason.textContent = `ئەم وێنەیە پێشتر وەک مافی پارێزراو بە ناسنامەی (${match.ownerId}) تۆمار کراوە (جیاوازی هامینگ: ${match.distance}). ناردنی لە چات و پۆستدا قەدەغەیە!`;
+          simBlockBanner.hidden = false;
+          simSendBtn.disabled = true;
+          stagedMedia = { approved: false, dataUrl, isVideo: false, name: file.name };
+          logTerminal("SDK-BLOCK", `Blocked protected image in ${simMode} mode!`, "danger");
+        } else {
+          stepVault.classList.add("active-ok");
+          stepVaultDetail.textContent = "هیچ هاشێکی هاوشێوە لە تۆماری پاراستندا نەدۆزرایەوە.";
+          stepDecision.classList.add("active-ok");
+          stepDecisionDetail.textContent = "ڕێگەپێدراوە • دوگمەی ناردن چالاک کرایەوە.";
+
+          simSdkScanState.className = "scan-state ok";
+          simSdkScanState.textContent = "سەلامەتە • ئامادەیە بۆ ناردن";
+          simSendBtn.disabled = false;
+          stagedMedia = { approved: true, dataUrl, isVideo: false, name: file.name };
+          logTerminal("SDK-PASS", `Approved clean image for ${simMode}.`, "normal");
+        }
+      };
+    };
+    reader.readAsDataURL(file);
+  } else if (file.type.startsWith("video/")) {
+    simThumbImg.hidden = true;
+    simThumbVid.hidden = false;
+
+    try {
+      const res = await inspectVideoRisk(file, (pct) => {
+        stepInspectDetail.textContent = `سکانکردنی فرەیمەکانی ڤیدیۆ بە AI (${pct}%)...`;
+      });
+
+      stepInspect.classList.add("active-ok");
+      if (res.isUnsafe) {
+        stepVault.classList.add("active-block");
+        stepVaultDetail.textContent = `ناوەرۆکی نەشیاو (${res.detectedCategory}) بە ڕێژەی ${res.riskPercent}% دۆزرایەوە.`;
+        stepDecision.classList.add("active-block");
+        stepDecisionDetail.textContent = "بلۆک کرا! ڕێگە نەدرا ڤیدیۆ نەشیاوەکە بنێردرێت.";
+
+        simSdkScanState.className = "scan-state blocked";
+        simSdkScanState.textContent = "بلۆک کرا • ڤیدیۆی نەشیاو";
+        simBlockReason.textContent = `فلتەری AI لە چرکەی (${res.flaggedFrameTime}s) دیمەنی نەشیاوی بە ڕێژەی ${res.riskPercent}% دۆزییەوە. ناردنی ڕاگیرا!`;
+        simBlockBanner.hidden = false;
+        simSendBtn.disabled = true;
+        stagedMedia = { approved: false, dataUrl: null, isVideo: true, name: file.name };
+        logTerminal("SDK-BLOCK", `Blocked NSFW video (${res.riskPercent}%) before upload!`, "danger");
+      } else {
+        stepVault.classList.add("active-ok");
+        stepVaultDetail.textContent = `${res.sampleCount} فرەیم پشکنران و هیچ دیمەنێکی نەشیاو نەبوو.`;
+        stepDecision.classList.add("active-ok");
+        stepDecisionDetail.textContent = "ڕێگەپێدراوە • دوگمەی ناردن چالاک کرایەوە.";
+
+        simSdkScanState.className = "scan-state ok";
+        simSdkScanState.textContent = "سەلامەتە • ئامادەیە بۆ ناردن";
+        simSendBtn.disabled = false;
+        stagedMedia = { approved: true, dataUrl: null, isVideo: true, name: file.name };
+        logTerminal("SDK-PASS", `Approved clean video for ${simMode}.`, "normal");
+      }
+    } catch (err) {
+      simSdkScanState.className = "scan-state blocked";
+      simSdkScanState.textContent = "نەتوانرا بپشکنرێت";
+      simBlockReason.textContent = err.message;
+      simBlockBanner.hidden = false;
+      simSendBtn.disabled = true;
+    }
+  }
+});
+
+function handleSimSend() {
+  if (stagedMedia && !stagedMedia.approved) return;
+  const text = simTextInput.value.trim();
+  if (!text && !stagedMedia) return;
+
+  const bubble = document.createElement("div");
+  bubble.className = "sim-msg outgoing";
+
+  if (stagedMedia && stagedMedia.approved) {
+    if (stagedMedia.isVideo) {
+      const tag = document.createElement("div");
+      tag.className = "vid-badge";
+      tag.style.marginBottom = "6px";
+      tag.textContent = `🎬 ${stagedMedia.name} (پشکنراو و سەلامەت)`;
+      bubble.appendChild(tag);
+    } else if (stagedMedia.dataUrl) {
+      const img = document.createElement("img");
+      img.src = stagedMedia.dataUrl;
+      bubble.appendChild(img);
+    }
+  }
+
+  if (text) {
+    const p = document.createElement("p");
+    p.textContent = text;
+    bubble.appendChild(p);
+  }
+
+  const meta = document.createElement("span");
+  meta.textContent =
+    simMode === "chat"
+      ? "نێردرا • پەسەندکراوە لەلایەن SafeGuard SDK ✓"
+      : "بڵاوکرایەوە لە پەڕە • پەسەندکراوە لەلایەن SafeGuard SDK ✓";
+  bubble.appendChild(meta);
+
+  simFeed.appendChild(bubble);
+  simFeed.scrollTop = simFeed.scrollHeight;
+
+  simTextInput.value = "";
+  clearStagedMedia();
+}
+
+simSendBtn.addEventListener("click", handleSimSend);
+simTextInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") handleSimSend();
+});
