@@ -11,7 +11,7 @@
 :root {
   --bg-void: #02060b;
   --glass-bg: rgba(4, 15, 24, 0.74);
-  --glass-sub: rgba(2, 10, 18, 0.82);
+  --glass-sub: rgba(2, 10, 18, 0.84);
   --border-neon: rgba(0, 255, 136, 0.25);
   --border-cyan: rgba(0, 229, 255, 0.28);
   --neon-green: #00ff88;
@@ -56,28 +56,27 @@ body {
 }
 
 .container {
-  width: min(1160px, 93%);
+  width: min(1180px, 94%);
   margin: 0 auto;
 }
 
-/* ناڤباری سەرەوە */
 .cyber-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(2, 9, 16, 0.85);
+  background: rgba(2, 9, 16, 0.88);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border-bottom: 1px solid var(--border-neon);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
-  padding: 13px 0;
+  padding: 12px 0;
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -88,15 +87,15 @@ body {
 }
 
 .logo-3d {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   background: linear-gradient(135deg, rgba(0, 255, 136, 0.25), rgba(0, 229, 255, 0.2));
   border: 1px solid var(--neon-green);
   color: var(--neon-green);
   font-family: var(--mono);
   font-weight: 800;
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   display: grid;
   place-items: center;
   box-shadow: 0 0 22px rgba(0, 255, 136, 0.35), inset 0 0 10px rgba(0, 255, 136, 0.25);
@@ -104,7 +103,7 @@ body {
 }
 
 .brand h1 {
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -121,7 +120,7 @@ body {
 }
 
 .mono-sub {
-  font-size: 0.77rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
   display: flex;
   align-items: center;
@@ -144,9 +143,9 @@ body {
 
 .nav-pills {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
-  background: rgba(0, 12, 20, 0.88);
+  background: rgba(0, 12, 20, 0.9);
   padding: 5px;
   border-radius: 12px;
   border: 1px solid rgba(0, 229, 255, 0.22);
@@ -156,10 +155,10 @@ body {
   background: transparent;
   border: 1px solid transparent;
   color: var(--text-muted);
-  padding: 8px 13px;
+  padding: 7px 11px;
   border-radius: 9px;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   cursor: pointer;
   transition: all 0.22s ease;
 }
@@ -173,7 +172,7 @@ body {
   background: linear-gradient(135deg, rgba(0, 255, 136, 0.22), rgba(0, 229, 255, 0.18));
   border-color: var(--neon-green);
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(0, 255, 136, 0.28);
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.28);
 }
 
 .tab-code,
@@ -183,7 +182,6 @@ body {
   margin-left: 4px;
 }
 
-/* کارتی شووشەیی سایبەری */
 .glass-cyber {
   background: var(--glass-bg);
   backdrop-filter: blur(14px);
@@ -195,7 +193,6 @@ body {
   transition: transform 0.2s ease, border-color 0.25s ease;
 }
 
-/* Hero 3D */
 .hero-3d {
   margin: 22px 0;
   padding: 26px;
@@ -218,13 +215,13 @@ body {
 }
 
 .hero-content h2 {
-  font-size: clamp(1.28rem, 2.6vw, 1.85rem);
+  font-size: clamp(1.25rem, 2.5vw, 1.82rem);
   margin-bottom: 10px;
 }
 
 .hero-content p {
   color: var(--text-muted);
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   margin-bottom: 18px;
 }
 
@@ -254,7 +251,6 @@ body {
   color: var(--text-muted);
 }
 
-/* ڕاداری 3D */
 .hero-visual {
   display: grid;
   place-items: center;
@@ -262,8 +258,8 @@ body {
 
 .radar-shield {
   position: relative;
-  width: 200px;
-  height: 200px;
+  width: 196px;
+  height: 196px;
   display: grid;
   place-items: center;
   animation: float3D 4.5s ease-in-out infinite alternate;
@@ -280,23 +276,23 @@ body {
 }
 
 .ring-1 {
-  width: 196px;
-  height: 196px;
+  width: 192px;
+  height: 192px;
   border: 1px dashed rgba(0, 255, 136, 0.5);
   animation: spin 16s linear infinite;
 }
 
 .ring-2 {
-  width: 154px;
-  height: 154px;
+  width: 150px;
+  height: 150px;
   border: 1px solid rgba(0, 229, 255, 0.45);
   animation: spin 10s linear infinite reverse;
 }
 
 .radar-sweep {
   position: absolute;
-  width: 152px;
-  height: 152px;
+  width: 148px;
+  height: 148px;
   border-radius: 50%;
   background: conic-gradient(from 0deg, rgba(0, 255, 136, 0.34), transparent 32%);
   animation: spin 3.2s linear infinite;
@@ -309,10 +305,10 @@ body {
 .shield-core {
   position: relative;
   z-index: 2;
-  width: 106px;
-  height: 106px;
+  width: 104px;
+  height: 104px;
   border-radius: 22px;
-  background: rgba(3, 18, 26, 0.9);
+  background: rgba(3, 18, 26, 0.92);
   border: 1px solid var(--neon-green);
   box-shadow: 0 0 28px rgba(0, 255, 136, 0.32), inset 0 0 16px rgba(0, 229, 255, 0.2);
   display: flex;
@@ -324,8 +320,8 @@ body {
 }
 
 .shield-core svg {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
 }
 
 .shield-core span {
@@ -336,7 +332,6 @@ body {
   color: var(--neon-cyan);
 }
 
-/* بەشەکان */
 .tool-section {
   display: none;
   margin-bottom: 22px;
@@ -360,7 +355,7 @@ body {
 }
 
 .panel-header h3 {
-  font-size: 1.15rem;
+  font-size: 1.14rem;
   margin-bottom: 4px;
 }
 
@@ -405,9 +400,10 @@ body {
   background: rgba(255, 42, 95, 0.12);
   border: 1px solid rgba(255, 42, 95, 0.4);
   color: #ff7a9c;
-  padding: 7px 12px;
+  padding: 8px 13px;
   border-radius: 10px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -418,7 +414,7 @@ body {
 .upload-zone {
   border: 2px dashed rgba(0, 255, 136, 0.35);
   border-radius: 16px;
-  padding: 32px 16px;
+  padding: 30px 16px;
   text-align: center;
   background: rgba(2, 11, 18, 0.58);
   transition: all 0.25s ease;
@@ -436,11 +432,13 @@ body {
 
 .btn-cyber {
   border: none;
-  padding: 11px 22px;
+  padding: 10px 20px;
   border-radius: 11px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
   transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
@@ -476,7 +474,7 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 18px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .result-wrapper {
@@ -519,7 +517,7 @@ body {
 .status-pill.blocked { background: rgba(255, 42, 95, 0.2); color: #ff6b8f; border: 1px solid rgba(255, 42, 95, 0.5); }
 
 .status-text {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   margin-bottom: 12px;
 }
 
@@ -530,19 +528,47 @@ body {
   margin-bottom: 6px;
 }
 
-textarea {
+textarea,
+.cyber-input,
+.cyber-select {
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid var(--border-neon);
+  border: 1px solid var(--border-cyan);
   background: #01070d;
-  color: var(--neon-green);
+  color: var(--neon-cyan);
   font-family: var(--mono);
   font-size: 0.88rem;
+  outline: none;
+}
+
+textarea {
+  color: var(--neon-green);
+  border-color: var(--border-neon);
   resize: none;
 }
 
-/* بەشی لینک */
+.cyber-input.compact {
+  width: 240px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+}
+
+.cyber-select {
+  width: auto;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cyber-select.full {
+  width: 100%;
+}
+
+.form-stack {
+  display: grid;
+  gap: 14px;
+}
+
 .link-input-group {
   display: flex;
   gap: 12px;
@@ -552,13 +578,13 @@ textarea {
 .link-input-group input {
   flex: 1;
   min-width: 240px;
-  padding: 13px 16px;
+  padding: 12px 15px;
   border-radius: 11px;
   border: 1px solid var(--border-cyan);
   background: #01080f;
   color: var(--neon-cyan);
   font-family: var(--mono);
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   outline: none;
 }
 
@@ -572,7 +598,8 @@ textarea {
   color: var(--text-muted);
 }
 
-.sample-chip {
+.sample-chip,
+.ai-chip {
   border: 1px solid rgba(0, 229, 255, 0.28);
   background: rgba(2, 14, 24, 0.85);
   color: var(--text-main);
@@ -582,7 +609,8 @@ textarea {
   cursor: pointer;
 }
 
-.sample-chip:hover {
+.sample-chip:hover,
+.ai-chip:hover {
   border-color: var(--neon-green);
   color: var(--neon-green);
 }
@@ -651,39 +679,50 @@ textarea {
   border-right: 3px solid var(--neon-cyan);
   padding: 9px 12px;
   border-radius: 8px;
-  font-size: 0.89rem;
+  font-size: 0.88rem;
 }
 
 .findings-list li.flag-danger { border-right-color: var(--neon-red); }
 .findings-list li.flag-safe { border-right-color: var(--neon-green); }
 
-/* ================= بەشی ٤: هاوشێوەسازی سۆشیال میدیا و چات ================= */
 .sim-mode-switch {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
   background: #01080f;
   padding: 4px;
   border-radius: 10px;
   border: 1px solid var(--border-cyan);
 }
 
-.mode-pill {
+.mode-pill,
+.sub-tool-pill {
   background: transparent;
   border: none;
   color: var(--text-muted);
-  padding: 7px 12px;
+  padding: 7px 11px;
   border-radius: 8px;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.mode-pill.active {
+.mode-pill.active,
+.sub-tool-pill.active {
   background: rgba(0, 229, 255, 0.2);
   color: var(--neon-cyan);
 }
 
-.sim-workspace {
+.sub-tool-panel {
+  display: none;
+}
+
+.sub-tool-panel.active {
+  display: block;
+}
+
+.sim-workspace,
+.cam-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.95fr;
   gap: 20px;
@@ -745,10 +784,11 @@ textarea {
   color: var(--neon-green);
 }
 
-.sim-feed {
+.sim-feed,
+.ai-chat-feed {
   padding: 16px;
   min-height: 230px;
-  max-height: 310px;
+  max-height: 320px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -756,17 +796,26 @@ textarea {
   background: radial-gradient(circle at center, rgba(0, 229, 255, 0.04), transparent);
 }
 
+.ai-chat-box {
+  background: #030b13;
+  border: 1px solid rgba(0, 255, 136, 0.28);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 12px;
+}
+
 .sim-msg {
-  max-width: 84%;
+  max-width: 85%;
   padding: 10px 14px;
   border-radius: 14px;
   font-size: 0.88rem;
+  white-space: pre-line;
 }
 
 .sim-msg.incoming {
   align-self: flex-start;
-  background: rgba(15, 32, 48, 0.9);
-  border: 1px solid rgba(0, 229, 255, 0.2);
+  background: rgba(15, 32, 48, 0.92);
+  border: 1px solid rgba(0, 229, 255, 0.22);
 }
 
 .sim-msg.outgoing {
@@ -873,12 +922,20 @@ textarea {
   background: rgba(0, 229, 255, 0.14);
   border: 1px solid rgba(0, 229, 255, 0.4);
   color: var(--neon-cyan);
-  padding: 0 12px;
+  padding: 9px 13px;
   border-radius: 10px;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
   white-space: nowrap;
+}
+
+.btn-attach:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .sim-composer input[type="text"] {
@@ -898,7 +955,6 @@ textarea {
   white-space: nowrap;
 }
 
-/* هەنگاوەکانی SDK */
 .pipeline-desc {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -965,7 +1021,53 @@ textarea {
   color: #fff;
 }
 
-/* تێرمیناڵی زیندوو */
+.cam-viewport {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #010509;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.cam-viewport video,
+.cam-viewport canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cam-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  background: rgba(1, 6, 12, 0.85);
+}
+
+.cam-placeholder span {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.cam-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
 .terminal-box {
   margin-bottom: 24px;
   overflow: hidden;
@@ -1018,7 +1120,6 @@ textarea {
 .log-line.danger { color: #ff6b8f; }
 .log-line.info { color: var(--neon-cyan); }
 
-/* کارتەکانی خوارەوە */
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1049,7 +1150,8 @@ textarea {
 
 @media (max-width: 880px) {
   .hero-3d,
-  .sim-workspace {
+  .sim-workspace,
+  .cam-grid {
     grid-template-columns: 1fr;
   }
 }
