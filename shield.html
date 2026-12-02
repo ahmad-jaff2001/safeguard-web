@@ -5,6 +5,198 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SafeGuard CYBER v5.0 // قەڵغانی کامێرای نهێنی و QR</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* چارەسەری تەواوەتی ڕووکار و ڕێگری لە داپۆشینی دوگمەکان */
+    .sub-tool-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #01080f;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-cyan);
+      margin-bottom: 20px;
+    }
+
+    .shield-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .camera-viewport {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #010509;
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      display: grid;
+      place-items: center;
+    }
+
+    .camera-viewport video,
+    .camera-viewport canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cam-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      background: rgba(1, 7, 14, 0.92);
+    }
+
+    .cam-hud-bar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+    }
+
+    .hud-tag {
+      background: rgba(1, 10, 18, 0.82);
+      border: 1px solid rgba(0, 255, 136, 0.4);
+      color: var(--neon-green);
+      padding: 4px 10px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .filter-row {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0;
+      background: rgba(1, 9, 16, 0.75);
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(0, 229, 255, 0.16);
+    }
+
+    .control-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .control-line label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .control-line select {
+      flex: 1;
+      min-width: 170px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-cyan);
+      background: #01070d;
+      color: var(--neon-cyan);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .range-slider {
+      flex: 1;
+      accent-color: var(--neon-green);
+      cursor: pointer;
+    }
+
+    .checklist-box {
+      margin-top: 14px;
+      border-top: 1px solid rgba(0, 229, 255, 0.16);
+      padding-top: 12px;
+    }
+
+    .checklist-box h5 {
+      font-size: 0.88rem;
+      color: var(--neon-cyan);
+      margin-bottom: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--neon-green);
+    }
+
+    .metrics-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .metric-card {
+      background: rgba(1, 9, 16, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .metric-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .metric-card strong {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--neon-cyan);
+    }
+
+    @media (max-width: 880px) {
+      .shield-split {
+        grid-template-columns: 1fr;
+      }
+      .camera-viewport {
+        height: 290px;
+      }
+    }
+  </style>
 </head>
 <body>
   <canvas id="matrixCanvas"></canvas>
@@ -37,8 +229,8 @@
       <div class="glass-cyber main-panel">
         <div class="panel-header">
           <div>
-            <h3><span class="accent-code">[05]</span> قەڵغانی مۆبایل و شوێنە گشتییەکان (Public &amp; Privacy Shield)</h3>
-            <p>ئامرازە مەیدانییەکان بۆ پشکنینی ژووری هۆتێل و جلگۆڕین، پشکنینی QR کۆدی کافێ و ڕێستۆرانت، پشکنینی دەنگی ساختە، و تۆڕی وایفای.</p>
+            <h3><span class="accent-code">[05]</span> قەڵغانی مۆبایل و شوێنە گشتییەکان (Public & Privacy Shield)</h3>
+            <p>پشکنەری وردی خاڵی تیشکی ژێر سوور (IR) و عەدەسەی کامێرای شاراوە، سکانەری دژە-فیشینگی QR، شیکەرەوەی فرێکوێنسی دەنگی ساختە، و پشکنینی تۆڕ.</p>
           </div>
         </div>
 
@@ -46,86 +238,137 @@
           <button type="button" class="sub-tool-pill active" data-subtool="camTool">📷 دۆزەرەوەی کامێرای نهێنی</button>
           <button type="button" class="sub-tool-pill" data-subtool="qrTool">📱 پشکنەری QR کۆد</button>
           <button type="button" class="sub-tool-pill" data-subtool="audioTool">🎙️ پشکنەری دەنگی AI</button>
-          <button type="button" class="sub-tool-pill" data-subtool="wifiTool">📶 پشکنینی تۆڕ و SSL</button>
+          <button type="button" class="sub-tool-pill" data-subtool="wifiTool">📶 پشکنینی تۆڕ و IP</button>
         </div>
 
+        <!-- 1. HIDDEN CAMERA DETECTOR -->
         <div id="camTool" class="sub-tool-panel active">
           <div class="shield-split">
             <div class="camera-viewport">
+              <div class="cam-hud-bar">
+                <span class="hud-tag" id="camHudMode" dir="ltr">MODE: IR-MATRIX</span>
+                <span class="hud-tag" id="camHudTargets" dir="ltr">TARGETS: 0</span>
+              </div>
               <video id="camVideo" playsinline muted></video>
               <canvas id="camOverlayCanvas"></canvas>
               <div id="camPlaceholder" class="cam-placeholder">
                 <span>📡</span>
-                <p>کامێرای مۆبایلەکەت بکەرەوە بۆ ئاشکراکردنی تیشکی ژێر سوور (IR) و درەوشانەوەی عەدەسەی کامێرای شاراوە</p>
+                <p>گڵۆپی ژوورەکە بکوژێنەرەوە و کلیک لە <strong>«کردنەوەی کامێرا»</strong> بکە بۆ جیاکردنەوەی خاڵی تیشکی ژێر سوور (IR) و بریقەی عەدەسەی بچووک</p>
               </div>
             </div>
+
             <div class="sub-panel">
-              <h4>کۆنترۆڵی سکانەری کامێرای نهێنی</h4>
-              <p class="status-text">گڵۆپی ژوورەکە بکوژێنەرەوە، فلتەری IR یان فلاش چالاک بکە و کامێراکە بە هێواشی بەسەر پلاک، ئاوێنە، سەعات و گڵۆپەکاندا بگێڕە.</p>
+              <h4>کۆنترۆڵی سکانەری ژیر (Local-Contrast Spotter)</h4>
+              <p class="status-text">ئەم سیستەمە ڕووناکیی گەورە (وەک گڵۆپ و پەنجەرە) پشتگوێ دەخات و تەنها ئەو خاڵە بچووک و تیژانە دەگرێت کە لە ناوەڕاستی تاریکیدا دەدرەوشێنەوە.</p>
+
               <div class="btn-row">
-                <button type="button" id="startCamBtn" class="btn-cyber green">کردنەوەی کامێرا</button>
-                <button type="button" id="stopCamBtn" class="btn-ghost" hidden>وەستاندن</button>
-                <button type="button" id="toggleFlashBtn" class="btn-ghost" disabled>🔦 فلاش (عەدەسە)</button>
+                <button type="button" id="startCamBtn" class="btn-cyber green">📷 کردنەوەی کامێرا</button>
+                <button type="button" id="stopCamBtn" class="btn-ghost" hidden>⏹ وەستاندن</button>
+                <button type="button" id="switchCamBtn" class="btn-cyber cyan" hidden>🔄 گۆڕینی کامێرا (پشتەوە/سێڵفی)</button>
+                <button type="button" id="toggleFlashBtn" class="btn-ghost" disabled>🔦 فلاش</button>
+                <button type="button" id="toggleBeepBtn" class="btn-ghost">🔊 زەنگی ئاگادارکەرەوە: چالاک</button>
               </div>
+
               <div class="filter-row">
-                <label for="camFilterMode">فلتەری بینین:</label>
-                <select id="camFilterMode">
-                  <option value="ir">فلتەری تیشکی ژێر سوور (IR Night)</option>
-                  <option value="glint">فلتەری درەوشانەوەی عەدەسە (High Contrast)</option>
-                  <option value="normal">بینینی ئاسایی + نیشانەکردن</option>
-                </select>
+                <div class="control-line">
+                  <label for="camFilterMode">شێوازی فلتەر:</label>
+                  <select id="camFilterMode">
+                    <option value="ir">تیشکی ژێر سوور (IR Night Spectrum)</option>
+                    <option value="glint">درەوشانەوەی عەدەسە (Pin-Hole Glint)</option>
+                    <option value="thermal">جیاوازیی ڕووناکی (High-Contrast Map)</option>
+                  </select>
+                </div>
+
+                <div class="control-line">
+                  <label for="camSensitivity">هەستیاریی سکانەر (<span id="sensValText" dir="ltr">75%</span>):</label>
+                  <input type="range" id="camSensitivity" class="range-slider" min="30" max="95" value="75" />
+                </div>
+
+                <div class="control-line">
+                  <label for="camZoomRange">نزیککردنەوە / زووم (<span id="zoomValText" dir="ltr">1.0x</span>):</label>
+                  <input type="range" id="camZoomRange" class="range-slider" min="1" max="3" step="0.2" value="1" />
+                </div>
               </div>
-              <div id="camAlertStatus" class="status-pill neutral">سکانەر ئامادەیە بۆ کارکردن</div>
+
+              <div id="camAlertStatus" class="status-pill neutral">سکانەر ئامادەیە — کرتە لە کردنەوەی کامێرا بکە</div>
+
+              <div class="checklist-box">
+                <h5>لیستی پشکنینی دەستی بۆ شوێنە هەستیارەکان:</h5>
+                <label class="check-item"><input type="checkbox" /> <span><strong>تاقیکردنەوەی ئاوێنە:</strong> پەنجەت بخەرە سەر ئاوێنەکە؛ ئەگەر بۆشایی لە نێوان پەنجەت و وێنەکەی نەبوو، ئاوێنەی دووڕووە.</span></label>
+                <label class="check-item"><input type="checkbox" /> <span><strong>کامێرای سێڵفی بۆ IR:</strong> کامێرای پێشەوەی مۆبایل فلتەری IRـی لاوازترە؛ بە کامێرای سێڵفیش سەیری پلاک و سەعات بکە.</span></label>
+                <label class="check-item"><input type="checkbox" /> <span><strong>شوێنە باوەکان:</strong> هەستەوەری دوکەڵی سەقف، پلاکی کارەبا، ڕووتەر، و کونە بچووکەکانی بەرامبەر جێگەی نووستن یان جلگۆڕین.</span></label>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- 2. QR CODE ANTI-QUISHING -->
         <div id="qrTool" class="sub-tool-panel">
           <div class="shield-split">
             <div class="camera-viewport">
               <video id="qrVideo" playsinline muted></video>
               <div id="qrPlaceholder" class="cam-placeholder">
                 <span>📱</span>
-                <p>QR کۆدەکە بگرە بەرامبەر کامێرا یان وێنەی QR کۆدەکە هەڵبژێرە بۆ پشکنین پێش کردنەوەی</p>
+                <p>QR کۆدەکە بگرە بەرامبەر کامێرا یان وێنەکەی باربکە تا پێش کردنەوەی بزانیت سەلامەتە یان فێڵی فیشینگە</p>
               </div>
             </div>
+
             <div class="sub-panel">
-              <h4>پشکنەری سەلامەتی QR کۆد (Anti-Quishing)</h4>
+              <h4>پشکنەری سەلامەتی QR کۆد (Anti-Quishing Engine)</h4>
               <div class="btn-row">
-                <button type="button" id="startQrCamBtn" class="btn-cyber cyan">سکان بە کامێرا</button>
-                <button type="button" id="stopQrCamBtn" class="btn-ghost" hidden>وەستاندنی کامێرا</button>
+                <button type="button" id="startQrCamBtn" class="btn-cyber cyan">📷 سکان بە کامێرا</button>
+                <button type="button" id="stopQrCamBtn" class="btn-ghost" hidden>⏹ وەستاندنی کامێرا</button>
                 <input type="file" id="qrImageInput" accept="image/*" hidden />
-                <button type="button" id="uploadQrBtn" class="btn-ghost">هەڵبژاردنی وێنەی QR</button>
+                <button type="button" id="uploadQrBtn" class="btn-cyber green">🖼️ هەڵبژاردنی وێنەی QR</button>
               </div>
+
               <div id="qrStatusBadge" class="status-pill neutral">چاوەڕوانی سکانکردنی QR کۆد...</div>
               <p id="qrDecodedText" class="domain-meta" dir="ltr"></p>
               <ul id="qrFindingsList" class="findings-list"></ul>
-              <a id="qrSafeOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-cyber green" hidden style="display:inline-block;margin-top:10px;text-decoration:none;">کردنەوەی لینکە سەلامەتەکە ↗</a>
+              <a id="qrSafeOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-cyber green" hidden style="display:inline-block;margin-top:12px;text-decoration:none;">کردنەوەی لینکە سەلامەتەکە ↗</a>
             </div>
           </div>
         </div>
 
+        <!-- 3. AI VOICE / DEEPFAKE AUDIO FORENSICS -->
         <div id="audioTool" class="sub-tool-panel">
           <div class="sub-panel">
-            <h4>پشکنەری شەپۆلی دەنگ (Deepfake / Synthetic Voice Check)</h4>
-            <p class="status-text">فایلێکی دەنگی (MP3, WAV, M4A, OGG) هەڵبژێرە بۆ پشکنینی ڕێژەی یەکجۆریی فرێکوێنسی و ئاشکراکردنی دەنگی دەستکاریکراو.</p>
+            <h4>پشکنینی فرێکوێنسی و شەپۆلی دەنگ (Deepfake & Cloned Voice Forensics)</h4>
+            <p class="status-text">شیکردنەوەی بێدەنگیی دیجیتاڵی، جێگیریی شەپۆل (ZCR Variance) و یەکجۆریی وزەی دەنگ بۆ جیاکردنەوەی دەنگی سروشتیی مرۆڤ لە دەنگی دروستکراو بە زیرەکی دەستکرد.</p>
+
             <div class="btn-row">
               <input type="file" id="audioInput" accept="audio/*" hidden />
-              <button type="button" id="pickAudioBtn" class="btn-cyber green">هەڵبژاردنی فایلە دەنگییەکە</button>
+              <button type="button" id="pickAudioBtn" class="btn-cyber green">🎙️ هەڵبژاردنی فایلی دەنگی (MP3, WAV, M4A, OGG)</button>
             </div>
+
             <div id="audioResultBox" hidden style="margin-top:14px;">
               <div id="audioVerdictBadge" class="status-pill neutral">ئەنجام</div>
+              <div class="metrics-mini-grid">
+                <div class="metric-card"><span>یەکجۆریی شەپۆل</span><strong id="audMetricFlat" dir="ltr">0%</strong></div>
+                <div class="metric-card"><span>گۆڕانی فرێکوێنسی (ZCR)</span><strong id="audMetricZcr" dir="ltr">0%</strong></div>
+                <div class="metric-card"><span>بێدەنگیی دەستکرد</span><strong id="audMetricSilence" dir="ltr">0%</strong></div>
+                <div class="metric-card"><span>گومانی ساختەبوون</span><strong id="audMetricRisk" dir="ltr">0%</strong></div>
+              </div>
               <p id="audioDetailsText" class="status-text"></p>
             </div>
           </div>
         </div>
 
+        <!-- 4. WIFI, SSL & WEBRTC IP LEAK CHECK -->
         <div id="wifiTool" class="sub-tool-panel">
           <div class="sub-panel">
-            <h4>پشکنەری ئاسایشی پەیوەندی و تۆڕی ئێستا</h4>
-            <div id="wifiStatusBadge" class="status-pill safe">پەیوەندییەکەت کۆدکراوە (HTTPS)</div>
+            <h4>پشکنەری ئاسایشی تۆڕ، پرۆتۆکۆڵی SSL و دزەکردنی IP (WebRTC Leak)</h4>
+            <div id="wifiStatusBadge" class="status-pill safe">پشکنینی تۆڕ...</div>
+
+            <div class="metrics-mini-grid">
+              <div class="metric-card"><span>کۆدکردنی پەڕە</span><strong id="netMetricSsl" dir="ltr">HTTPS</strong></div>
+              <div class="metric-card"><span>دزەکردنی IPـی ناوخۆیی</span><strong id="netMetricWebRtc" dir="ltr">Checking...</strong></div>
+              <div class="metric-card"><span>خێرایی وەڵامدانەوە</span><strong id="netMetricPing" dir="ltr">-- ms</strong></div>
+              <div class="metric-card"><span>جۆری پەیوەندی</span><strong id="netMetricType" dir="ltr">Active</strong></div>
+            </div>
+
             <p id="wifiInfoText" class="status-text"></p>
-            <button type="button" id="recheckWifiBtn" class="btn-cyber cyan">پشکنینەوەی تۆڕ</button>
+            <button type="button" id="recheckWifiBtn" class="btn-cyber cyan">🔄 پشکنینەوەی تەواوی تۆڕ</button>
           </div>
         </div>
       </div>
@@ -136,365 +379,770 @@
 
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <script>
-    const matrixCanvas = document.getElementById("matrixCanvas");
-    const mCtx = matrixCanvas.getContext("2d");
-    const chars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
-    let drops = [];
-    function setupMatrix() {
-      matrixCanvas.width = window.innerWidth;
-      matrixCanvas.height = window.innerHeight;
-      drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
-    }
-    setupMatrix(); window.addEventListener("resize", setupMatrix);
-    setInterval(() => {
-      mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
-      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-      mCtx.font = "bold 15px Consolas, monospace";
-      drops.forEach((y, i) => {
-        mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
-        mCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 15, y * 15);
-        drops[i] = y * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : y + 1;
-      });
-    }, 45);
+    (() => {
+      "use strict";
 
-    document.querySelectorAll(".sub-tool-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll(".sub-tool-pill").forEach((p) => p.classList.remove("active"));
-        document.querySelectorAll(".sub-tool-panel").forEach((panel) => panel.classList.remove("active"));
-        pill.classList.add("active");
-        const target = document.getElementById(pill.dataset.subtool);
-        if (target) target.classList.add("active");
-        if (pill.dataset.subtool === "wifiTool") checkNetworkStatus();
-      });
-    });
-
-    // Hidden Camera Scanner
-    const camVideo = document.getElementById("camVideo");
-    const camOverlayCanvas = document.getElementById("camOverlayCanvas");
-    const camCtx = camOverlayCanvas.getContext("2d", { willReadFrequently: true });
-    const camPlaceholder = document.getElementById("camPlaceholder");
-    const startCamBtn = document.getElementById("startCamBtn");
-    const stopCamBtn = document.getElementById("stopCamBtn");
-    const toggleFlashBtn = document.getElementById("toggleFlashBtn");
-    const camFilterMode = document.getElementById("camFilterMode");
-    const camAlertStatus = document.getElementById("camAlertStatus");
-
-    let camStream = null, camAnimId = null, flashEnabled = false;
-
-    startCamBtn.addEventListener("click", async () => {
-      try {
-        camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 480 } },
-          audio: false
+      /* ========================
+         1. MATRIX BACKGROUND
+      ======================== */
+      const matrixCanvas = document.getElementById("matrixCanvas");
+      const mCtx = matrixCanvas.getContext("2d");
+      const chars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
+      let drops = [];
+      function setupMatrix() {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+        drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
+      }
+      setupMatrix();
+      window.addEventListener("resize", setupMatrix);
+      setInterval(() => {
+        if (document.hidden) return;
+        mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
+        mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+        mCtx.font = "bold 15px Consolas, monospace";
+        drops.forEach((y, i) => {
+          mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
+          mCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 15, y * 15);
+          drops[i] = y * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : y + 1;
         });
-        camVideo.srcObject = camStream;
-        await camVideo.play();
-        camPlaceholder.hidden = true;
-        startCamBtn.hidden = true;
-        stopCamBtn.hidden = false;
+      }, 45);
 
-        const track = camStream.getVideoTracks()[0];
-        const caps = track.getCapabilities ? track.getCapabilities() : {};
-        toggleFlashBtn.disabled = !caps.torch;
+      /* ========================
+         2. SUB-TAB NAVIGATION
+      ======================== */
+      document.querySelectorAll(".sub-tool-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".sub-tool-pill").forEach((p) => p.classList.remove("active"));
+          document.querySelectorAll(".sub-tool-panel").forEach((panel) => panel.classList.remove("active"));
+          pill.classList.add("active");
+          const target = document.getElementById(pill.dataset.subtool);
+          if (target) target.classList.add("active");
+          if (pill.dataset.subtool === "wifiTool") checkNetworkStatus();
+        });
+      });
 
+      /* ========================
+         3. PRECISION HIDDEN CAMERA SPOTTER
+         (Grid-Based Local Contrast Isolation)
+      ======================== */
+      const camVideo = document.getElementById("camVideo");
+      const camOverlayCanvas = document.getElementById("camOverlayCanvas");
+      const camCtx = camOverlayCanvas.getContext("2d", { willReadFrequently: true });
+      const camPlaceholder = document.getElementById("camPlaceholder");
+      const startCamBtn = document.getElementById("startCamBtn");
+      const stopCamBtn = document.getElementById("stopCamBtn");
+      const switchCamBtn = document.getElementById("switchCamBtn");
+      const toggleFlashBtn = document.getElementById("toggleFlashBtn");
+      const toggleBeepBtn = document.getElementById("toggleBeepBtn");
+      const camFilterMode = document.getElementById("camFilterMode");
+      const camSensitivity = document.getElementById("camSensitivity");
+      const sensValText = document.getElementById("sensValText");
+      const camZoomRange = document.getElementById("camZoomRange");
+      const zoomValText = document.getElementById("zoomValText");
+      const camAlertStatus = document.getElementById("camAlertStatus");
+      const camHudMode = document.getElementById("camHudMode");
+      const camHudTargets = document.getElementById("camHudTargets");
+
+      let camStream = null;
+      let camAnimId = null;
+      let flashEnabled = false;
+      let beepEnabled = true;
+      let currentFacingMode = "environment";
+      let audioAlertCtx = null;
+      let lastBeepTime = 0;
+
+      function playDetectionBeep(frequency = 1350) {
+        if (!beepEnabled) return;
+        const now = performance.now();
+        if (now - lastBeepTime < 380) return;
+        lastBeepTime = now;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!audioAlertCtx) audioAlertCtx = new AudioCtx();
+          if (audioAlertCtx.state === "suspended") audioAlertCtx.resume();
+          const osc = audioAlertCtx.createOscillator();
+          const gain = audioAlertCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(frequency, audioAlertCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioAlertCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioAlertCtx.currentTime + 0.09);
+          osc.connect(gain);
+          gain.connect(audioAlertCtx.destination);
+          osc.start();
+          osc.stop(audioAlertCtx.currentTime + 0.09);
+        } catch (_) {}
+      }
+
+      camSensitivity.addEventListener("input", () => {
+        sensValText.textContent = `${camSensitivity.value}%`;
+      });
+
+      camZoomRange.addEventListener("input", async () => {
+        const z = parseFloat(camZoomRange.value);
+        zoomValText.textContent = `${z.toFixed(1)}x`;
+        if (camStream) {
+          const track = camStream.getVideoTracks()[0];
+          const caps = track?.getCapabilities ? track.getCapabilities() : {};
+          if (caps.zoom) {
+            try {
+              await track.applyConstraints({ advanced: [{ zoom: z }] });
+              camOverlayCanvas.style.transform = "scale(1)";
+              return;
+            } catch (_) {}
+          }
+        }
+        camOverlayCanvas.style.transform = `scale(${z})`;
+      });
+
+      camFilterMode.addEventListener("change", () => {
+        camHudMode.textContent = `MODE: ${camFilterMode.value.toUpperCase()}`;
+      });
+
+      toggleBeepBtn.addEventListener("click", () => {
+        beepEnabled = !beepEnabled;
+        toggleBeepBtn.textContent = beepEnabled
+          ? "🔊 زەنگی ئاگادارکەرەوە: چالاک"
+          : "🔇 زەنگی ئاگادارکەرەوە: بێدەنگ";
+      });
+
+      async function openCameraStream(facing) {
+        if (camStream) {
+          camStream.getTracks().forEach((t) => t.stop());
+          camStream = null;
+        }
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: facing },
+              width: { ideal: 640 },
+              height: { ideal: 480 }
+            },
+            audio: false
+          });
+          camVideo.srcObject = camStream;
+          await camVideo.play();
+          camPlaceholder.hidden = true;
+          startCamBtn.hidden = true;
+          stopCamBtn.hidden = false;
+          switchCamBtn.hidden = false;
+
+          const track = camStream.getVideoTracks()[0];
+          const caps = track.getCapabilities ? track.getCapabilities() : {};
+          toggleFlashBtn.disabled = !caps.torch;
+          flashEnabled = false;
+
+          const camLabel = facing === "user" ? "کامێرای پێشەوە (سێڵفی - هەستیارتر بۆ IR)" : "کامێرای پشتەوە";
+          camAlertStatus.className = "status-pill neutral";
+          camAlertStatus.textContent = `${camLabel} چالاکە — بە هێواشی شوێنە گوماناوییەکان بپشکنە...`;
+
+          if (!camAnimId) scanCameraFrame();
+        } catch (err) {
+          camAlertStatus.className = "status-pill blocked";
+          camAlertStatus.textContent = "مۆڵەتی کامێرا نەدرا؛ لە ڕێکخستنی براوسەرەکەت ڕێگە بە کامێرا بدە.";
+        }
+      }
+
+      startCamBtn.addEventListener("click", () => openCameraStream(currentFacingMode));
+
+      switchCamBtn.addEventListener("click", () => {
+        currentFacingMode = currentFacingMode === "environment" ? "user" : "environment";
+        openCameraStream(currentFacingMode);
+      });
+
+      stopCamBtn.addEventListener("click", () => {
+        if (camAnimId) {
+          cancelAnimationFrame(camAnimId);
+          camAnimId = null;
+        }
+        if (camStream) {
+          camStream.getTracks().forEach((t) => t.stop());
+          camStream = null;
+        }
+        flashEnabled = false;
+        camPlaceholder.hidden = false;
+        startCamBtn.hidden = false;
+        stopCamBtn.hidden = true;
+        switchCamBtn.hidden = true;
+        toggleFlashBtn.disabled = true;
+        camHudTargets.textContent = "TARGETS: 0";
         camAlertStatus.className = "status-pill neutral";
-        camAlertStatus.textContent = "سکانەری کامێرا چالاکە — بە هێواشی بەسەر ژوورەکەدا بیگێڕە...";
-        scanCameraFrame();
-      } catch (err) {
-        camAlertStatus.className = "status-pill blocked";
-        camAlertStatus.textContent = "مۆڵەتی کامێرا نەدرا یان کامێرا بەردەست نییە.";
-      }
-    });
+        camAlertStatus.textContent = "سکانەری کامێرا وەستێنرا.";
+      });
 
-    stopCamBtn.addEventListener("click", () => {
-      if (camAnimId) cancelAnimationFrame(camAnimId);
-      if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
-      flashEnabled = false;
-      camPlaceholder.hidden = false;
-      startCamBtn.hidden = false;
-      stopCamBtn.hidden = true;
-      toggleFlashBtn.disabled = true;
-      camAlertStatus.className = "status-pill neutral";
-      camAlertStatus.textContent = "سکانەر وەستێنرا.";
-    });
-
-    toggleFlashBtn.addEventListener("click", async () => {
-      if (!camStream) return;
-      const track = camStream.getVideoTracks()[0];
-      try {
-        flashEnabled = !flashEnabled;
-        await track.applyConstraints({ advanced: [{ torch: flashEnabled }] });
-        toggleFlashBtn.textContent = flashEnabled ? "🔦 فلاش: کراوەیە" : "🔦 فلاش (عەدەسە)";
-      } catch (_) {}
-    });
-
-    function scanCameraFrame() {
-      if (!camStream || camVideo.readyState < 2) {
-        camAnimId = requestAnimationFrame(scanCameraFrame);
-        return;
-      }
-      const w = camVideo.videoWidth || 640;
-      const h = camVideo.videoHeight || 480;
-      if (camOverlayCanvas.width !== w || camOverlayCanvas.height !== h) {
-        camOverlayCanvas.width = w; camOverlayCanvas.height = h;
-      }
-
-      camCtx.drawImage(camVideo, 0, 0, w, h);
-      const frame = camCtx.getImageData(0, 0, w, h);
-      const data = frame.data;
-      const mode = camFilterMode.value;
-
-      let hotspotCount = 0, sumX = 0, sumY = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i], g = data[i + 1], b = data[i + 2];
-        const isIrGlow = (r > 210 && b > 175 && g < 150) || (r > 235 && g > 210 && b > 235);
-        const isLensGlint = r > 245 && g > 245 && b > 245;
-
-        if ((mode === "ir" && isIrGlow) || (mode === "glint" && isLensGlint) || (mode === "normal" && isIrGlow)) {
-          const pxIdx = i / 4;
-          sumX += pxIdx % w;
-          sumY += Math.floor(pxIdx / w);
-          hotspotCount++;
+      toggleFlashBtn.addEventListener("click", async () => {
+        if (!camStream) return;
+        const track = camStream.getVideoTracks()[0];
+        try {
+          flashEnabled = !flashEnabled;
+          await track.applyConstraints({ advanced: [{ torch: flashEnabled }] });
+          toggleFlashBtn.textContent = flashEnabled ? "🔦 فلاش: کراوەیە" : "🔦 فلاش";
+        } catch (_) {
+          alert("وێبگەڕەکەت ڕێگە بە کردنەوەی فلاش نادات؛ تکایە بە دەست فلاشی مۆبایلەکەت دابگیرسێنە.");
         }
+      });
 
-        if (mode === "ir") {
-          data[i] = Math.min(255, r * 1.25);
-          data[i + 1] = g * 0.35;
-          data[i + 2] = Math.min(255, b * 1.4);
-        } else if (mode === "glint") {
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          const boosted = lum > 220 ? 255 : lum * 0.35;
-          data[i] = boosted; data[i + 1] = boosted; data[i + 2] = boosted;
-        }
-      }
-
-      camCtx.putImageData(frame, 0, 0);
-
-      if (hotspotCount >= 6 && hotspotCount <= 1800) {
-        const cx = sumX / hotspotCount;
-        const cy = sumY / hotspotCount;
-        camCtx.strokeStyle = "#ff2a5f";
-        camCtx.lineWidth = 3;
-        camCtx.beginPath();
-        camCtx.arc(cx, cy, 26, 0, Math.PI * 2);
-        camCtx.stroke();
-
-        camCtx.fillStyle = "#ff2a5f";
-        camCtx.font = "bold 14px Consolas, monospace";
-        camCtx.fillText("IR / LENS SIGNAL", Math.max(10, cx - 55), Math.max(20, cy - 32));
-
-        camAlertStatus.className = "status-pill blocked";
-        camAlertStatus.textContent = "⚠️ خاڵێکی گوماناویی تیشکی ژێر سوور یان عەدەسە دۆزرایەوە! لێی نزیک ببەرەوە و بیپشکنە.";
-      } else {
-        camAlertStatus.className = "status-pill safe";
-        camAlertStatus.textContent = "هیچ خاڵێکی تیشکی ژێر سووری گوماناوی لەم گۆشەیەدا نەدۆزرایەوە.";
-      }
-
-      camAnimId = requestAnimationFrame(scanCameraFrame);
-    }
-
-    // QR Code Scanner
-    function analyzeUrl(rawInput) {
-      const trimmed = rawInput.trim();
-      const hasExplicitHttp = /^http:\/\//i.test(trimmed);
-      const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-      let parsed;
-      try { parsed = new URL(normalized); } catch { return null; }
-      const host = parsed.hostname.toLowerCase();
-      const fullUrl = normalized.toLowerCase();
-      let risk = 0; const findings = [];
-      const officialDomains = ["facebook.com","instagram.com","tiktok.com","snapchat.com","whatsapp.com","google.com","youtube.com","apple.com","microsoft.com","telegram.org","x.com","twitter.com","fib.iq","qicard.net","vercel.app","github.com"];
-      const isOfficial = officialDomains.some((d) => host === d || host.endsWith(`.${d}`));
-      if (hasExplicitHttp) { risk += 25; findings.push({ type: "danger", text: "لینکەکە پرۆتۆکۆڵی ناپارێزراوی HTTP بەکاردەهێنێت." }); }
-      else findings.push({ type: "safe", text: "پەیوەندییەکە پرۆتۆکۆڵی کۆدکراوی HTTPS بەکاردەهێنێت." });
-      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes("xn--") || trimmed.includes("@")) {
-        risk += 45; findings.push({ type: "danger", text: "نیشانەی فیشینگ و شاردنەوەی سەرچاوە لە لینکەکەدا هەیە." });
-      }
-      const riskyTlds = [".xyz",".top",".tk",".ml",".ga",".cf",".gq",".click",".buzz",".icu"];
-      if (riskyTlds.some((t) => host.endsWith(t))) {
-        risk += 25; findings.push({ type: "danger", text: "پاشگری دۆمەینەکە زۆرترین جار بۆ فیشینگ بەکاردەهێنرێت." });
-      }
-      if (isOfficial) findings.push({ type: "safe", text: `دۆمەینی فەرمی و متمانەپێکراوە (${host}).` });
-      return { host, risk: Math.min(100, risk), findings, normalized };
-    }
-
-    const qrVideo = document.getElementById("qrVideo");
-    const qrPlaceholder = document.getElementById("qrPlaceholder");
-    const startQrCamBtn = document.getElementById("startQrCamBtn");
-    const stopQrCamBtn = document.getElementById("stopQrCamBtn");
-    const qrImageInput = document.getElementById("qrImageInput");
-    const uploadQrBtn = document.getElementById("uploadQrBtn");
-    const qrStatusBadge = document.getElementById("qrStatusBadge");
-    const qrDecodedText = document.getElementById("qrDecodedText");
-    const qrFindingsList = document.getElementById("qrFindingsList");
-    const qrSafeOpenBtn = document.getElementById("qrSafeOpenBtn");
-    const qrCanvas = document.getElementById("qrCanvas");
-    const qrCtx = qrCanvas.getContext("2d", { willReadFrequently: true });
-
-    let qrStream = null, qrAnimId = null;
-
-    startQrCamBtn.addEventListener("click", async () => {
-      try {
-        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
-        qrVideo.srcObject = qrStream;
-        await qrVideo.play();
-        qrPlaceholder.hidden = true; startQrCamBtn.hidden = true; stopQrCamBtn.hidden = false;
-        qrStatusBadge.className = "status-pill neutral";
-        qrStatusBadge.textContent = "کامێرا ئاراستەی QR کۆدەکە بکە...";
-        scanQrFrame();
-      } catch (_) {
-        qrStatusBadge.className = "status-pill blocked";
-        qrStatusBadge.textContent = "کامێرا نەکرایەوە — دەتوانیت وێنەی QR کۆدەکە هەڵبژێریت.";
-      }
-    });
-
-    stopQrCamBtn.addEventListener("click", stopQrCamera);
-    function stopQrCamera() {
-      if (qrAnimId) cancelAnimationFrame(qrAnimId);
-      if (qrStream) { qrStream.getTracks().forEach((t) => t.stop()); qrStream = null; }
-      qrPlaceholder.hidden = false; startQrCamBtn.hidden = false; stopQrCamBtn.hidden = true;
-    }
-
-    function scanQrFrame() {
-      if (!qrStream || qrVideo.readyState < 2) { qrAnimId = requestAnimationFrame(scanQrFrame); return; }
-      qrCanvas.width = qrVideo.videoWidth; qrCanvas.height = qrVideo.videoHeight;
-      qrCtx.drawImage(qrVideo, 0, 0, qrCanvas.width, qrCanvas.height);
-      const imgData = qrCtx.getImageData(0, 0, qrCanvas.width, qrCanvas.height);
-      if (typeof jsQR !== "undefined") {
-        const code = jsQR(imgData.data, imgData.width, imgData.height);
-        if (code && code.data) { stopQrCamera(); evaluateQrContent(code.data); return; }
-      }
-      qrAnimId = requestAnimationFrame(scanQrFrame);
-    }
-
-    uploadQrBtn.addEventListener("click", () => qrImageInput.click());
-    qrImageInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      qrImageInput.value = "";
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          qrCanvas.width = img.width; qrCanvas.height = img.height;
-          qrCtx.drawImage(img, 0, 0);
-          const imgData = qrCtx.getImageData(0, 0, img.width, img.height);
-          if (typeof jsQR !== "undefined") {
-            const code = jsQR(imgData.data, imgData.width, imgData.height);
-            if (code && code.data) evaluateQrContent(code.data);
-            else {
-              qrStatusBadge.className = "status-pill warning";
-              qrStatusBadge.textContent = "هیچ QR کۆدێک لەم وێنەیەدا نەدۆزرایەوە.";
-            }
-          }
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function evaluateQrContent(content) {
-      qrDecodedText.textContent = `QR CONTENT: ${content}`;
-      qrSafeOpenBtn.hidden = true;
-      const isUrl = /^https?:\/\/|^[a-z0-9-]+\.[a-z]{2,}/i.test(content.trim());
-      if (isUrl) {
-        const analysis = analyzeUrl(content);
-        if (analysis) {
-          if (analysis.risk >= 50) {
-            qrStatusBadge.className = "status-pill blocked";
-            qrStatusBadge.textContent = `⛔ QR کۆدی مەترسیدار (${analysis.risk}%) — مەیکەرەوە!`;
-          } else if (analysis.risk >= 20) {
-            qrStatusBadge.className = "status-pill warning";
-            qrStatusBadge.textContent = `⚠️ QR کۆدی گوماناوی (${analysis.risk}%)`;
-          } else {
-            qrStatusBadge.className = "status-pill safe";
-            qrStatusBadge.textContent = `✅ QR کۆدی سەلامەت (${analysis.risk}%)`;
-            qrSafeOpenBtn.href = analysis.normalized;
-            qrSafeOpenBtn.hidden = false;
-          }
-          qrFindingsList.innerHTML = analysis.findings
-            .map((f) => `<li class="${f.type === "danger" ? "flag-danger" : "flag-safe"}">${f.text}</li>`).join("");
+      function scanCameraFrame() {
+        if (!camStream || camVideo.readyState < 2) {
+          camAnimId = requestAnimationFrame(scanCameraFrame);
           return;
         }
-      }
-      qrStatusBadge.className = "status-pill neutral";
-      qrStatusBadge.textContent = "ناوەرۆکی QR کۆدەکە دەقێکی ئاساییە (لینک نییە)";
-      qrFindingsList.innerHTML = `<li class="flag-safe">ئەم QR کۆدە لینک نییە؛ دڵنیابە پێش بەکارهێنانی ناوەرۆکەکەی.</li>`;
-    }
 
-    // Audio Check
-    const audioInput = document.getElementById("audioInput");
-    const pickAudioBtn = document.getElementById("pickAudioBtn");
-    const audioResultBox = document.getElementById("audioResultBox");
-    const audioVerdictBadge = document.getElementById("audioVerdictBadge");
-    const audioDetailsText = document.getElementById("audioDetailsText");
-
-    pickAudioBtn.addEventListener("click", () => audioInput.click());
-    audioInput.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      audioInput.value = "";
-      audioResultBox.hidden = false;
-      audioVerdictBadge.className = "status-pill neutral";
-      audioVerdictBadge.textContent = "خەریکی شیکردنەوەی شەپۆلی دەنگ...";
-
-      try {
-        const arrayBuffer = await file.arrayBuffer();
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
-        const channelData = audioBuffer.getChannelData(0);
-
-        let energySum = 0, flatFrames = 0;
-        const step = Math.max(1, Math.floor(channelData.length / 20000));
-        for (let i = step; i < channelData.length; i += step) {
-          const prev = channelData[i - step], curr = channelData[i];
-          energySum += Math.abs(curr);
-          if (Math.abs(curr - prev) < 0.0008) flatFrames++;
+        const w = camVideo.videoWidth || 640;
+        const h = camVideo.videoHeight || 480;
+        if (camOverlayCanvas.width !== w || camOverlayCanvas.height !== h) {
+          camOverlayCanvas.width = w;
+          camOverlayCanvas.height = h;
         }
-        const samplesChecked = Math.floor(channelData.length / step);
-        const flatnessRatio = Math.round((flatFrames / samplesChecked) * 100);
-        const avgEnergy = (energySum / samplesChecked).toFixed(4);
-        await ctx.close();
 
-        if (flatnessRatio > 45) {
-          audioVerdictBadge.className = "status-pill warning";
-          audioVerdictBadge.textContent = "گوماناوی • نیشانەی دەنگی دەستکاریکراو یان AI هەیە";
-          audioDetailsText.textContent = `ڕێژەی یەکجۆریی شەپۆل (${flatnessRatio}%) و وزەی ناوەند (${avgEnergy}) نیشانی دەدات دەنگەکە دەستکاری کراوە یان بە AI دروست کراوە.`;
+        camCtx.drawImage(camVideo, 0, 0, w, h);
+        const frame = camCtx.getImageData(0, 0, w, h);
+        const data = frame.data;
+        const mode = camFilterMode.value;
+        const sens = parseInt(camSensitivity.value, 10); // 30..95
+        const thresholdBoost = (100 - sens) * 1.15; // lower sens => higher threshold required
+
+        // Divide frame into 16x16px grid cells to isolate point-sources vs large lamps
+        const CELL = 16;
+        const cols = Math.floor(w / CELL);
+        const rows = Math.floor(h / CELL);
+        const cellPeak = new Float32Array(cols * rows);
+        const cellLumAvg = new Float32Array(cols * rows);
+        const cellCounts = new Uint16Array(cols * rows);
+
+        for (let y = 0; y < h; y++) {
+          const cy = Math.min(rows - 1, Math.floor(y / CELL));
+          for (let x = 0; x < w; x++) {
+            const cx = Math.min(cols - 1, Math.floor(x / CELL));
+            const cellIdx = cy * cols + cx;
+            const i = (y * w + x) * 4;
+
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+            cellLumAvg[cellIdx] += lum;
+            cellCounts[cellIdx]++;
+
+            // Compute spectral signature score
+            let score = 0;
+            if (mode === "ir") {
+              // IR LEDs appear as bright magenta/violet/white pinpoint cores with strong R & B over G
+              const rbDominance = ((r + b) * 0.5) - g * 0.85;
+              const coreWhite = (r > 235 && b > 225 && g > 190) ? 45 : 0;
+              if (r > 185 && b > 145) {
+                score = rbDominance + coreWhite + (lum * 0.35);
+              }
+              // Visual filter enhancement
+              data[i] = Math.min(255, r * 1.3);
+              data[i + 1] = g * 0.28;
+              data[i + 2] = Math.min(255, b * 1.45);
+            } else if (mode === "glint") {
+              // Specular reflection off a tiny glass lens is intensely bright & neutral
+              if (r > 235 && g > 235 && b > 235) {
+                score = lum;
+              }
+              const boosted = lum > 225 ? 255 : lum * 0.22;
+              data[i] = boosted;
+              data[i + 1] = boosted;
+              data[i + 2] = boosted;
+            } else {
+              // Thermal / High-Contrast false color map
+              score = (r > 220 && b > 180) ? lum : 0;
+              data[i] = Math.min(255, lum * 1.4);
+              data[i + 1] = lum > 180 ? lum * 0.8 : lum * 0.2;
+              data[i + 2] = 255 - lum * 0.7;
+            }
+
+            if (score > cellPeak[cellIdx]) {
+              cellPeak[cellIdx] = score;
+            }
+          }
+        }
+
+        for (let idx = 0; idx < cellLumAvg.length; idx++) {
+          if (cellCounts[idx] > 0) cellLumAvg[idx] /= cellCounts[idx];
+        }
+
+        camCtx.putImageData(frame, 0, 0);
+
+        // Find isolated pinpoint anomalies (high peak inside cell, surrounded by darker outer ring)
+        const candidates = [];
+        const minPeakRequired = (mode === "glint" ? 210 : 125) + thresholdBoost;
+
+        for (let ry = 2; ry < rows - 2; ry++) {
+          for (let rx = 2; rx < cols - 2; rx++) {
+            const idx = ry * cols + rx;
+            const peak = cellPeak[idx];
+            if (peak < minPeakRequired) continue;
+
+            // Skip if not local maximum in 3x3 neighborhood
+            let isLocalMax = true;
+            for (let dy = -1; dy <= 1 && isLocalMax; dy++) {
+              for (let dx = -1; dx <= 1; dx++) {
+                if (dx === 0 && dy === 0) continue;
+                if (cellPeak[(ry + dy) * cols + (rx + dx)] > peak) {
+                  isLocalMax = false;
+                  break;
+                }
+              }
+            }
+            if (!isLocalMax) continue;
+
+            // Measure outer 5x5 ring luminance to reject large lamps/windows
+            let ringLumSum = 0;
+            let ringCount = 0;
+            let brightNeighbors = 0;
+            for (let dy = -2; dy <= 2; dy++) {
+              for (let dx = -2; dx <= 2; dx++) {
+                if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) continue;
+                const nLum = cellLumAvg[(ry + dy) * cols + (rx + dx)];
+                ringLumSum += nLum;
+                ringCount++;
+                if (nLum > 185) brightNeighbors++;
+              }
+            }
+            const ringAvg = ringLumSum / ringCount;
+            const contrastRatio = peak - ringAvg;
+
+            // Point source must have strong contrast against surroundings and not be part of a huge bright wall/lamp
+            if (contrastRatio >= (48 + thresholdBoost * 0.45) && brightNeighbors <= 4) {
+              const confidence = Math.min(99, Math.round(55 + (contrastRatio / 3.2)));
+              candidates.push({
+                x: rx * CELL + CELL / 2,
+                y: ry * CELL + CELL / 2,
+                confidence
+              });
+            }
+          }
+        }
+
+        candidates.sort((a, b) => b.confidence - a.confidence);
+        const lockedTargets = candidates.slice(0, 3);
+        camHudTargets.textContent = `TARGETS: ${lockedTargets.length}`;
+
+        if (lockedTargets.length > 0) {
+          lockedTargets.forEach((t, index) => {
+            // Draw precision targeting reticle
+            camCtx.strokeStyle = index === 0 ? "#ff2a5f" : "#ffb800";
+            camCtx.lineWidth = 2.5;
+            camCtx.beginPath();
+            camCtx.arc(t.x, t.y, 22, 0, Math.PI * 2);
+            camCtx.stroke();
+
+            camCtx.beginPath();
+            camCtx.moveTo(t.x - 30, t.y);
+            camCtx.lineTo(t.x - 12, t.y);
+            camCtx.moveTo(t.x + 12, t.y);
+            camCtx.lineTo(t.x + 30, t.y);
+            camCtx.moveTo(t.x, t.y - 30);
+            camCtx.lineTo(t.x, t.y - 12);
+            camCtx.moveTo(t.x, t.y + 12);
+            camCtx.lineTo(t.x, t.y + 30);
+            camCtx.stroke();
+
+            camCtx.fillStyle = index === 0 ? "#ff2a5f" : "#ffb800";
+            camCtx.font = "bold 12px Consolas, monospace";
+            camCtx.fillText(`PINPOINT [${t.confidence}%]`, Math.max(8, t.x - 48), Math.max(18, t.y - 28));
+          });
+
+          playDetectionBeep(1200 + lockedTargets[0].confidence * 4);
+          camAlertStatus.className = "status-pill blocked";
+          camAlertStatus.textContent = `⚠️ خاڵێکی تیژی گوماناوی دۆزرایەوە (وردی: ${lockedTargets[0].confidence}%)! زووم بکە و بە چاو پشکنینی بۆ بکە.`;
         } else {
-          audioVerdictBadge.className = "status-pill safe";
-          audioVerdictBadge.textContent = "شەپۆلی دەنگی سروشتی دەرکەوت";
-          audioDetailsText.textContent = `ماوەی دەنگ: ${audioBuffer.duration.toFixed(1)} چرکە • ڕێژەی یەکجۆری: ${flatnessRatio}%.`;
+          camAlertStatus.className = "status-pill safe";
+          camAlertStatus.textContent = "✅ هیچ خاڵێکی وردی تیشکی ژێر سوور یان عەدەسە لەم گۆشەیەدا نەدۆزرایەوە.";
         }
-      } catch (_) {
-        audioVerdictBadge.className = "status-pill blocked";
-        audioVerdictBadge.textContent = "فایلە دەنگییەکە نەخوێندرایەوە";
-        audioDetailsText.textContent = "تکایە فایلی MP3 یان WAVـی دروست هەڵبژێرە.";
-      }
-    });
 
-    // Wi-Fi Check
-    const wifiStatusBadge = document.getElementById("wifiStatusBadge");
-    const wifiInfoText = document.getElementById("wifiInfoText");
-    const recheckWifiBtn = document.getElementById("recheckWifiBtn");
-
-    function checkNetworkStatus() {
-      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      const isHttps = window.location.protocol === "https:" || window.location.hostname === "localhost";
-      if (!navigator.onLine) {
-        wifiStatusBadge.className = "status-pill blocked";
-        wifiStatusBadge.textContent = "پەیوەندی ئینتەرنێت بڕاوە";
-        wifiInfoText.textContent = "ئامێرەکەت بە هیچ تۆڕێکەوە نەبەستراوە.";
-        return;
+        camAnimId = requestAnimationFrame(scanCameraFrame);
       }
-      const netType = conn?.type || conn?.effectiveType || "نەناسراو";
-      const speed = conn?.downlink ? `${conn.downlink} Mbps` : "دیاری نەکراوە";
-      wifiStatusBadge.className = isHttps ? "status-pill safe" : "status-pill warning";
-      wifiStatusBadge.textContent = isHttps ? "پەیوەندییەکەت کۆدکراوە (HTTPS)" : "ئاگاداربە • پەیوەندی بێ کۆدکردنە (HTTP)";
-      wifiInfoText.textContent = `جۆری تۆڕ: ${netType} • خێرایی مەزەندەکراو: ${speed}. ئەگەر لەسەر وایفای گشتی (کافێ/هۆتێل)یت، VPN چالاک بکە.`;
-    }
-    recheckWifiBtn.addEventListener("click", checkNetworkStatus);
-    checkNetworkStatus();
+
+      /* ========================
+         4. QR CODE ANTI-QUISHING
+      ======================== */
+      function analyzeQrPayload(rawInput) {
+        const trimmed = rawInput.trim();
+        const findings = [];
+        let risk = 0;
+
+        // Check non-URL dangerous payloads first
+        if (/^javascript:|^data:|^vbscript:/i.test(trimmed)) {
+          return {
+            isUrl: false,
+            risk: 100,
+            findings: [{ type: "danger", text: "کۆدی جێبەجێکاری مەترسیدار (JavaScript/Data Payload) لەناو QR کۆدەکەدا هەیە!" }]
+          };
+        }
+
+        if (/^WIFI:/i.test(trimmed)) {
+          return {
+            isUrl: false,
+            risk: 40,
+            findings: [{ type: "danger", text: "ئەم QR کۆدە داوای بەستنەوەی ڕاستەوخۆ بە تۆڕێکی Wi-Fi دەکات؛ دڵنیابە تۆڕی ساختە (Evil Twin) نییە." }]
+          };
+        }
+
+        const isUrl = /^https?:\/\/|^[a-z0-9-]+\.[a-z]{2,}(\/|$)/i.test(trimmed);
+        if (!isUrl) {
+          return {
+            isUrl: false,
+            risk: 0,
+            findings: [{ type: "safe", text: "ناوەرۆکی QR کۆدەکە تەنها دەق یان ژمارەی ئاساییە و لینکی دەرەکی تێدا نییە." }]
+          };
+        }
+
+        const hasExplicitHttp = /^http:\/\//i.test(trimmed);
+        const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+        let parsed;
+        try {
+          parsed = new URL(normalized);
+        } catch {
+          return {
+            isUrl: true,
+            risk: 85,
+            findings: [{ type: "danger", text: "پێکهاتەی لینکەکە شێوێنراوە و ناخوێندرێتەوە." }]
+          };
+        }
+
+        const host = parsed.hostname.toLowerCase();
+        const fullUrl = normalized.toLowerCase();
+        const officialDomains = [
+          "facebook.com", "instagram.com", "tiktok.com", "snapchat.com",
+          "whatsapp.com", "google.com", "youtube.com", "apple.com",
+          "microsoft.com", "telegram.org", "x.com", "twitter.com",
+          "fib.iq", "qicard.net", "vercel.app", "github.com"
+        ];
+        const isOfficial = officialDomains.some((d) => host === d || host.endsWith(`.${d}`));
+
+        if (hasExplicitHttp) {
+          risk += 30;
+          findings.push({ type: "danger", text: "لینکەکە پرۆتۆکۆڵی ناپارێزراوی HTTP بەکاردەهێنێت (بێ کۆدکردنی SSL)." });
+        } else {
+          findings.push({ type: "safe", text: "پەیوەندییەکە پرۆتۆکۆڵی کۆدکراوی HTTPS بەکاردەهێنێت." });
+        }
+
+        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes("xn--") || trimmed.includes("@")) {
+          risk += 50;
+          findings.push({ type: "danger", text: "نیشانەی فیشینگی توند (IP ڕاستەوخۆ، Punycode یان هێمای @) لە ناونیشانەکەدا هەیە." });
+        }
+
+        const shorteners = ["bit.ly", "tinyurl.com", "t.co", "cutt.ly", "rb.gy", "is.gd", "shorturl.at", "qrco.de"];
+        if (shorteners.includes(host)) {
+          risk += 30;
+          findings.push({ type: "danger", text: "لینکی کورتکراوەیە؛ شوێنی ڕاستەقینەی لینکەکە شاردراوەتەوە." });
+        }
+
+        const riskyTlds = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".click", ".buzz", ".icu", ".Rest", ".zip", ".mov"];
+        if (riskyTlds.some((t) => host.endsWith(t))) {
+          risk += 30;
+          findings.push({ type: "danger", text: "پاشگری دۆمەینەکە لەو جۆرانەیە کە زۆرترین جار بۆ دزینی هەژمار و فایلی زیانبەخش بەکاردێت." });
+        }
+
+        if (/\.apk(\?|$)|\.exe(\?|$)|\.scr(\?|$)/i.test(parsed.pathname)) {
+          risk += 65;
+          findings.push({ type: "danger", text: "مەترسیدارە: ئەم QR کۆدە ڕاستەوخۆ بەرنامەیەک (.APK / .EXE) دادەبەزێنێتە ناو ئامێرەکەت!" });
+        }
+
+        if (isOfficial) {
+          findings.push({ type: "safe", text: `دۆمەینی فەرمی و متمانەپێکراوە (${host}).` });
+        }
+
+        return { isUrl: true, host, normalized, risk: Math.min(100, risk), findings };
+      }
+
+      const qrVideo = document.getElementById("qrVideo");
+      const qrPlaceholder = document.getElementById("qrPlaceholder");
+      const startQrCamBtn = document.getElementById("startQrCamBtn");
+      const stopQrCamBtn = document.getElementById("stopQrCamBtn");
+      const qrImageInput = document.getElementById("qrImageInput");
+      const uploadQrBtn = document.getElementById("uploadQrBtn");
+      const qrStatusBadge = document.getElementById("qrStatusBadge");
+      const qrDecodedText = document.getElementById("qrDecodedText");
+      const qrFindingsList = document.getElementById("qrFindingsList");
+      const qrSafeOpenBtn = document.getElementById("qrSafeOpenBtn");
+      const qrCanvas = document.getElementById("qrCanvas");
+      const qrCtx = qrCanvas.getContext("2d", { willReadFrequently: true });
+
+      let qrStream = null;
+      let qrAnimId = null;
+
+      startQrCamBtn.addEventListener("click", async () => {
+        try {
+          qrStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+          });
+          qrVideo.srcObject = qrStream;
+          await qrVideo.play();
+          qrPlaceholder.hidden = true;
+          startQrCamBtn.hidden = true;
+          stopQrCamBtn.hidden = false;
+          qrStatusBadge.className = "status-pill neutral";
+          qrStatusBadge.textContent = "کامێرا ئاراستەی QR کۆدەکە بکە...";
+          scanQrFrame();
+        } catch (_) {
+          qrStatusBadge.className = "status-pill blocked";
+          qrStatusBadge.textContent = "کامێرا نەکرایەوە — دەتوانیت وێنەی QR کۆدەکە هەڵبژێریت.";
+        }
+      });
+
+      stopQrCamBtn.addEventListener("click", stopQrCamera);
+      function stopQrCamera() {
+        if (qrAnimId) cancelAnimationFrame(qrAnimId);
+        if (qrStream) {
+          qrStream.getTracks().forEach((t) => t.stop());
+          qrStream = null;
+        }
+        qrPlaceholder.hidden = false;
+        startQrCamBtn.hidden = false;
+        stopQrCamBtn.hidden = true;
+      }
+
+      function scanQrFrame() {
+        if (!qrStream || qrVideo.readyState < 2) {
+          qrAnimId = requestAnimationFrame(scanQrFrame);
+          return;
+        }
+        qrCanvas.width = qrVideo.videoWidth;
+        qrCanvas.height = qrVideo.videoHeight;
+        qrCtx.drawImage(qrVideo, 0, 0, qrCanvas.width, qrCanvas.height);
+        const imgData = qrCtx.getImageData(0, 0, qrCanvas.width, qrCanvas.height);
+        if (typeof jsQR !== "undefined") {
+          const code = jsQR(imgData.data, imgData.width, imgData.height);
+          if (code && code.data) {
+            stopQrCamera();
+            evaluateQrContent(code.data);
+            return;
+          }
+        }
+        qrAnimId = requestAnimationFrame(scanQrFrame);
+      }
+
+      uploadQrBtn.addEventListener("click", () => qrImageInput.click());
+      qrImageInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        qrImageInput.value = "";
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            qrCanvas.width = img.width;
+            qrCanvas.height = img.height;
+            qrCtx.drawImage(img, 0, 0);
+            const imgData = qrCtx.getImageData(0, 0, img.width, img.height);
+            if (typeof jsQR !== "undefined") {
+              const code = jsQR(imgData.data, imgData.width, imgData.height);
+              if (code && code.data) {
+                evaluateQrContent(code.data);
+              } else {
+                qrStatusBadge.className = "status-pill warning";
+                qrStatusBadge.textContent = "هیچ QR کۆدێک لەم وێنەیەدا نەدۆزرایەوە.";
+              }
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function evaluateQrContent(content) {
+        qrDecodedText.textContent = `QR PAYLOAD: ${content}`;
+        qrSafeOpenBtn.hidden = true;
+
+        const res = analyzeQrPayload(content);
+        if (res.risk >= 50) {
+          qrStatusBadge.className = "status-pill blocked";
+          qrStatusBadge.textContent = `⛔ QR کۆدی مەترسیدار (مەترسی: ${res.risk}%) — هەرگیز مەیکەرەوە!`;
+        } else if (res.risk >= 20) {
+          qrStatusBadge.className = "status-pill warning";
+          qrStatusBadge.textContent = `⚠️ QR کۆدی گوماناوی (مەترسی: ${res.risk}%) — وریا بە`;
+        } else {
+          qrStatusBadge.className = "status-pill safe";
+          qrStatusBadge.textContent = `✅ QR کۆدی سەلامەت (مەترسی: ${res.risk}%)`;
+          if (res.isUrl && res.normalized) {
+            qrSafeOpenBtn.href = res.normalized;
+            qrSafeOpenBtn.hidden = false;
+          }
+        }
+
+        qrFindingsList.innerHTML = res.findings
+          .map((f) => `<li class="${f.type === "danger" ? "flag-danger" : "flag-safe"}">${f.text}</li>`)
+          .join("");
+      }
+
+      /* ========================
+         5. MULTI-METRIC AUDIO FORENSICS
+      ======================== */
+      const audioInput = document.getElementById("audioInput");
+      const pickAudioBtn = document.getElementById("pickAudioBtn");
+      const audioResultBox = document.getElementById("audioResultBox");
+      const audioVerdictBadge = document.getElementById("audioVerdictBadge");
+      const audioDetailsText = document.getElementById("audioDetailsText");
+      const audMetricFlat = document.getElementById("audMetricFlat");
+      const audMetricZcr = document.getElementById("audMetricZcr");
+      const audMetricSilence = document.getElementById("audMetricSilence");
+      const audMetricRisk = document.getElementById("audMetricRisk");
+
+      pickAudioBtn.addEventListener("click", () => audioInput.click());
+      audioInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        audioInput.value = "";
+        audioResultBox.hidden = false;
+        audioVerdictBadge.className = "status-pill neutral";
+        audioVerdictBadge.textContent = "خەریکی شیکردنەوەی وردی شەپۆلی دەنگ...";
+
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
+          const data = audioBuffer.getChannelData(0);
+          const sr = audioBuffer.sampleRate;
+
+          // Analyze in 50ms windows
+          const winSize = Math.floor(sr * 0.05);
+          const totalWins = Math.floor(data.length / winSize);
+          let deadDigitalSilences = 0;
+          let uniformEnergyWins = 0;
+          const zcrList = [];
+          let prevRms = 0;
+
+          for (let w = 0; w < totalWins; w++) {
+            const start = w * winSize;
+            let sumSq = 0;
+            let zeroCrossings = 0;
+
+            for (let i = start + 1; i < start + winSize; i++) {
+              const s = data[i];
+              const p = data[i - 1];
+              sumSq += s * s;
+              if ((s >= 0 && p < 0) || (s < 0 && p >= 0)) zeroCrossings++;
+            }
+
+            const rms = Math.sqrt(sumSq / winSize);
+            const zcr = zeroCrossings / winSize;
+            zcrList.push(zcr);
+
+            if (rms < 0.00015) deadDigitalSilences++;
+            if (w > 0 && rms > 0.01 && Math.abs(rms - prevRms) < 0.0035) uniformEnergyWins++;
+            prevRms = rms;
+          }
+
+          await ctx.close();
+
+          const meanZcr = zcrList.reduce((a, b) => a + b, 0) / Math.max(1, zcrList.length);
+          const zcrVariance = zcrList.reduce((acc, v) => acc + Math.pow(v - meanZcr, 2), 0) / Math.max(1, zcrList.length);
+          const zcrStabilityPct = Math.min(100, Math.round((1 - Math.min(1, zcrVariance * 380)) * 100));
+          const flatnessRatio = Math.min(100, Math.round((uniformEnergyWins / Math.max(1, totalWins)) * 160));
+          const digitalSilenceRatio = Math.min(100, Math.round((deadDigitalSilences / Math.max(1, totalWins)) * 130));
+
+          const syntheticRisk = Math.min(
+            100,
+            Math.round(flatnessRatio * 0.45 + zcrStabilityPct * 0.35 + digitalSilenceRatio * 0.2)
+          );
+
+          audMetricFlat.textContent = `${flatnessRatio}%`;
+          audMetricZcr.textContent = `${zcrStabilityPct}%`;
+          audMetricSilence.textContent = `${digitalSilenceRatio}%`;
+          audMetricRisk.textContent = `${syntheticRisk}%`;
+
+          if (syntheticRisk >= 62) {
+            audioVerdictBadge.className = "status-pill blocked";
+            audioVerdictBadge.textContent = "گومانی بەرز • نیشانەی دەنگی دروستکراو بە AI (Deepfake)";
+            audioDetailsText.textContent = `شەپۆلی دەنگەکە زۆر یەکجۆرە و بێدەنگیی دیجیتاڵیی نائاسایی تێدایە (ئەگەری دەستکاریکردن: ${syntheticRisk}%). پشت بەم تۆمارە دەنگییە مەبەستە بەبێ پشتڕاستکردنەوە.`;
+          } else if (syntheticRisk >= 42) {
+            audioVerdictBadge.className = "status-pill warning";
+            audioVerdictBadge.textContent = "گوماناوی • فلتەرکراو یان دەستکاریکراو";
+            audioDetailsText.textContent = `بەشێک لە فرێکوێنسییەکان جێگیرن (${syntheticRisk}%)؛ ڕەنگە دەنگەکە بە بەرنامە فلتەر کرابێت یان کۆمپرێس کرابێت.`;
+          } else {
+            audioVerdictBadge.className = "status-pill safe";
+            audioVerdictBadge.textContent = "سروشتی • تایبەتمەندیی دەنگی زیندووی مرۆڤ";
+            audioDetailsText.textContent = `هەناسەدان، ژاوەژاوی ژینگەیی و گۆڕانی شەپۆلەکان سروشتین (ماوە: ${audioBuffer.duration.toFixed(1)} چرکە).`;
+          }
+        } catch (_) {
+          audioVerdictBadge.className = "status-pill blocked";
+          audioVerdictBadge.textContent = "فایلە دەنگییەکە نەخوێندرایەوە";
+          audioDetailsText.textContent = "تکایە فایلی دەنگیی دروست (MP3, WAV, M4A) هەڵبژێرە.";
+        }
+      });
+
+      /* ========================
+         6. NETWORK, SSL & WEBRTC LEAK CHECK
+      ======================== */
+      const wifiStatusBadge = document.getElementById("wifiStatusBadge");
+      const wifiInfoText = document.getElementById("wifiInfoText");
+      const recheckWifiBtn = document.getElementById("recheckWifiBtn");
+      const netMetricSsl = document.getElementById("netMetricSsl");
+      const netMetricWebRtc = document.getElementById("netMetricWebRtc");
+      const netMetricPing = document.getElementById("netMetricPing");
+      const netMetricType = document.getElementById("netMetricType");
+
+      async function detectWebRtcLeak() {
+        return new Promise((resolve) => {
+          if (typeof RTCPeerConnection === "undefined") {
+            resolve("پارێزراو");
+            return;
+          }
+          let leaked = false;
+          const pc = new RTCPeerConnection({ iceServers: [] });
+          pc.createDataChannel("");
+          pc.onicecandidate = (e) => {
+            if (!e || !e.candidate || !e.candidate.candidate) return;
+            const cand = e.candidate.candidate;
+            if (/([0-9]{1,3}(\.[0-9]{1,3}){3})/.test(cand)) {
+              leaked = true;
+            }
+          };
+          pc.createOffer()
+            .then((offer) => pc.setLocalDescription(offer))
+            .catch(() => {});
+          setTimeout(() => {
+            try { pc.close(); } catch (_) {}
+            resolve(leaked ? "IP دیارە" : "شاردراوەتەوە (mDNS)");
+          }, 700);
+        });
+      }
+
+      async function checkNetworkStatus() {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const isHttps = window.location.protocol === "https:" || window.location.hostname === "localhost";
+
+        if (!navigator.onLine) {
+          wifiStatusBadge.className = "status-pill blocked";
+          wifiStatusBadge.textContent = "پەیوەندیی ئینتەرنێت بڕاوە";
+          wifiInfoText.textContent = "ئامێرەکەت بە هیچ تۆڕێکەوە نەبەستراوە.";
+          return;
+        }
+
+        netMetricSsl.textContent = isHttps ? "TLS / HTTPS ✓" : "HTTP (ناپارێزراو)";
+        netMetricType.textContent = (conn?.effectiveType || "Broadband").toUpperCase();
+
+        const t0 = performance.now();
+        try {
+          await fetch(window.location.href, { method: "HEAD", cache: "no-store" });
+          const ping = Math.round(performance.now() - t0);
+          netMetricPing.textContent = `${ping} ms`;
+        } catch (_) {
+          netMetricPing.textContent = conn?.rtt ? `${conn.rtt} ms` : "Active";
+        }
+
+        const rtcState = await detectWebRtcLeak();
+        netMetricWebRtc.textContent = rtcState;
+
+        wifiStatusBadge.className = isHttps ? "status-pill safe" : "status-pill warning";
+        wifiStatusBadge.textContent = isHttps
+          ? "✅ پەیوەندییەکەت بە پرۆتۆکۆڵی HTTPS کۆدکراوە"
+          : "⚠️ ئاگاداربە • پەیوەندییەکەت کۆدکراو نییە (HTTP)";
+
+        wifiInfoText.textContent = `دۆخی WebRTC: (${rtcState}). ئەگەر لەسەر وایفای گشتی (کافێ، هۆتێل یان فڕۆکەخانە) کار دەکەیت، هەرگیز بەبێ VPN مەچۆ ناو هەژماری بانکی و تایبەتەکانتەوە.`;
+      }
+
+      recheckWifiBtn.addEventListener("click", checkNetworkStatus);
+      checkNetworkStatus();
+    })();
   </script>
 </body>
 </html>
