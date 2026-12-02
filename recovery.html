@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeGuard CYBER v5.0 // ناوەندی گەڕاندنەوەی هەژمار</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <header class="cyber-nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo-3d"><span>SG</span></div>
+        <div>
+          <h1>SafeGuard <span class="badge-cyber">CYBER v5.0</span></h1>
+          <p class="mono-sub"><span class="pulse-dot"></span> ACCOUNT RECOVERY // ناوەندی گەڕاندنەوەی هەژمار</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <a href="index.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[01]</span> پاراستنی وێنە</a>
+        <a href="phishing.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[02]</span> لینکی ساختە</a>
+        <a href="video.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[03]</span> فلتەری ڤیدیۆ</a>
+        <a href="simulator.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[04]</span> سۆشیال میدیا SDK</a>
+        <a href="shield.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[05]</span> کامێرای نهێنی و QR</a>
+        <a href="recovery.html" class="tab-btn active" style="text-decoration:none;"><span class="tab-code">[06]</span> گەڕاندنەوەی هەژمار</a>
+        <a href="ai.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[07]</span> زیرەکی دەستکرد AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 24px;">
+    <section class="tool-section active">
+      <div class="glass-cyber main-panel">
+        <div class="panel-header">
+          <div>
+            <h3><span class="accent-code">[06]</span> ناوەندی فەرمیی گەڕاندنەوەی هەژمارەکان (Account Recovery Hub)</h3>
+            <p>داواکارییەکی فەرمی بە زمانی ئینگلیزی بۆ تیمی پشتگیریی سناپچات، فەیسبووک، ئینستاگرام یان تیکتۆک دروست بکە و تەنها لینکی فەرمی بەکاربهێنە تا نەکەویتە داوی فێڵبازانەوە.</p>
+          </div>
+        </div>
+
+        <div class="recovery-grid">
+          <div class="sub-panel">
+            <h4>زانیاریی هەژمارەکەت بنووسە</h4>
+            <label class="field-label" for="recPlatform">پلاتفۆرم هەڵبژێرە:</label>
+            <select id="recPlatform" class="cyber-input">
+              <option value="snapchat">Snapchat (سناپچات)</option>
+              <option value="facebook">Facebook (فەیسبووک)</option>
+              <option value="instagram">Instagram (ئینستاگرام)</option>
+              <option value="tiktok">TikTok (تیکتۆک)</option>
+            </select>
+
+            <label class="field-label" for="recIssue">جۆری کێشەکە:</label>
+            <select id="recIssue" class="cyber-input">
+              <option value="forgot">پاسۆرد و ئیمەیڵ/ژمارەم لەبیرچووە</option>
+              <option value="hacked">هەژمارەکەم هاک کراوە و زانیارییەکان گۆڕدراون</option>
+              <option value="locked">هەژمارەکەم بە هەڵە داخراوە یان قفڵ بووە</option>
+            </select>
+
+            <label class="field-label" for="recUsername">یوزەرنەیم (Username):</label>
+            <input type="text" id="recUsername" class="cyber-input" dir="ltr" placeholder="example_user" />
+
+            <label class="field-label" for="recEmail">ئیمەیڵێک بۆ پەیوەندیکردن:</label>
+            <input type="email" id="recEmail" class="cyber-input" dir="ltr" placeholder="yourname@gmail.com" />
+
+            <button type="button" id="generateAppealBtn" class="btn-cyber green" style="margin-top:14px;width:100%;">دروستکردنی نامەی فەرمیی گەڕاندنەوە</button>
+          </div>
+
+          <div class="sub-panel">
+            <h4>نامەی فەرمی و لینکی ڕاستەوخۆی کۆمپانیا</h4>
+            <div class="warning-callout">
+              ⚠️ <strong>هۆشداریی گرنگ:</strong> هەرگیز کارتی نیشتیمانی، پاسپۆرت یان وێنەی سێڵفی مەنێرە بۆ هیچ پەیج و کەسێک کە دەڵێت ئەکاونتت بۆ دەگەڕێنمەوە! تەنها ئەم لینکە فەرمییەی خوارەوە بەکاربهێنە.
+            </div>
+            <div id="recOutputBox" hidden>
+              <textarea id="recAppealText" rows="9" dir="ltr" readonly></textarea>
+              <div class="btn-row" style="margin-top:10px;">
+                <button type="button" id="copyAppealBtn" class="btn-cyber cyan">کۆپیکردنی دەق</button>
+                <a id="recOfficialLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-cyber green" style="text-decoration:none;">کردنەوەی پەڕەی فەرمیی کۆمپانیا ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const mCtx = matrixCanvas.getContext("2d");
+    const chars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
+    let drops = [];
+    function setupMatrix() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
+    }
+    setupMatrix(); window.addEventListener("resize", setupMatrix);
+    setInterval(() => {
+      mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      mCtx.font = "bold 15px Consolas, monospace";
+      drops.forEach((y, i) => {
+        mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
+        mCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 15, y * 15);
+        drops[i] = y * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : y + 1;
+      });
+    }, 45);
+
+    const recPlatform = document.getElementById("recPlatform");
+    const recIssue = document.getElementById("recIssue");
+    const recUsername = document.getElementById("recUsername");
+    const recEmail = document.getElementById("recEmail");
+    const generateAppealBtn = document.getElementById("generateAppealBtn");
+    const recOutputBox = document.getElementById("recOutputBox");
+    const recAppealText = document.getElementById("recAppealText");
+    const copyAppealBtn = document.getElementById("copyAppealBtn");
+    const recOfficialLink = document.getElementById("recOfficialLink");
+
+    const officialRecoveryUrls = {
+      snapchat: "https://help.snapchat.com/hc/en-us/requests/new",
+      facebook: "https://www.facebook.com/hacked",
+      instagram: "https://www.instagram.com/hacked/",
+      tiktok: "https://www.tiktok.com/legal/report/feedback"
+    };
+
+    const platformLabels = {
+      snapchat: "Snapchat",
+      facebook: "Facebook",
+      instagram: "Instagram",
+      tiktok: "TikTok"
+    };
+
+    generateAppealBtn.addEventListener("click", () => {
+      const platform = recPlatform.value;
+      const issue = recIssue.value;
+      const username = recUsername.value.trim() || "[YOUR_USERNAME]";
+      const email = recEmail.value.trim() || "[YOUR_EMAIL]";
+      const pName = platformLabels[platform];
+
+      let issueDesc = "";
+      if (issue === "forgot") {
+        issueDesc = "I have forgotten my password and no longer have access to the linked phone number or recovery email.";
+      } else if (issue === "hacked") {
+        issueDesc = "My account has been compromised by an unauthorized party who changed my login credentials and recovery information.";
+      } else {
+        issueDesc = "My account has been locked or disabled by mistake, and I believe I have not violated the Community Guidelines.";
+      }
+
+      const appeal = `Subject: Account Recovery Request - ${pName} (${username})
+
+Hello ${pName} Support Team,
+
+I am writing to request assistance in recovering my ${pName} account.
+- Username: ${username}
+- Contact Email: ${email}
+
+Issue Details:
+${issueDesc}
+
+I am the original owner of this account and I am ready to verify my identity through your official verification steps. Please guide me on how to regain secure access to my account.
+
+Thank you for your time and support.`;
+
+      recAppealText.value = appeal;
+      recOfficialLink.href = officialRecoveryUrls[platform];
+      recOutputBox.hidden = false;
+    });
+
+    copyAppealBtn.addEventListener("click", async () => {
+      if (!recAppealText.value) return;
+      try {
+        await navigator.clipboard.writeText(recAppealText.value);
+        copyAppealBtn.textContent = "کۆپی کرا ✓";
+        setTimeout(() => {
+          copyAppealBtn.textContent = "کۆپیکردنی دەق";
+        }, 1800);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

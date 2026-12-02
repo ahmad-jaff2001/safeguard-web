@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeGuard CYBER v5.0 // پشکنەری لینکی ساختە</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <header class="cyber-nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo-3d"><span>SG</span></div>
+        <div>
+          <h1>SafeGuard <span class="badge-cyber">CYBER v5.0</span></h1>
+          <p class="mono-sub"><span class="pulse-dot"></span> PHISHING ANALYZER // پشکنەری لینکی ساختە</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <a href="index.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[01]</span> پاراستنی وێنە</a>
+        <a href="phishing.html" class="tab-btn active" style="text-decoration:none;"><span class="tab-code">[02]</span> لینکی ساختە</a>
+        <a href="video.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[03]</span> فلتەری ڤیدیۆ</a>
+        <a href="simulator.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[04]</span> سۆشیال میدیا SDK</a>
+        <a href="shield.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[05]</span> کامێرای نهێنی و QR</a>
+        <a href="recovery.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[06]</span> گەڕاندنەوەی هەژمار</a>
+        <a href="ai.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[07]</span> زیرەکی دەستکرد AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 24px;">
+    <section class="tool-section active">
+      <div class="glass-cyber main-panel">
+        <div class="panel-header">
+          <div>
+            <h3><span class="accent-code">[02]</span> هەڵسەنگێنەری مەترسیی لینکی ساختە (Phishing Risk Analyzer)</h3>
+            <p>شیکردنەوەی پێکهاتەی لینک و دۆمەین بۆ ئاشکراکردنی لینکە ساختەکانی فیشینگ پێش کردنەوەیان.</p>
+          </div>
+        </div>
+
+        <div class="link-input-group">
+          <input type="text" id="urlInput" dir="ltr" placeholder="https://example.com یان لینکە گوماناوییەکە لێرە دابنێ..." />
+          <button type="button" class="btn-cyber cyan" id="analyzeUrlBtn">هەڵسەنگاندنی مەترسی</button>
+        </div>
+
+        <div class="quick-samples">
+          <span>تاقیکردنەوەی خێرا:</span>
+          <button type="button" class="sample-chip" data-url="https://www.facebook.com/security">لینکی فەرمی Facebook</button>
+          <button type="button" class="sample-chip" data-url="http://faceb00k-security-verify.xyz/login-account">لینکی ساختەی فیشینگ</button>
+          <button type="button" class="sample-chip" data-url="https://bit.ly/free-gift-2026">لینکی کورتکراوە</button>
+        </div>
+
+        <div id="linkResultBox" class="result-wrapper" hidden>
+          <div class="sub-panel">
+            <div class="score-header">
+              <div>
+                <span id="linkVerdictBadge" class="status-pill neutral">ئەنجام</span>
+                <h4 id="linkVerdictTitle">ئەنجامی هەڵسەنگاندنی لینک</h4>
+              </div>
+              <div class="risk-meter-box">
+                <span class="risk-label">ڕێژەی مەترسی</span>
+                <strong id="riskScoreText" dir="ltr">0%</strong>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div id="riskProgressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+
+            <p id="linkDomainInfo" class="domain-meta" dir="ltr"></p>
+            <ul id="linkFindingsList" class="findings-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const mCtx = matrixCanvas.getContext("2d");
+    const chars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
+    let drops = [];
+    function setupMatrix() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
+    }
+    setupMatrix(); window.addEventListener("resize", setupMatrix);
+    setInterval(() => {
+      mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      mCtx.font = "bold 15px Consolas, monospace";
+      drops.forEach((y, i) => {
+        mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
+        mCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 15, y * 15);
+        drops[i] = y * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : y + 1;
+      });
+    }, 45);
+
+    const urlInput = document.getElementById("urlInput");
+    const analyzeUrlBtn = document.getElementById("analyzeUrlBtn");
+    const linkResultBox = document.getElementById("linkResultBox");
+    const linkVerdictBadge = document.getElementById("linkVerdictBadge");
+    const linkVerdictTitle = document.getElementById("linkVerdictTitle");
+    const riskScoreText = document.getElementById("riskScoreText");
+    const riskProgressBar = document.getElementById("riskProgressBar");
+    const linkDomainInfo = document.getElementById("linkDomainInfo");
+    const linkFindingsList = document.getElementById("linkFindingsList");
+
+    document.querySelectorAll(".sample-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        urlInput.value = chip.dataset.url;
+        runUrlAnalysis();
+      });
+    });
+
+    analyzeUrlBtn.addEventListener("click", runUrlAnalysis);
+    urlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runUrlAnalysis();
+    });
+
+    function analyzeUrl(rawInput) {
+      const trimmed = rawInput.trim();
+      const hasExplicitHttp = /^http:\/\//i.test(trimmed);
+      const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+
+      let parsed;
+      try { parsed = new URL(normalized); } catch { return null; }
+
+      const host = parsed.hostname.toLowerCase();
+      const fullUrl = normalized.toLowerCase();
+      let risk = 0;
+      const findings = [];
+
+      const officialDomains = [
+        "facebook.com", "instagram.com", "tiktok.com", "snapchat.com",
+        "whatsapp.com", "google.com", "youtube.com", "apple.com",
+        "microsoft.com", "telegram.org", "x.com", "twitter.com",
+        "fib.iq", "qicard.net", "vercel.app", "github.com"
+      ];
+
+      const isOfficial = officialDomains.some((d) => host === d || host.endsWith(`.${d}`));
+
+      if (hasExplicitHttp) {
+        risk += 25;
+        findings.push({ type: "danger", text: "لینکەکە پرۆتۆکۆڵی ناپارێزراوی HTTP بەکاردەهێنێت و بڕوانامەی SSLـی نییە." });
+      } else {
+        findings.push({ type: "safe", text: "پەیوەندییەکە پرۆتۆکۆڵی کۆدکراوی HTTPS بەکاردەهێنێت." });
+      }
+
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+        risk += 45;
+        findings.push({ type: "danger", text: "مەترسیدارە: لەجیاتی ناوی دۆمەینی فەرمی، ژمارەی IP ڕاستەوخۆ بەکارهاتووە." });
+      }
+
+      if (host.includes("xn--")) {
+        risk += 45;
+        findings.push({ type: "danger", text: "پیتی فێڵاوی نێودەوڵەتی (Punycode) تێدایە بۆ لاساییکردنەوەی دۆمەینی فەرمی." });
+      }
+
+      if (trimmed.includes("@")) {
+        risk += 50;
+        findings.push({ type: "danger", text: "بوونی هێمای (@) لەناو لینکدا فێڵێکی باوە بۆ گواستنەوەی بەکارهێنەر بۆ سێرڤەری ساختە." });
+      }
+
+      const brandPatterns = [
+        /faceb[o0]{2}k/, /fb-/, /instagran/, /instagram/, /tiktok/,
+        /snapchat/, /whatsapp/, /google/, /gmail/, /icloud/, /apple/,
+        /qicard/, /rafidain/, /fib/, /asiacell/, /korek/, /pubg/, /binance/, /meta-verify/
+      ];
+
+      if (isOfficial) {
+        findings.push({ type: "safe", text: `دۆمەینی سەرەکی (${host}) سەر بە پلاتفۆرمێکی فەرمی و متمانەپێکراوە.` });
+      } else if (brandPatterns.some((rx) => rx.test(fullUrl))) {
+        risk += 50;
+        findings.push({ type: "danger", text: "لاساییکردنەوەی براند (Phishing): ناوی کۆمپانیای ناسراو بەکارهاتووە بەڵام دۆمەینەکەی فەرمی نییە!" });
+      }
+
+      const riskyTlds = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".click", ".buzz", ".icu", ".support", ".online"];
+      if (riskyTlds.some((tld) => host.endsWith(tld))) {
+        risk += 25;
+        findings.push({ type: "danger", text: "پاشگری دۆمەینەکە (TLD) لەو جۆرانەیە کە زۆرترین جار بۆ فیشینگ بەکاردەهێنرێت." });
+      }
+
+      const baitWords = ["login", "verify", "secure", "account", "suspended", "password", "free", "gift", "prize", "followers", "badge", "bonus"];
+      const matchedBaits = baitWords.filter((w) => fullUrl.includes(w));
+      if (!isOfficial && matchedBaits.length > 0) {
+        risk += 20;
+        findings.push({ type: "danger", text: `وشەی فێڵاوی تێدایە (${matchedBaits.join(", ")}) کە بۆ هەڵخەڵەتاندن بەکاردێن.` });
+      }
+
+      const shorteners = ["bit.ly", "tinyurl.com", "t.co", "cutt.ly", "rb.gy", "is.gd", "shorturl.at"];
+      if (shorteners.includes(host)) {
+        risk += 25;
+        findings.push({ type: "danger", text: "لینکی کورتکراوەیە (Shortener)؛ ناونیشانە ڕاستەقینەکەی شاردراوەتەوە." });
+      }
+
+      if ((host.match(/-/g) || []).length >= 2 || host.split(".").length >= 4) {
+        risk += 15;
+        findings.push({ type: "danger", text: "زۆریی هێڵی لێکدەر (-) یان سەبدۆمەین نیشانەی شاردنەوەی سەرچاوەی ڕاستەقینەیە." });
+      }
+
+      risk = Math.min(100, risk);
+      return { host, risk, findings };
+    }
+
+    function runUrlAnalysis() {
+      const value = urlInput.value.trim();
+      if (!value) return;
+
+      const analysis = analyzeUrl(value);
+      linkResultBox.hidden = false;
+
+      if (!analysis) {
+        linkVerdictBadge.className = "status-pill blocked";
+        linkVerdictBadge.textContent = "لینکێکی نادروست";
+        linkVerdictTitle.textContent = "شێوازی لینکەکە هەڵەیە و ناخوێندرێتەوە";
+        riskScoreText.textContent = "100%";
+        riskProgressBar.style.width = "100%";
+        riskProgressBar.style.background = "#ff2a5f";
+        linkDomainInfo.textContent = "";
+        linkFindingsList.innerHTML = `<li class="flag-danger">تکایە لینکەکە بە تەواوی دابنێ.</li>`;
+        return;
+      }
+
+      linkDomainInfo.textContent = `TARGET DOMAIN: ${analysis.host}`;
+      riskScoreText.textContent = `${analysis.risk}%`;
+      riskProgressBar.style.width = `${analysis.risk}%`;
+
+      if (analysis.risk >= 50) {
+        linkVerdictBadge.className = "status-pill blocked";
+        linkVerdictBadge.textContent = "ئاستی مەترسی بەرز • ئەگەری ساختەبوون زۆرە";
+        linkVerdictTitle.textContent = "ئاگاداربە! ئەم لینکە مەکەرەوە و زانیاری تێدا مەنووسە";
+        riskProgressBar.style.background = "#ff2a5f";
+      } else if (analysis.risk >= 20) {
+        linkVerdictBadge.className = "status-pill warning";
+        linkVerdictBadge.textContent = "گوماناوی • پێویستی بە وریاییە";
+        linkVerdictTitle.textContent = "چەند نیشانەیەکی گوماناوی لەم لینکەدا هەیە";
+        riskProgressBar.style.background = "#ffb800";
+      } else {
+        linkVerdictBadge.className = "status-pill safe";
+        linkVerdictBadge.textContent = "مەترسی نزم • نیشانەی ساختە نەدۆزرایەوە";
+        linkVerdictTitle.textContent = "پێکهاتەی لینکەکە سروشتی و پارێزراوە";
+        riskProgressBar.style.background = "#00ff88";
+      }
+
+      linkFindingsList.innerHTML = analysis.findings
+        .map((item) => `<li class="${item.type === "danger" ? "flag-danger" : "flag-safe"}">${item.text}</li>`)
+        .join("");
+    }
+  </script>
+</body>
+</html>

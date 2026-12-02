@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeGuard CYBER v5.0 // قەڵغانی کامێرای نهێنی و QR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <header class="cyber-nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo-3d"><span>SG</span></div>
+        <div>
+          <h1>SafeGuard <span class="badge-cyber">CYBER v5.0</span></h1>
+          <p class="mono-sub"><span class="pulse-dot"></span> PUBLIC SHIELD // پاراستن لە شوێنە گشتییەکان</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <a href="index.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[01]</span> پاراستنی وێنە</a>
+        <a href="phishing.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[02]</span> لینکی ساختە</a>
+        <a href="video.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[03]</span> فلتەری ڤیدیۆ</a>
+        <a href="simulator.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[04]</span> سۆشیال میدیا SDK</a>
+        <a href="shield.html" class="tab-btn active" style="text-decoration:none;"><span class="tab-code">[05]</span> کامێرای نهێنی و QR</a>
+        <a href="recovery.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[06]</span> گەڕاندنەوەی هەژمار</a>
+        <a href="ai.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[07]</span> زیرەکی دەستکرد AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 24px;">
+    <section class="tool-section active">
+      <div class="glass-cyber main-panel">
+        <div class="panel-header">
+          <div>
+            <h3><span class="accent-code">[05]</span> قەڵغانی مۆبایل و شوێنە گشتییەکان (Public &amp; Privacy Shield)</h3>
+            <p>ئامرازە مەیدانییەکان بۆ پشکنینی ژووری هۆتێل و جلگۆڕین، پشکنینی QR کۆدی کافێ و ڕێستۆرانت، پشکنینی دەنگی ساختە، و تۆڕی وایفای.</p>
+          </div>
+        </div>
+
+        <div class="sub-tool-tabs">
+          <button type="button" class="sub-tool-pill active" data-subtool="camTool">📷 دۆزەرەوەی کامێرای نهێنی</button>
+          <button type="button" class="sub-tool-pill" data-subtool="qrTool">📱 پشکنەری QR کۆد</button>
+          <button type="button" class="sub-tool-pill" data-subtool="audioTool">🎙️ پشکنەری دەنگی AI</button>
+          <button type="button" class="sub-tool-pill" data-subtool="wifiTool">📶 پشکنینی تۆڕ و SSL</button>
+        </div>
+
+        <div id="camTool" class="sub-tool-panel active">
+          <div class="shield-split">
+            <div class="camera-viewport">
+              <video id="camVideo" playsinline muted></video>
+              <canvas id="camOverlayCanvas"></canvas>
+              <div id="camPlaceholder" class="cam-placeholder">
+                <span>📡</span>
+                <p>کامێرای مۆبایلەکەت بکەرەوە بۆ ئاشکراکردنی تیشکی ژێر سوور (IR) و درەوشانەوەی عەدەسەی کامێرای شاراوە</p>
+              </div>
+            </div>
+            <div class="sub-panel">
+              <h4>کۆنترۆڵی سکانەری کامێرای نهێنی</h4>
+              <p class="status-text">گڵۆپی ژوورەکە بکوژێنەرەوە، فلتەری IR یان فلاش چالاک بکە و کامێراکە بە هێواشی بەسەر پلاک، ئاوێنە، سەعات و گڵۆپەکاندا بگێڕە.</p>
+              <div class="btn-row">
+                <button type="button" id="startCamBtn" class="btn-cyber green">کردنەوەی کامێرا</button>
+                <button type="button" id="stopCamBtn" class="btn-ghost" hidden>وەستاندن</button>
+                <button type="button" id="toggleFlashBtn" class="btn-ghost" disabled>🔦 فلاش (عەدەسە)</button>
+              </div>
+              <div class="filter-row">
+                <label for="camFilterMode">فلتەری بینین:</label>
+                <select id="camFilterMode">
+                  <option value="ir">فلتەری تیشکی ژێر سوور (IR Night)</option>
+                  <option value="glint">فلتەری درەوشانەوەی عەدەسە (High Contrast)</option>
+                  <option value="normal">بینینی ئاسایی + نیشانەکردن</option>
+                </select>
+              </div>
+              <div id="camAlertStatus" class="status-pill neutral">سکانەر ئامادەیە بۆ کارکردن</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="qrTool" class="sub-tool-panel">
+          <div class="shield-split">
+            <div class="camera-viewport">
+              <video id="qrVideo" playsinline muted></video>
+              <div id="qrPlaceholder" class="cam-placeholder">
+                <span>📱</span>
+                <p>QR کۆدەکە بگرە بەرامبەر کامێرا یان وێنەی QR کۆدەکە هەڵبژێرە بۆ پشکنین پێش کردنەوەی</p>
+              </div>
+            </div>
+            <div class="sub-panel">
+              <h4>پشکنەری سەلامەتی QR کۆد (Anti-Quishing)</h4>
+              <div class="btn-row">
+                <button type="button" id="startQrCamBtn" class="btn-cyber cyan">سکان بە کامێرا</button>
+                <button type="button" id="stopQrCamBtn" class="btn-ghost" hidden>وەستاندنی کامێرا</button>
+                <input type="file" id="qrImageInput" accept="image/*" hidden />
+                <button type="button" id="uploadQrBtn" class="btn-ghost">هەڵبژاردنی وێنەی QR</button>
+              </div>
+              <div id="qrStatusBadge" class="status-pill neutral">چاوەڕوانی سکانکردنی QR کۆد...</div>
+              <p id="qrDecodedText" class="domain-meta" dir="ltr"></p>
+              <ul id="qrFindingsList" class="findings-list"></ul>
+              <a id="qrSafeOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-cyber green" hidden style="display:inline-block;margin-top:10px;text-decoration:none;">کردنەوەی لینکە سەلامەتەکە ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="audioTool" class="sub-tool-panel">
+          <div class="sub-panel">
+            <h4>پشکنەری شەپۆلی دەنگ (Deepfake / Synthetic Voice Check)</h4>
+            <p class="status-text">فایلێکی دەنگی (MP3, WAV, M4A, OGG) هەڵبژێرە بۆ پشکنینی ڕێژەی یەکجۆریی فرێکوێنسی و ئاشکراکردنی دەنگی دەستکاریکراو.</p>
+            <div class="btn-row">
+              <input type="file" id="audioInput" accept="audio/*" hidden />
+              <button type="button" id="pickAudioBtn" class="btn-cyber green">هەڵبژاردنی فایلە دەنگییەکە</button>
+            </div>
+            <div id="audioResultBox" hidden style="margin-top:14px;">
+              <div id="audioVerdictBadge" class="status-pill neutral">ئەنجام</div>
+              <p id="audioDetailsText" class="status-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="wifiTool" class="sub-tool-panel">
+          <div class="sub-panel">
+            <h4>پشکنەری ئاسایشی پەیوەندی و تۆڕی ئێستا</h4>
+            <div id="wifiStatusBadge" class="status-pill safe">پەیوەندییەکەت کۆدکراوە (HTTPS)</div>
+            <p id="wifiInfoText" class="status-text"></p>
+            <button type="button" id="recheckWifiBtn" class="btn-cyber cyan">پشکنینەوەی تۆڕ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="qrCanvas" hidden></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script>
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const mCtx = matrixCanvas.getContext("2d");
+    const chars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
+    let drops = [];
+    function setupMatrix() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
+    }
+    setupMatrix(); window.addEventListener("resize", setupMatrix);
+    setInterval(() => {
+      mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      mCtx.font = "bold 15px Consolas, monospace";
+      drops.forEach((y, i) => {
+        mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
+        mCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 15, y * 15);
+        drops[i] = y * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : y + 1;
+      });
+    }, 45);
+
+    document.querySelectorAll(".sub-tool-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".sub-tool-pill").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll(".sub-tool-panel").forEach((panel) => panel.classList.remove("active"));
+        pill.classList.add("active");
+        const target = document.getElementById(pill.dataset.subtool);
+        if (target) target.classList.add("active");
+        if (pill.dataset.subtool === "wifiTool") checkNetworkStatus();
+      });
+    });
+
+    // Hidden Camera Scanner
+    const camVideo = document.getElementById("camVideo");
+    const camOverlayCanvas = document.getElementById("camOverlayCanvas");
+    const camCtx = camOverlayCanvas.getContext("2d", { willReadFrequently: true });
+    const camPlaceholder = document.getElementById("camPlaceholder");
+    const startCamBtn = document.getElementById("startCamBtn");
+    const stopCamBtn = document.getElementById("stopCamBtn");
+    const toggleFlashBtn = document.getElementById("toggleFlashBtn");
+    const camFilterMode = document.getElementById("camFilterMode");
+    const camAlertStatus = document.getElementById("camAlertStatus");
+
+    let camStream = null, camAnimId = null, flashEnabled = false;
+
+    startCamBtn.addEventListener("click", async () => {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        camVideo.srcObject = camStream;
+        await camVideo.play();
+        camPlaceholder.hidden = true;
+        startCamBtn.hidden = true;
+        stopCamBtn.hidden = false;
+
+        const track = camStream.getVideoTracks()[0];
+        const caps = track.getCapabilities ? track.getCapabilities() : {};
+        toggleFlashBtn.disabled = !caps.torch;
+
+        camAlertStatus.className = "status-pill neutral";
+        camAlertStatus.textContent = "سکانەری کامێرا چالاکە — بە هێواشی بەسەر ژوورەکەدا بیگێڕە...";
+        scanCameraFrame();
+      } catch (err) {
+        camAlertStatus.className = "status-pill blocked";
+        camAlertStatus.textContent = "مۆڵەتی کامێرا نەدرا یان کامێرا بەردەست نییە.";
+      }
+    });
+
+    stopCamBtn.addEventListener("click", () => {
+      if (camAnimId) cancelAnimationFrame(camAnimId);
+      if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
+      flashEnabled = false;
+      camPlaceholder.hidden = false;
+      startCamBtn.hidden = false;
+      stopCamBtn.hidden = true;
+      toggleFlashBtn.disabled = true;
+      camAlertStatus.className = "status-pill neutral";
+      camAlertStatus.textContent = "سکانەر وەستێنرا.";
+    });
+
+    toggleFlashBtn.addEventListener("click", async () => {
+      if (!camStream) return;
+      const track = camStream.getVideoTracks()[0];
+      try {
+        flashEnabled = !flashEnabled;
+        await track.applyConstraints({ advanced: [{ torch: flashEnabled }] });
+        toggleFlashBtn.textContent = flashEnabled ? "🔦 فلاش: کراوەیە" : "🔦 فلاش (عەدەسە)";
+      } catch (_) {}
+    });
+
+    function scanCameraFrame() {
+      if (!camStream || camVideo.readyState < 2) {
+        camAnimId = requestAnimationFrame(scanCameraFrame);
+        return;
+      }
+      const w = camVideo.videoWidth || 640;
+      const h = camVideo.videoHeight || 480;
+      if (camOverlayCanvas.width !== w || camOverlayCanvas.height !== h) {
+        camOverlayCanvas.width = w; camOverlayCanvas.height = h;
+      }
+
+      camCtx.drawImage(camVideo, 0, 0, w, h);
+      const frame = camCtx.getImageData(0, 0, w, h);
+      const data = frame.data;
+      const mode = camFilterMode.value;
+
+      let hotspotCount = 0, sumX = 0, sumY = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const isIrGlow = (r > 210 && b > 175 && g < 150) || (r > 235 && g > 210 && b > 235);
+        const isLensGlint = r > 245 && g > 245 && b > 245;
+
+        if ((mode === "ir" && isIrGlow) || (mode === "glint" && isLensGlint) || (mode === "normal" && isIrGlow)) {
+          const pxIdx = i / 4;
+          sumX += pxIdx % w;
+          sumY += Math.floor(pxIdx / w);
+          hotspotCount++;
+        }
+
+        if (mode === "ir") {
+          data[i] = Math.min(255, r * 1.25);
+          data[i + 1] = g * 0.35;
+          data[i + 2] = Math.min(255, b * 1.4);
+        } else if (mode === "glint") {
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const boosted = lum > 220 ? 255 : lum * 0.35;
+          data[i] = boosted; data[i + 1] = boosted; data[i + 2] = boosted;
+        }
+      }
+
+      camCtx.putImageData(frame, 0, 0);
+
+      if (hotspotCount >= 6 && hotspotCount <= 1800) {
+        const cx = sumX / hotspotCount;
+        const cy = sumY / hotspotCount;
+        camCtx.strokeStyle = "#ff2a5f";
+        camCtx.lineWidth = 3;
+        camCtx.beginPath();
+        camCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+        camCtx.stroke();
+
+        camCtx.fillStyle = "#ff2a5f";
+        camCtx.font = "bold 14px Consolas, monospace";
+        camCtx.fillText("IR / LENS SIGNAL", Math.max(10, cx - 55), Math.max(20, cy - 32));
+
+        camAlertStatus.className = "status-pill blocked";
+        camAlertStatus.textContent = "⚠️ خاڵێکی گوماناویی تیشکی ژێر سوور یان عەدەسە دۆزرایەوە! لێی نزیک ببەرەوە و بیپشکنە.";
+      } else {
+        camAlertStatus.className = "status-pill safe";
+        camAlertStatus.textContent = "هیچ خاڵێکی تیشکی ژێر سووری گوماناوی لەم گۆشەیەدا نەدۆزرایەوە.";
+      }
+
+      camAnimId = requestAnimationFrame(scanCameraFrame);
+    }
+
+    // QR Code Scanner
+    function analyzeUrl(rawInput) {
+      const trimmed = rawInput.trim();
+      const hasExplicitHttp = /^http:\/\//i.test(trimmed);
+      const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+      let parsed;
+      try { parsed = new URL(normalized); } catch { return null; }
+      const host = parsed.hostname.toLowerCase();
+      const fullUrl = normalized.toLowerCase();
+      let risk = 0; const findings = [];
+      const officialDomains = ["facebook.com","instagram.com","tiktok.com","snapchat.com","whatsapp.com","google.com","youtube.com","apple.com","microsoft.com","telegram.org","x.com","twitter.com","fib.iq","qicard.net","vercel.app","github.com"];
+      const isOfficial = officialDomains.some((d) => host === d || host.endsWith(`.${d}`));
+      if (hasExplicitHttp) { risk += 25; findings.push({ type: "danger", text: "لینکەکە پرۆتۆکۆڵی ناپارێزراوی HTTP بەکاردەهێنێت." }); }
+      else findings.push({ type: "safe", text: "پەیوەندییەکە پرۆتۆکۆڵی کۆدکراوی HTTPS بەکاردەهێنێت." });
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes("xn--") || trimmed.includes("@")) {
+        risk += 45; findings.push({ type: "danger", text: "نیشانەی فیشینگ و شاردنەوەی سەرچاوە لە لینکەکەدا هەیە." });
+      }
+      const riskyTlds = [".xyz",".top",".tk",".ml",".ga",".cf",".gq",".click",".buzz",".icu"];
+      if (riskyTlds.some((t) => host.endsWith(t))) {
+        risk += 25; findings.push({ type: "danger", text: "پاشگری دۆمەینەکە زۆرترین جار بۆ فیشینگ بەکاردەهێنرێت." });
+      }
+      if (isOfficial) findings.push({ type: "safe", text: `دۆمەینی فەرمی و متمانەپێکراوە (${host}).` });
+      return { host, risk: Math.min(100, risk), findings, normalized };
+    }
+
+    const qrVideo = document.getElementById("qrVideo");
+    const qrPlaceholder = document.getElementById("qrPlaceholder");
+    const startQrCamBtn = document.getElementById("startQrCamBtn");
+    const stopQrCamBtn = document.getElementById("stopQrCamBtn");
+    const qrImageInput = document.getElementById("qrImageInput");
+    const uploadQrBtn = document.getElementById("uploadQrBtn");
+    const qrStatusBadge = document.getElementById("qrStatusBadge");
+    const qrDecodedText = document.getElementById("qrDecodedText");
+    const qrFindingsList = document.getElementById("qrFindingsList");
+    const qrSafeOpenBtn = document.getElementById("qrSafeOpenBtn");
+    const qrCanvas = document.getElementById("qrCanvas");
+    const qrCtx = qrCanvas.getContext("2d", { willReadFrequently: true });
+
+    let qrStream = null, qrAnimId = null;
+
+    startQrCamBtn.addEventListener("click", async () => {
+      try {
+        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+        qrVideo.srcObject = qrStream;
+        await qrVideo.play();
+        qrPlaceholder.hidden = true; startQrCamBtn.hidden = true; stopQrCamBtn.hidden = false;
+        qrStatusBadge.className = "status-pill neutral";
+        qrStatusBadge.textContent = "کامێرا ئاراستەی QR کۆدەکە بکە...";
+        scanQrFrame();
+      } catch (_) {
+        qrStatusBadge.className = "status-pill blocked";
+        qrStatusBadge.textContent = "کامێرا نەکرایەوە — دەتوانیت وێنەی QR کۆدەکە هەڵبژێریت.";
+      }
+    });
+
+    stopQrCamBtn.addEventListener("click", stopQrCamera);
+    function stopQrCamera() {
+      if (qrAnimId) cancelAnimationFrame(qrAnimId);
+      if (qrStream) { qrStream.getTracks().forEach((t) => t.stop()); qrStream = null; }
+      qrPlaceholder.hidden = false; startQrCamBtn.hidden = false; stopQrCamBtn.hidden = true;
+    }
+
+    function scanQrFrame() {
+      if (!qrStream || qrVideo.readyState < 2) { qrAnimId = requestAnimationFrame(scanQrFrame); return; }
+      qrCanvas.width = qrVideo.videoWidth; qrCanvas.height = qrVideo.videoHeight;
+      qrCtx.drawImage(qrVideo, 0, 0, qrCanvas.width, qrCanvas.height);
+      const imgData = qrCtx.getImageData(0, 0, qrCanvas.width, qrCanvas.height);
+      if (typeof jsQR !== "undefined") {
+        const code = jsQR(imgData.data, imgData.width, imgData.height);
+        if (code && code.data) { stopQrCamera(); evaluateQrContent(code.data); return; }
+      }
+      qrAnimId = requestAnimationFrame(scanQrFrame);
+    }
+
+    uploadQrBtn.addEventListener("click", () => qrImageInput.click());
+    qrImageInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      qrImageInput.value = "";
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          qrCanvas.width = img.width; qrCanvas.height = img.height;
+          qrCtx.drawImage(img, 0, 0);
+          const imgData = qrCtx.getImageData(0, 0, img.width, img.height);
+          if (typeof jsQR !== "undefined") {
+            const code = jsQR(imgData.data, imgData.width, imgData.height);
+            if (code && code.data) evaluateQrContent(code.data);
+            else {
+              qrStatusBadge.className = "status-pill warning";
+              qrStatusBadge.textContent = "هیچ QR کۆدێک لەم وێنەیەدا نەدۆزرایەوە.";
+            }
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function evaluateQrContent(content) {
+      qrDecodedText.textContent = `QR CONTENT: ${content}`;
+      qrSafeOpenBtn.hidden = true;
+      const isUrl = /^https?:\/\/|^[a-z0-9-]+\.[a-z]{2,}/i.test(content.trim());
+      if (isUrl) {
+        const analysis = analyzeUrl(content);
+        if (analysis) {
+          if (analysis.risk >= 50) {
+            qrStatusBadge.className = "status-pill blocked";
+            qrStatusBadge.textContent = `⛔ QR کۆدی مەترسیدار (${analysis.risk}%) — مەیکەرەوە!`;
+          } else if (analysis.risk >= 20) {
+            qrStatusBadge.className = "status-pill warning";
+            qrStatusBadge.textContent = `⚠️ QR کۆدی گوماناوی (${analysis.risk}%)`;
+          } else {
+            qrStatusBadge.className = "status-pill safe";
+            qrStatusBadge.textContent = `✅ QR کۆدی سەلامەت (${analysis.risk}%)`;
+            qrSafeOpenBtn.href = analysis.normalized;
+            qrSafeOpenBtn.hidden = false;
+          }
+          qrFindingsList.innerHTML = analysis.findings
+            .map((f) => `<li class="${f.type === "danger" ? "flag-danger" : "flag-safe"}">${f.text}</li>`).join("");
+          return;
+        }
+      }
+      qrStatusBadge.className = "status-pill neutral";
+      qrStatusBadge.textContent = "ناوەرۆکی QR کۆدەکە دەقێکی ئاساییە (لینک نییە)";
+      qrFindingsList.innerHTML = `<li class="flag-safe">ئەم QR کۆدە لینک نییە؛ دڵنیابە پێش بەکارهێنانی ناوەرۆکەکەی.</li>`;
+    }
+
+    // Audio Check
+    const audioInput = document.getElementById("audioInput");
+    const pickAudioBtn = document.getElementById("pickAudioBtn");
+    const audioResultBox = document.getElementById("audioResultBox");
+    const audioVerdictBadge = document.getElementById("audioVerdictBadge");
+    const audioDetailsText = document.getElementById("audioDetailsText");
+
+    pickAudioBtn.addEventListener("click", () => audioInput.click());
+    audioInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      audioInput.value = "";
+      audioResultBox.hidden = false;
+      audioVerdictBadge.className = "status-pill neutral";
+      audioVerdictBadge.textContent = "خەریکی شیکردنەوەی شەپۆلی دەنگ...";
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
+        const channelData = audioBuffer.getChannelData(0);
+
+        let energySum = 0, flatFrames = 0;
+        const step = Math.max(1, Math.floor(channelData.length / 20000));
+        for (let i = step; i < channelData.length; i += step) {
+          const prev = channelData[i - step], curr = channelData[i];
+          energySum += Math.abs(curr);
+          if (Math.abs(curr - prev) < 0.0008) flatFrames++;
+        }
+        const samplesChecked = Math.floor(channelData.length / step);
+        const flatnessRatio = Math.round((flatFrames / samplesChecked) * 100);
+        const avgEnergy = (energySum / samplesChecked).toFixed(4);
+        await ctx.close();
+
+        if (flatnessRatio > 45) {
+          audioVerdictBadge.className = "status-pill warning";
+          audioVerdictBadge.textContent = "گوماناوی • نیشانەی دەنگی دەستکاریکراو یان AI هەیە";
+          audioDetailsText.textContent = `ڕێژەی یەکجۆریی شەپۆل (${flatnessRatio}%) و وزەی ناوەند (${avgEnergy}) نیشانی دەدات دەنگەکە دەستکاری کراوە یان بە AI دروست کراوە.`;
+        } else {
+          audioVerdictBadge.className = "status-pill safe";
+          audioVerdictBadge.textContent = "شەپۆلی دەنگی سروشتی دەرکەوت";
+          audioDetailsText.textContent = `ماوەی دەنگ: ${audioBuffer.duration.toFixed(1)} چرکە • ڕێژەی یەکجۆری: ${flatnessRatio}%.`;
+        }
+      } catch (_) {
+        audioVerdictBadge.className = "status-pill blocked";
+        audioVerdictBadge.textContent = "فایلە دەنگییەکە نەخوێندرایەوە";
+        audioDetailsText.textContent = "تکایە فایلی MP3 یان WAVـی دروست هەڵبژێرە.";
+      }
+    });
+
+    // Wi-Fi Check
+    const wifiStatusBadge = document.getElementById("wifiStatusBadge");
+    const wifiInfoText = document.getElementById("wifiInfoText");
+    const recheckWifiBtn = document.getElementById("recheckWifiBtn");
+
+    function checkNetworkStatus() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const isHttps = window.location.protocol === "https:" || window.location.hostname === "localhost";
+      if (!navigator.onLine) {
+        wifiStatusBadge.className = "status-pill blocked";
+        wifiStatusBadge.textContent = "پەیوەندی ئینتەرنێت بڕاوە";
+        wifiInfoText.textContent = "ئامێرەکەت بە هیچ تۆڕێکەوە نەبەستراوە.";
+        return;
+      }
+      const netType = conn?.type || conn?.effectiveType || "نەناسراو";
+      const speed = conn?.downlink ? `${conn.downlink} Mbps` : "دیاری نەکراوە";
+      wifiStatusBadge.className = isHttps ? "status-pill safe" : "status-pill warning";
+      wifiStatusBadge.textContent = isHttps ? "پەیوەندییەکەت کۆدکراوە (HTTPS)" : "ئاگاداربە • پەیوەندی بێ کۆدکردنە (HTTP)";
+      wifiInfoText.textContent = `جۆری تۆڕ: ${netType} • خێرایی مەزەندەکراو: ${speed}. ئەگەر لەسەر وایفای گشتی (کافێ/هۆتێل)یت، VPN چالاک بکە.`;
+    }
+    recheckWifiBtn.addEventListener("click", checkNetworkStatus);
+    checkNetworkStatus();
+  </script>
+</body>
+</html>

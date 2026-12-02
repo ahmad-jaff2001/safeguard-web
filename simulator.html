@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeGuard CYBER v5.0 // هاوشێوەسازی سۆشیال میدیا SDK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <header class="cyber-nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo-3d"><span>SG</span></div>
+        <div>
+          <h1>SafeGuard <span class="badge-cyber">CYBER v5.0</span></h1>
+          <p class="mono-sub"><span class="pulse-dot"></span> PRE-UPLOAD SDK // پاراستن پێش ناردن</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <a href="index.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[01]</span> پاراستنی وێنە</a>
+        <a href="phishing.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[02]</span> لینکی ساختە</a>
+        <a href="video.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[03]</span> فلتەری ڤیدیۆ</a>
+        <a href="simulator.html" class="tab-btn active" style="text-decoration:none;"><span class="tab-code">[04]</span> سۆشیال میدیا SDK</a>
+        <a href="shield.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[05]</span> کامێرای نهێنی و QR</a>
+        <a href="recovery.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[06]</span> گەڕاندنەوەی هەژمار</a>
+        <a href="ai.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[07]</span> زیرەکی دەستکرد AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 24px;">
+    <section class="tool-section active">
+      <div class="glass-cyber main-panel">
+        <div class="panel-header">
+          <div>
+            <h3><span class="accent-code">[04]</span> هاوشێوەسازی سۆشیال میدیا و مەسنجەر (Pre-Upload SDK Simulator)</h3>
+            <p>ببینە چۆن پلاتفۆرمەکان (سناپچات، مەسنجەر، ئینستاگرام) بە بەکارهێنانی SafeGuard SDK پێش بارکردن ڕێگری لە ناردنی وێنە تۆمارکراوەکان و ڤیدیۆی نەشیاو دەکەن.</p>
+          </div>
+          <div class="mode-switch">
+            <button type="button" class="mode-pill active" data-mode="chat">💬 چات و مەسنجەر</button>
+            <button type="button" class="mode-pill" data-mode="post">🌐 بڵاوکردنەوەی پۆست</button>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-app-window">
+            <div class="sim-app-header">
+              <div class="sim-avatar">SG</div>
+              <div>
+                <strong id="simHeaderTitle">گفتوگۆی تایبەت (Messenger Simulation)</strong>
+                <span id="simHeaderSub" class="sim-sub">پارێزراوە بە SafeGuard Pre-Upload SDK</span>
+              </div>
+              <span class="sdk-tag" dir="ltr">SDK v5.0 ON</span>
+            </div>
+
+            <div class="sim-feed" id="simFeed">
+              <div class="sim-msg incoming">
+                <p>سڵاو! لێرەدا دەتوانیت هەر وێنەیەک کە لە لاپەڕەی [01] تۆمارت کردووە یان ڤیدیۆیەک تاقی بکەیتەوە بزانیت چۆن پێش ناردن بلۆک دەکرێت.</p>
+                <span>سیستەمی پاراستن • ئێستا</span>
+              </div>
+            </div>
+
+            <div id="simStaging" class="sim-staging" hidden>
+              <div class="staging-preview">
+                <img id="simThumbImg" alt="Staged preview" hidden />
+                <div id="simThumbVid" class="vid-badge" hidden>🎬 ڤیدیۆ</div>
+                <div class="staging-info">
+                  <strong id="simFileName">file.jpg</strong>
+                  <span id="simSdkScanState" class="scan-state">خەریکی پشکنینی SDK...</span>
+                </div>
+                <button type="button" id="simCancelMediaBtn" class="btn-icon" title="لابردن">✕</button>
+              </div>
+              <div id="simBlockBanner" class="sim-block-banner" hidden>
+                <strong>⛔ ناردن ڕاگیرا لەلایەن SafeGuard SDK</strong>
+                <p id="simBlockReason"></p>
+              </div>
+            </div>
+
+            <div class="sim-composer">
+              <input type="file" id="simMediaInput" accept="image/*,video/*" hidden />
+              <button type="button" id="simAttachBtn" class="btn-attach" title="ناردنی وێنە یان ڤیدیۆ">📎 میدیا</button>
+              <input type="text" id="simTextInput" placeholder="نامەیەک یان سەردێڕێک بنووسە..." />
+              <button type="button" id="simSendBtn" class="btn-cyber green">ناردن ➤</button>
+            </div>
+          </div>
+
+          <div class="sub-panel sdk-pipeline-panel">
+            <h4>هەنگاوەکانی کارکردنی SDK لەناو ئامێری بەکارهێنەر</h4>
+            <ul class="pipeline-steps">
+              <li id="stepIntercept" class="step-item">
+                <span class="step-num">1</span>
+                <div>
+                  <strong>گرتنی فایل پێش Upload</strong>
+                  <p>ڕاگرتنی فایلەکە لەناو براوسەر پێش ئەوەی بگاتە سێرڤەر.</p>
+                </div>
+              </li>
+              <li id="stepInspect" class="step-item">
+                <span class="step-num">2</span>
+                <div>
+                  <strong>دروستکردنی pHash / سکانکردنی AI</strong>
+                  <p id="stepInspectDetail">0 KB دەنێردرێت بۆ سێرڤەر؛ پشکنین تەنها لەناو ئامێردا دەکرێت.</p>
+                </div>
+              </li>
+              <li id="stepVault" class="step-item">
+                <span class="step-num">3</span>
+                <div>
+                  <strong>بەراوردکردن لەگەڵ Firestore / Vault</strong>
+                  <p id="stepVaultDetail">پشکنینی مەودای هامینگ لە داتابەیسی هاشە پارێزراوەکان.</p>
+                </div>
+              </li>
+              <li id="stepDecision" class="step-item">
+                <span class="step-num">4</span>
+                <div>
+                  <strong>بڕیاری کۆتایی (Allow / Block)</strong>
+                  <p id="stepDecisionDetail">چاوەڕوانی هەڵبژاردنی فایل...</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="hashCanvas" width="8" height="8" hidden></canvas>
+  <canvas id="videoFrameCanvas" width="224" height="224" hidden></canvas>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/nsfwjs@2.4.2/dist/nsfwjs.min.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAvYeexL57JTKR_QJNiYyk8JV5JCPzOvbk",
+      authDomain: "safeguard-495b8.firebaseapp.com",
+      databaseURL: "https://safeguard-495b8-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "safeguard-495b8",
+      storageBucket: "safeguard-495b8.firebasestorage.app",
+      messagingSenderId: "144696450951",
+      appId: "1:144696450951:web:65715e1e92eea0b1653d22",
+      measurementId: "G-SMYYBM0CVZ"
+    };
+    const STORAGE_KEY = "safeguard_hashes_v1";
+    let firestoreDb = null;
+    if (typeof firebase !== "undefined") {
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        firestoreDb = firebase.firestore();
+      } catch (_) {}
+    }
+
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const mCtx = matrixCanvas.getContext("2d");
+    const chars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
+    let drops = [];
+    function setupMatrix() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
+    }
+    setupMatrix(); window.addEventListener("resize", setupMatrix);
+    setInterval(() => {
+      mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      mCtx.font = "bold 15px Consolas, monospace";
+      drops.forEach((y, i) => {
+        mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
+        mCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 15, y * 15);
+        drops[i] = y * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : y + 1;
+      });
+    }, 45);
+
+    const hashCanvas = document.getElementById("hashCanvas");
+    const hashCtx = hashCanvas.getContext("2d", { willReadFrequently: true });
+    function computeAverageHashFromImage(imgElement) {
+      hashCtx.clearRect(0, 0, 8, 8);
+      hashCtx.drawImage(imgElement, 0, 0, 8, 8);
+      const { data } = hashCtx.getImageData(0, 0, 8, 8);
+      const luminances = []; let sum = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+        luminances.push(lum); sum += lum;
+      }
+      const avg = Math.floor(sum / luminances.length);
+      return luminances.map((val) => (val >= avg ? "1" : "0")).join("");
+    }
+    function getHammingDistance(hash1, hash2) {
+      let distance = 0;
+      const len = Math.min(hash1.length, hash2.length);
+      for (let i = 0; i < len; i++) if (hash1[i] !== hash2[i]) distance++;
+      return distance;
+    }
+    async function queryProtectedHashOnly(hash) {
+      if (firestoreDb) {
+        try {
+          const snapshot = await firestoreDb.collection("protected_hashes").get();
+          for (const doc of snapshot.docs) {
+            const data = doc.data();
+            if (!data.hash) continue;
+            const dist = getHammingDistance(hash, data.hash);
+            if (dist <= 5) return { matched: true, source: "Firebase Cloud Firestore", ownerId: data.ownerId || "123", distance: dist };
+          }
+        } catch (_) {}
+      }
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      for (const item of stored) {
+        const dist = getHammingDistance(hash, item.hash);
+        if (dist <= 5) return { matched: true, source: "Local Hash Vault", ownerId: item.ownerId || "123", distance: dist };
+      }
+      return { matched: false };
+    }
+
+    const videoFrameCanvas = document.getElementById("videoFrameCanvas");
+    const videoFrameCtx = videoFrameCanvas.getContext("2d", { willReadFrequently: true });
+    let nsfwModelPromise = null;
+    async function getNsfwModel() {
+      if (typeof nsfwjs === "undefined") return null;
+      if (!nsfwModelPromise) nsfwModelPromise = nsfwjs.load().catch(() => null);
+      return nsfwModelPromise;
+    }
+    async function scanVideoFileWithAI(file) {
+      const objectUrl = URL.createObjectURL(file);
+      const tempVideo = document.createElement("video");
+      tempVideo.muted = true; tempVideo.playsInline = true; tempVideo.preload = "auto"; tempVideo.src = objectUrl;
+      try {
+        await new Promise((res, rej) => { tempVideo.onloadedmetadata = res; tempVideo.onerror = rej; });
+        const duration = Number.isFinite(tempVideo.duration) && tempVideo.duration > 0 ? tempVideo.duration : 1;
+        const sampleCount = Math.min(5, Math.max(3, Math.floor(duration / 2) + 2));
+        const model = await getNsfwModel();
+        let maxRisk = 0, flaggedFrame = null;
+        for (let i = 0; i < sampleCount; i++) {
+          const targetTime = Math.min(duration - 0.1, (duration / (sampleCount + 1)) * (i + 1));
+          await new Promise((res) => {
+            const fn = () => { tempVideo.removeEventListener("seeked", fn); res(); };
+            tempVideo.addEventListener("seeked", fn);
+            tempVideo.currentTime = Math.max(0, targetTime);
+          });
+          videoFrameCtx.drawImage(tempVideo, 0, 0, 224, 224);
+          let frameRisk = 0;
+          if (model) {
+            const preds = await model.classify(videoFrameCanvas);
+            const porn = preds.find((p) => p.className === "Porn")?.probability || 0;
+            const hentai = preds.find((p) => p.className === "Hentai")?.probability || 0;
+            const sexy = preds.find((p) => p.className === "Sexy")?.probability || 0;
+            frameRisk = Math.round(Math.min(100, (porn + hentai) * 100 + sexy * 45));
+          }
+          if (frameRisk > maxRisk) { maxRisk = frameRisk; flaggedFrame = i + 1; }
+          if (maxRisk >= 70) break;
+        }
+        return { risk: maxRisk, blocked: maxRisk >= 55, samples: sampleCount, flaggedFrame };
+      } finally { URL.revokeObjectURL(objectUrl); }
+    }
+
+    const simHeaderTitle = document.getElementById("simHeaderTitle");
+    const simHeaderSub = document.getElementById("simHeaderSub");
+    const simFeed = document.getElementById("simFeed");
+    const simStaging = document.getElementById("simStaging");
+    const simThumbImg = document.getElementById("simThumbImg");
+    const simThumbVid = document.getElementById("simThumbVid");
+    const simFileName = document.getElementById("simFileName");
+    const simSdkScanState = document.getElementById("simSdkScanState");
+    const simCancelMediaBtn = document.getElementById("simCancelMediaBtn");
+    const simBlockBanner = document.getElementById("simBlockBanner");
+    const simBlockReason = document.getElementById("simBlockReason");
+    const simMediaInput = document.getElementById("simMediaInput");
+    const simAttachBtn = document.getElementById("simAttachBtn");
+    const simTextInput = document.getElementById("simTextInput");
+    const simSendBtn = document.getElementById("simSendBtn");
+
+    const stepIntercept = document.getElementById("stepIntercept");
+    const stepInspect = document.getElementById("stepInspect");
+    const stepInspectDetail = document.getElementById("stepInspectDetail");
+    const stepVault = document.getElementById("stepVault");
+    const stepVaultDetail = document.getElementById("stepVaultDetail");
+    const stepDecision = document.getElementById("stepDecision");
+    const stepDecisionDetail = document.getElementById("stepDecisionDetail");
+
+    let simMode = "chat";
+    let stagedMedia = null;
+    let simIsBlocked = false;
+    let simIsScanning = false;
+
+    document.querySelectorAll(".mode-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".mode-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        simMode = pill.dataset.mode;
+        if (simMode === "chat") {
+          simHeaderTitle.textContent = "گفتوگۆی تایبەت (Messenger Simulation)";
+          simHeaderSub.textContent = "پارێزراوە بە SafeGuard Pre-Upload SDK";
+          simSendBtn.textContent = "ناردن ➤";
+        } else {
+          simHeaderTitle.textContent = "بڵاوکردنەوەی پۆست (Social Post Simulation)";
+          simHeaderSub.textContent = "پشکنینی پێشوەختەی SafeGuard پێش بڵاوبوونەوە";
+          simSendBtn.textContent = "بڵاوکردنەوە 🌐";
+        }
+      });
+    });
+
+    function resetPipeline() {
+      [stepIntercept, stepInspect, stepVault, stepDecision].forEach((el) => el.classList.remove("active-ok", "active-block"));
+      stepInspectDetail.textContent = "0 KB دەنێردرێت بۆ سێرڤەر؛ پشکنین تەنها لەناو ئامێردا دەکرێت.";
+      stepVaultDetail.textContent = "پشکنینی مەودای هامینگ لە داتابەیسی هاشە پارێزراوەکان.";
+      stepDecisionDetail.textContent = "چاوەڕوانی هەڵبژاردنی فایل...";
+    }
+
+    function clearStagedMedia() {
+      stagedMedia = null; simIsBlocked = false; simIsScanning = false;
+      simStaging.hidden = true; simBlockBanner.hidden = true;
+      simThumbImg.hidden = true; simThumbVid.hidden = true;
+      simThumbImg.src = ""; simSendBtn.disabled = false;
+      resetPipeline();
+    }
+
+    simAttachBtn.addEventListener("click", () => simMediaInput.click());
+    simCancelMediaBtn.addEventListener("click", clearStagedMedia);
+
+    simMediaInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      simMediaInput.value = "";
+      await inspectStagedFile(file);
+    });
+
+    async function inspectStagedFile(file) {
+      clearStagedMedia();
+      simIsScanning = true;
+      simSendBtn.disabled = true;
+      simStaging.hidden = false;
+      simFileName.textContent = file.name;
+      simSdkScanState.className = "scan-state scanning";
+      simSdkScanState.textContent = "خەریکی پشکنینی SDK لەناو ئامێردا...";
+      stepIntercept.classList.add("active-ok");
+
+      if (file.type.startsWith("image/")) {
+        const dataUrl = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        });
+
+        simThumbImg.src = dataUrl;
+        simThumbImg.hidden = false;
+
+        const tempImg = new Image();
+        tempImg.src = dataUrl;
+        await new Promise((resolve) => { tempImg.onload = resolve; });
+
+        const hash = computeAverageHashFromImage(tempImg);
+        stepInspect.classList.add("active-ok");
+        stepInspectDetail.textContent = `پەنجەمۆری ٦٤-بتی دروست کرا: ${hash.slice(0, 16)}...`;
+
+        const match = await queryProtectedHashOnly(hash);
+        if (match.matched) {
+          simIsBlocked = true; simIsScanning = false; simSendBtn.disabled = true;
+          simSdkScanState.className = "scan-state blocked";
+          simSdkScanState.textContent = "⛔ بلۆک کرا (وێنەی پارێزراو)";
+          simBlockBanner.hidden = false;
+          simBlockReason.textContent = `ئەم وێنەیە پێشتر بە ناسنامەی (${match.ownerId}) لە ${match.source} تۆمار کراوە (هامینگ: ${match.distance}). ناردنی ڕاگیرا!`;
+
+          stepVault.classList.add("active-block");
+          stepVaultDetail.textContent = `هاوشێوەبوون دۆزرایەوە لە ${match.source} (Owner ID: ${match.ownerId}).`;
+          stepDecision.classList.add("active-block");
+          stepDecisionDetail.textContent = "BLOCKED: دوگمەی ناردن قفڵ کرا و فایلەکە نەچووە دەرەوە.";
+        } else {
+          stagedMedia = { type: "image", src: dataUrl, name: file.name };
+          simIsBlocked = false; simIsScanning = false; simSendBtn.disabled = false;
+          simSdkScanState.className = "scan-state ok";
+          simSdkScanState.textContent = "✅ سەلامەتە • ئامادەیە بۆ ناردن";
+
+          stepVault.classList.add("active-ok");
+          stepVaultDetail.textContent = "هیچ پەنجەمۆرێکی قەدەغەکراو نەدۆزرایەوە.";
+          stepDecision.classList.add("active-ok");
+          stepDecisionDetail.textContent = "ALLOWED: مۆڵەتی ناردن درا.";
+        }
+      } else if (file.type.startsWith("video/")) {
+        simThumbVid.hidden = false;
+        stepInspect.classList.add("active-ok");
+        stepInspectDetail.textContent = "سکانکردنی فرەیمەکانی ڤیدیۆ بە AI لەناو براوسەردا...";
+
+        try {
+          const res = await scanVideoFileWithAI(file);
+          if (res.blocked) {
+            simIsBlocked = true; simIsScanning = false; simSendBtn.disabled = true;
+            simSdkScanState.className = "scan-state blocked";
+            simSdkScanState.textContent = `⛔ بلۆک کرا (نەشیاوی: ${res.risk}%)`;
+            simBlockBanner.hidden = false;
+            simBlockReason.textContent = `فلتەری AI ناوەرۆکی نەشیاوی بە ڕێژەی ${res.risk}% دۆزییەوە و پێش بارکردن ڕایگرت.`;
+
+            stepVault.classList.add("active-block");
+            stepVaultDetail.textContent = `فرەیمی ${res.flaggedFrame} ئاڵای سووری وەرگرت (${res.risk}%).`;
+            stepDecision.classList.add("active-block");
+            stepDecisionDetail.textContent = "BLOCKED: بڵاوکردنەوەی ڤیدیۆکە قەدەغە کرا.";
+          } else {
+            stagedMedia = { type: "video", name: file.name };
+            simIsBlocked = false; simIsScanning = false; simSendBtn.disabled = false;
+            simSdkScanState.className = "scan-state ok";
+            simSdkScanState.textContent = `✅ سەلامەتە (${res.risk}%) • ئامادەیە`;
+
+            stepVault.classList.add("active-ok");
+            stepVaultDetail.textContent = `پشکنینی ${res.samples} فرەیم تەواو بوو بێ کێشە.`;
+            stepDecision.classList.add("active-ok");
+            stepDecisionDetail.textContent = "ALLOWED: مۆڵەتی ناردنی ڤیدیۆ درا.";
+          }
+        } catch (err) {
+          simIsBlocked = true; simIsScanning = false;
+          simSdkScanState.className = "scan-state blocked";
+          simSdkScanState.textContent = "هەڵە لە خوێندنەوەی ڤیدیۆ";
+        }
+      }
+    }
+
+    function sendSimulatedMessage() {
+      if (simIsBlocked || simIsScanning) return;
+      const text = simTextInput.value.trim();
+      if (!text && !stagedMedia) return;
+
+      const msgEl = document.createElement("div");
+      msgEl.className = "sim-msg outgoing";
+
+      if (stagedMedia?.type === "image") {
+        const img = document.createElement("img");
+        img.src = stagedMedia.src;
+        msgEl.appendChild(img);
+      } else if (stagedMedia?.type === "video") {
+        const pVid = document.createElement("p");
+        pVid.textContent = `🎬 ڤیدیۆی پشکنراو: ${stagedMedia.name}`;
+        msgEl.appendChild(pVid);
+      }
+
+      if (text) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        msgEl.appendChild(p);
+      }
+
+      const meta = document.createElement("span");
+      meta.textContent = simMode === "chat" ? "تۆ • نێردرا بە سەلامەتی ✓" : "پۆستەکەت • بڵاوکرایەوە ✓";
+      msgEl.appendChild(meta);
+
+      simFeed.appendChild(msgEl);
+      simFeed.scrollTop = simFeed.scrollHeight;
+      simTextInput.value = "";
+      clearStagedMedia();
+    }
+
+    simSendBtn.addEventListener("click", sendSimulatedMessage);
+    simTextInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendSimulatedMessage();
+    });
+  </script>
+</body>
+</html>

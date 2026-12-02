@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeGuard CYBER v5.0 // یاریدەدەری زیرەکی کوردی AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <header class="cyber-nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo-3d"><span>SG</span></div>
+        <div>
+          <h1>SafeGuard <span class="badge-cyber">CYBER v5.0</span></h1>
+          <p class="mono-sub"><span class="pulse-dot"></span> SAFEGUARD AI // یاریدەدەری کوردیی ئاسایش</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <a href="index.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[01]</span> پاراستنی وێنە</a>
+        <a href="phishing.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[02]</span> لینکی ساختە</a>
+        <a href="video.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[03]</span> فلتەری ڤیدیۆ</a>
+        <a href="simulator.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[04]</span> سۆشیال میدیا SDK</a>
+        <a href="shield.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[05]</span> کامێرای نهێنی و QR</a>
+        <a href="recovery.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[06]</span> گەڕاندنەوەی هەژمار</a>
+        <a href="ai.html" class="tab-btn active" style="text-decoration:none;"><span class="tab-code">[07]</span> زیرەکی دەستکرد AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 24px;">
+    <section class="tool-section active">
+      <div class="glass-cyber main-panel">
+        <div class="panel-header">
+          <div>
+            <h3><span class="accent-code">[07]</span> یاریدەدەری زیرەکی ئاسایشی دیجیتاڵی (SafeGuard Kurdish AI)</h3>
+            <p>پرسیار بکە بە زمانی کوردی دەربارەی چۆنیەتی پاراستنی هەژمارەکانت، ناسینەوەی فێڵی بانکی و فیشینگ، یان چۆنیەتی بەکارهێنانی بەشەکانی SafeGuard.</p>
+          </div>
+          <div class="user-id-box">
+            <label for="geminiKeyInput">Gemini API Key (ئارەزوومەندانە):</label>
+            <input type="password" id="geminiKeyInput" dir="ltr" placeholder="AIzaSy..." />
+          </div>
+        </div>
+
+        <div class="quick-samples">
+          <span>پرسیاری خێرا:</span>
+          <button type="button" class="ai-chip" data-q="سیستەمی SafeGuard چۆن کار دەکات؟">سیستەمی SafeGuard چۆن کار دەکات؟</button>
+          <button type="button" class="ai-chip" data-q="چۆن کامێرای نهێنی لە ژووری هۆتێل بدۆزمەوە؟">چۆن کامێرای نهێنی بدۆزمەوە؟</button>
+          <button type="button" class="ai-chip" data-q="سناپچاتەکەم هاک کراوە چی بکەم؟">سناپچاتەکەم هاک کراوە چی بکەم؟</button>
+          <button type="button" class="ai-chip" data-q="چۆن بزانم لینکێک ساختەیە یان ڕاستەقینە؟">چۆن بزانم لینکێک ساختەیە؟</button>
+        </div>
+
+        <div class="ai-chat-box">
+          <div id="aiChatFeed" class="sim-feed" style="height: 300px;">
+            <div class="sim-msg incoming">
+              <p>بەخێربێیت بۆ یاریدەدەری زیرەکی SafeGuard! من ئامادەم بە زمانی کوردی وەڵامی هەموو پرسیارەکانت بدەمەوە دەربارەی ئاسایشی دیجیتاڵی، پاراستنی وێنە و هەژمارەکانت، و چۆنیەتی بەکارهێنانی ئەم سیستەمە.</p>
+              <span>SafeGuard AI • ئامادەیە</span>
+            </div>
+          </div>
+
+          <div class="sim-composer">
+            <input type="text" id="aiUserInput" placeholder="پرسیارەکەت لێرە بنووسە..." />
+            <button type="button" id="aiSendBtn" class="btn-cyber green">ناردنی پرسیار ➤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const mCtx = matrixCanvas.getContext("2d");
+    const chars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
+    let drops = [];
+    function setupMatrix() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
+    }
+    setupMatrix(); window.addEventListener("resize", setupMatrix);
+    setInterval(() => {
+      mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      mCtx.font = "bold 15px Consolas, monospace";
+      drops.forEach((y, i) => {
+        mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
+        mCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 15, y * 15);
+        drops[i] = y * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : y + 1;
+      });
+    }, 45);
+
+    const aiChatFeed = document.getElementById("aiChatFeed");
+    const aiUserInput = document.getElementById("aiUserInput");
+    const aiSendBtn = document.getElementById("aiSendBtn");
+    const geminiKeyInput = document.getElementById("geminiKeyInput");
+
+    function appendAiMessage(text, isUser = false) {
+      const msg = document.createElement("div");
+      msg.className = `sim-msg ${isUser ? "outgoing" : "incoming"}`;
+
+      const p = document.createElement("p");
+      p.textContent = text;
+      msg.appendChild(p);
+
+      const meta = document.createElement("span");
+      meta.textContent = isUser ? "تۆ • ئێستا" : "SafeGuard AI • ئێستا";
+      msg.appendChild(meta);
+
+      aiChatFeed.appendChild(msg);
+      aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
+    }
+
+    function getBuiltInKurdishReply(question) {
+      const q = question.toLowerCase();
+
+      if (q.includes("چۆن کار دەکات") || q.includes("safeguard") || q.includes("سیستەم")) {
+        return "سیستەمی SafeGuard قەڵغانێکی گشتگیری سایبەرییە کە بە تەواوی لەناو ئامێرەکەی خۆتدا (Client-Side) کار دەکات و 0 KB فایلی تایبەت دەنێرێت بۆ سێرڤەر.\n٧ لاپەڕەی سەربەخۆی هەیە: پاراستنی وێنە (pHash)، پشکنینی لینکی ساختە، فلتەری ڤیدیۆی AI، هاوشێوەسازی سۆشیال میدیا، پشکنینی کامێرای نهێنی و QR کۆد، گەڕاندنەوەی هەژمار، و یاریدەدەری زیرەکی کوردی.";
+      }
+
+      if (q.includes("کامێرا") || q.includes("هۆتێل") || q.includes("نهێنی")) {
+        return "بۆ دۆزینەوەی کامێرای نهێنی:\n1. بچۆ لاپەڕەی [05] کامێرای نهێنی و QR.\n2. ژوورەکە تاریک بکە و فلتەری (IR Night) هەڵبژێرە بۆ بینینی تیشکی ژێر سوور.\n3. دواتر فلاش هەڵبکە و فلتەری (Glint) بەکاربهێنە بۆ دۆزینەوەی درەوشانەوەی عەدەسە لەناو پلاک، سەعات و ئاوێنەدا.";
+      }
+
+      if (q.includes("سناپ") || q.includes("هاک") || q.includes("پاسۆرد") || q.includes("فەیسبووک") || q.includes("ئینستا")) {
+        return "ئەگەر هەژمارەکەت هاک کراوە یان پاسۆردت بیرچووە:\n1. بچۆ لاپەڕەی [06] گەڕاندنەوەی هەژمار و داواکاریی فەرمی دروست بکە.\n2. تەنها لینکی فەرمیی کۆمپانیاکە بەکاربهێنە.\n3. هەرگیز کارتی نیشتیمانی یان وێنەی سێڵفی مەنێرە بۆ هیچ پەیج و کەسێکی نەناسراو بە ناوی گەڕاندنەوەی ئەکاونتەوە!";
+      }
+
+      if (q.includes("لینک") || q.includes("فیشینگ") || q.includes("بانک") || q.includes("ساختە")) {
+        return "پێش کلیککردن لە هەر لینکێکی گوماناوی:\n1. کۆپی بکە و بیخەرە لاپەڕەی [02] لینکی ساختە تا ڕێژەی مەترسییەکەی بزانیت.\n2. هەرگیز کۆدی OTPـی بانک (Qi Card یان FIB) بە هیچ کەسێک مەدە.\n3. لە کاتی سکانکردنی QR کۆد لە شوێنە گشتییەکاندا، لاپەڕەی [05] سکانەری QR بەکاربهێنە.";
+      }
+
+      if (q.includes("وێنە") || q.includes("کۆپیرایت") || q.includes("phash")) {
+        return "لە لاپەڕەی [01] پاراستنی وێنە، وێنەکەت دەگۆڕدرێت بۆ کۆدێکی ژمارەیی ٦٤-بتی (pHash) بەبێ ئەوەی وێنەکە بچێتە سەر سێرڤەر. پاشان لە لاپەڕەی [04] دەتوانیت تاقی بکەیتەوە و ببینیت چۆن پێش ناردن بلۆک دەکرێت.";
+      }
+
+      if (q.includes("ڤیدیۆ") || q.includes("نەشیاو")) {
+        return "لاپەڕەی [03] فلتەری ڤیدیۆ بە زیرەکی دەستکردی TensorFlow.js فرەیمەکانی ڤیدیۆ لەناو براوسەرەکەتدا دەپشکنێت و ڕێگە لە بڵاوبوونەوەی ناوەرۆکی نەشیاو دەگرێت.";
+      }
+
+      return "سوپاس بۆ پرسیارەکەت! من یاریدەدەری تایبەتی سیستەمی SafeGuardـم. دەتوانیت پرسیارم لێ بکەیت دەربارەی:\n• چۆنیەتی کارکردنی SafeGuard\n• ئاشکراکردنی کامێرای نهێنی\n• پشکنینی لینکی ساختە و QR کۆد\n• گەڕاندنەوەی سناپچات و هەژمارەکان\n• پاراستنی وێنە (pHash) و فلتەری ڤیدیۆ";
+    }
+
+    async function askSafeGuardAI(question) {
+      const apiKey = geminiKeyInput.value.trim();
+
+      if (!apiKey) {
+        setTimeout(() => {
+          appendAiMessage(getBuiltInKurdishReply(question), false);
+        }, 300);
+        return;
+      }
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: `تۆ یاریدەدەری فەرمیی سیستەمی ئاسایشی دیجیتاڵی SafeGuard CYBER v5.0ـیت. تەنها بە زمانی کوردیی سۆرانیی ڕوون، کورت و دڵسۆزانە وەڵامی بەکارهێنەران بدەرەوە دەربارەی ئاسایشی دیجیتاڵی و بەشەکانی SafeGuard.\n\nپرسیاری بەکارهێنەر: ${question}`
+                  }
+                ]
+              }
+            ]
+          })
+        });
+
+        const data = await response.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        appendAiMessage(reply || getBuiltInKurdishReply(question), false);
+      } catch (_) {
+        appendAiMessage(getBuiltInKurdishReply(question), false);
+      }
+    }
+
+    function handleAiSend() {
+      const q = aiUserInput.value.trim();
+      if (!q) return;
+      appendAiMessage(q, true);
+      aiUserInput.value = "";
+      askSafeGuardAI(q);
+    }
+
+    aiSendBtn.addEventListener("click", handleAiSend);
+    aiUserInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleAiSend();
+    });
+
+    document.querySelectorAll(".ai-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        aiUserInput.value = chip.dataset.q;
+        handleAiSend();
+      });
+    });
+  </script>
+</body>
+</html>
