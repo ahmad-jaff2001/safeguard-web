@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeGuard CYBER v5.0 // پسپۆڕی زیرەکی سایبەری AI</title>
+  <title>SafeGuard CYBER v5.0 // پاراستنی وێنە (pHash)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,203 +16,477 @@
         <div class="logo-3d"><span>SG</span></div>
         <div>
           <h1>SafeGuard <span class="badge-cyber">CYBER v5.0</span></h1>
-          <p class="mono-sub"><span class="pulse-dot"></span> CYBERSECURITY AI // پسپۆڕی ئاسایشی دیجیتاڵی</p>
+          <p class="mono-sub"><span class="pulse-dot"></span> SHIELD ACTIVE // قەڵغانی پاراستنی دیجیتاڵی</p>
         </div>
       </div>
 
-      <nav class="nav-pills">
-        <a href="index.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[01]</span> پاراستنی وێنە</a>
+      <nav class="nav-pills" aria-label="سەرەکی">
+        <a href="index.html" class="tab-btn active" style="text-decoration:none;"><span class="tab-code">[01]</span> پاراستنی وێنە</a>
         <a href="phishing.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[02]</span> لینکی ساختە</a>
         <a href="video.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[03]</span> فلتەری ڤیدیۆ</a>
         <a href="simulator.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[04]</span> سۆشیال میدیا SDK</a>
         <a href="shield.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[05]</span> کامێرای نهێنی و QR</a>
         <a href="recovery.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[06]</span> گەڕاندنەوەی هەژمار</a>
-        <a href="ai.html" class="tab-btn active" style="text-decoration:none;"><span class="tab-code">[07]</span> زیرەکی دەستکرد AI</a>
+        <a href="ai.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[07]</span> زیرەکی دەستکرد AI</a>
       </nav>
     </div>
   </header>
 
-  <main class="container" style="margin-top: 24px;">
+  <main class="container">
+    <section class="hero-3d glass-cyber">
+      <div class="hero-content">
+        <span class="pill-cyber" dir="ltr">&gt;_ CLIENT-SIDE SECURITY SUITE • ZERO MEDIA UPLOAD • 7 MODULES</span>
+        <h2>قەڵغانی گشتگیری سایبەری بۆ پاراستنی خەڵک لە فێڵ، هاککردن و هەڕەشەی دیجیتاڵی</h2>
+        <p>هەموو پشکنینەکانی وێنە، ڤیدیۆ، کامێرای نهێنی، QR کۆد، دەنگی ساختە و لینکەکان ڕاستەوخۆ لەناو مۆبایل و براوسەرەکەتدا ئەنجام دەدرێن بەبێ ناردنی هیچ فایلێکی تایبەت بۆ سێرڤەر.</p>
+        <div class="stats-grid">
+          <div class="stat-box"><strong dir="ltr">0 KB</strong><span>ناردنی فایلی تایبەت</span></div>
+          <div class="stat-box"><strong dir="ltr" id="vaultCountStat">0</strong><span>وێنەی پارێزراو لە Vault</span></div>
+          <div class="stat-box"><strong dir="ltr">24/7 AI</strong><span>یاریدەدەری کوردیی ئاسایش</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="radar-shield">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="radar-sweep"></div>
+          <div class="shield-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 2L4 5.5v6.2c0 5.2 3.4 10 8 11.3 4.6-1.3 8-6.1 8-11.3V5.5L12 2z" />
+              <path d="M9 12.2l2.1 2.1 4.2-4.5" />
+            </svg>
+            <span dir="ltr">SAFEGUARD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="tool-section active">
       <div class="glass-cyber main-panel">
         <div class="panel-header">
           <div>
-            <h3><span class="accent-code">[07]</span> پسپۆڕی زیرەکی ئاسایشی سایبەری (SafeGuard Cyber AI)</h3>
-            <p>گفتوگۆی ڕاستەوخۆ بە زمانی کوردی دەربارەی هاک، پاراستنی هەژمار، فێڵی بانکی، ڤایرۆس، و شیکردنەوەی هەر کێشەیەکی دیجیتاڵی.</p>
+            <h3><span class="accent-code">[01]</span> قەڵغانی پاراستنی مافی وێنە (pHash Shield)</h3>
+            <p>وێنەکە لەناو ئامێرەکەی خۆتدا دەگۆڕدرێت بۆ کۆدی ٦٤-بتی و لە تۆماری پاراستن (Firestore + Local Vault) پاشەکەوت دەکرێت تا لە هەموو شوێنێک بلۆک بکرێت.</p>
           </div>
-          <div class="user-id-box">
-            <label for="geminiKeyInput">Gemini API Key:</label>
-            <input type="password" id="geminiKeyInput" dir="ltr" placeholder="AIzaSy..." />
-            <button type="button" id="saveKeyBtn" class="btn-cyber cyan" style="padding: 8px 12px;">پاشەکەوت</button>
-          </div>
-        </div>
-
-        <div class="quick-samples">
-          <span>پرسیاری خێرا:</span>
-          <button type="button" class="ai-chip" data-q="چۆن بە تەواوی هەژمارەکانی سناپچات و ئینستاگرامم لە هاک بپارێزم؟">پاراستنی سناپ و ئینستا</button>
-          <button type="button" class="ai-chip" data-q="گومانم هەیە مۆبایلەکەم هاک کرابێت یان سیخوڕی بەسەرەوە بێت، چۆن دڵنیا ببمەوە؟">پشکنینی هاکبوونی مۆبایل</button>
-          <button type="button" class="ai-chip" data-q="فێڵە بانکییەکانی کوردستان (Qi Card و FIB) چین و چۆن خۆمانیان لێ بپارێزین؟">پاراستنی کارتی بانکی</button>
-          <button type="button" class="ai-chip" data-q="چۆن پاسۆردێکی زۆر بەهێز دروست بکەم کە هاک نەکرێت؟">دروستکردنی پاسۆردی بەهێز</button>
-        </div>
-
-        <div class="ai-chat-box">
-          <div id="aiChatFeed" class="sim-feed" style="height: 360px;">
-            <div class="sim-msg incoming">
-              <p>سڵاو! من **SafeGuard Cyber AI**ـم، پسپۆڕی تۆ لە بواری ئاسایشی سایبەری (Cybersecurity). دەتوانیت هەر پرسیارێکت هەیە بە زمانی کوردی لێم بکەیت؛ لە پاراستنی هەژمار و مۆبایلەوە تا ناسینەوەی هێرشە ئەلیکترۆنییەکان و چارەسەرکردنیان.</p>
-              <span>SafeGuard AI • ئامادەیە</span>
+          <div class="panel-controls">
+            <div class="user-id-box">
+              <label for="userIdInput">ناسنامە (ID):</label>
+              <input type="text" id="userIdInput" value="123" maxlength="32" autocomplete="off" />
             </div>
+            <button type="button" id="clearHashesBtn" class="btn-ghost">پاککردنەوەی تۆماری ناوخۆیی</button>
+          </div>
+        </div>
+
+        <div class="upload-zone" id="uploadBox" role="region" aria-label="ناوچەی هەڵبژاردنی وێنە">
+          <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/gif,image/*" hidden />
+          <div class="cyber-icon">🧬</div>
+          <button type="button" class="btn-cyber green" id="pickImageBtn">هەڵبژاردن و تۆمارکردنی وێنە</button>
+          <p class="hint">یان وێنەکە ڕابکێشە بۆ ناو ناوچەی سکان (PNG, JPG, WEBP — تا 25MB)</p>
+        </div>
+
+        <div class="result-grid" id="previewGrid" hidden>
+          <div class="sub-panel">
+            <h4>پێشبینینی وێنە</h4>
+            <div class="img-frame">
+              <img id="imagePreview" alt="پێشبینینی وێنەی هەڵبژێردراو" />
+            </div>
+            <p id="fileMetaText" class="domain-meta" dir="ltr" style="margin-top:10px;"></p>
           </div>
 
-          <div class="sim-composer">
-            <input type="text" id="aiUserInput" placeholder="پرسیارەکەت یان کێشە ئەمنییەکەت لێرە بنووسە..." />
-            <button type="button" id="aiSendBtn" class="btn-cyber green">ناردن ➤</button>
+          <div class="sub-panel">
+            <h4>ئەنجامی پشکنینی تۆماری پاراستن (Hash Vault)</h4>
+            <div id="statusBadge" class="status-pill neutral">چاوەڕوانی سکان...</div>
+            <p id="statusMessage" class="status-text"></p>
+
+            <label for="hashOutput" class="field-label">کۆدی pHash (٦٤ بت):</label>
+            <textarea id="hashOutput" rows="3" dir="ltr" readonly placeholder="010101..."></textarea>
+
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" id="copyHashBtn" class="btn-cyber cyan">کۆپیکردنی کۆدی pHash</button>
+              <a href="simulator.html" class="btn-ghost" style="text-decoration:none;">تاقیکردنەوە لە SDK ↗</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <canvas id="hashCanvas" width="8" height="8" hidden></canvas>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
-    const matrixCanvas = document.getElementById("matrixCanvas");
-    const mCtx = matrixCanvas.getContext("2d");
-    const chars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
-    let drops = [];
-    function setupMatrix() {
-      matrixCanvas.width = window.innerWidth;
-      matrixCanvas.height = window.innerHeight;
-      drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
-    }
-    setupMatrix(); window.addEventListener("resize", setupMatrix);
-    setInterval(() => {
-      mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
-      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-      mCtx.font = "bold 15px Consolas, monospace";
-      drops.forEach((y, i) => {
-        mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
-        mCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 15, y * 15);
-        drops[i] = y * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : y + 1;
-      });
-    }, 45);
+    (() => {
+      "use strict";
 
-    const aiChatFeed = document.getElementById("aiChatFeed");
-    const aiUserInput = document.getElementById("aiUserInput");
-    const aiSendBtn = document.getElementById("aiSendBtn");
-    const geminiKeyInput = document.getElementById("geminiKeyInput");
-    const saveKeyBtn = document.getElementById("saveKeyBtn");
+      /* ========================
+         1. CONFIG & CONSTANTS
+      ======================== */
+      const STORAGE_KEY = "safeguard_hashes_v1";
+      const HAMMING_THRESHOLD = 5;
+      const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024; // 25MB
+      const FIRESTORE_TIMEOUT_MS = 4000;
 
-    // پاشەکەوتکردنی API Key لەناو براوسەر
-    const savedKey = localStorage.getItem("safeguard_gemini_key");
-    if (savedKey) geminiKeyInput.value = savedKey;
+      const firebaseConfig = {
+        apiKey: "AIzaSyAvYeexL57JTKR_QJNiYyk8JV5JCPzOvbk",
+        authDomain: "safeguard-495b8.firebaseapp.com",
+        databaseURL: "https://safeguard-495b8-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "safeguard-495b8",
+        storageBucket: "safeguard-495b8.firebasestorage.app",
+        messagingSenderId: "144696450951",
+        appId: "1:144696450951:web:65715e1e92eea0b1653d22",
+        measurementId: "G-SMYYBM0CVZ"
+      };
 
-    saveKeyBtn.addEventListener("click", () => {
-      const val = geminiKeyInput.value.trim();
-      if (val) {
-        localStorage.setItem("safeguard_gemini_key", val);
-        saveKeyBtn.textContent = "سەیڤ کرا ✓";
-        setTimeout(() => (saveKeyBtn.textContent = "پاشەکەوت"), 1800);
-      }
-    });
-
-    // مێژووی گفتوگۆ بۆ ئەوەی AI قسەکانی پێشووی بیر بمێنێتەوە
-    const chatHistory = [];
-
-    const SYSTEM_PROMPT = `تۆ پسپۆڕێکی باڵای ئاسایشی سایبەری (Senior Cybersecurity Specialist) و یاریدەدەری فەرمیی سیستەمی SafeGuard CYBER v5.0ـیت.
-ڕێنماییەکان:
-1. هەمیشە بە زمانی کوردیی سۆرانیی ڕوون، زانستی، ورد و دڵسۆزانە وەڵام بدەرەوە.
-2. پسپۆڕیت لە هەموو بوارەکانی Cybersecurity هەیە: پاراستنی سۆشیال میدیا (Snapchat, Instagram, Facebook, TikTok, Telegram)، ئاسایشی مۆبایل (iOS و Android)، ناسینەوەی فیشینگ (Phishing) و لینکە ساختەکان، پاراستنی کارتی بانکی (Qi Card, FIB) و کۆدی OTP، مالوێر و سیخوڕی، وایفای و VPN، تەشفیرکردن (Encryption)، و پاراستنی وێنە و ڤیدیۆ.
-3. هەرگیز ڕێگەی هاککردنی خەڵک یان زیانگەیاندن فێری کەس مەکە؛ تەنها ڕێگاکانی خۆپاراستن، پشکنین و بەرگریکردن (Defensive Security) ڕوون بکەرەوە.
-4. وەڵامەکانت بە خاڵبەندیی ڕێکوپێک و هەنگاو بە هەنگاو بنووسە تا بەکارهێنەر بە ئاسانی جێبەجێیان بکات.`;
-
-    function appendAiMessage(text, isUser = false, isTemp = false) {
-      const msg = document.createElement("div");
-      msg.className = `sim-msg ${isUser ? "outgoing" : "incoming"}`;
-      if (isTemp) msg.id = "aiTypingMsg";
-
-      const p = document.createElement("p");
-      p.style.whiteSpace = "pre-line";
-      p.textContent = text;
-      msg.appendChild(p);
-
-      const meta = document.createElement("span");
-      meta.textContent = isUser ? "تۆ • ئێستا" : isTemp ? "SafeGuard AI • خەریکی بیرکردنەوەیە..." : "SafeGuard Cyber AI • ئێستا";
-      msg.appendChild(meta);
-
-      aiChatFeed.appendChild(msg);
-      aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
-      return msg;
-    }
-
-    async function askSafeGuardAI(question) {
-      const apiKey = geminiKeyInput.value.trim();
-
-      if (!apiKey) {
-        appendAiMessage(
-          "⚠️ بۆ ئەوەی زیرەکی دەستکردەکە بە تەواوی تواناوە وەڵامی هەموو پرسیارێکی Cybersecurity بداتەوە:\n" +
-          "1. بڕۆ سایتی aistudio.google.com و کلیلێکی خۆڕایی (API Key) وەربگرە.\n" +
-          "2. کلیلەکە لە خانەی سەرەوەی ئەم لاپەڕەیە دابنێ و دوگمەی (پاشەکەوت) دابگرە.",
-          false
-        );
-        return;
+      let firestoreDb = null;
+      if (typeof firebase !== "undefined") {
+        try {
+          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          firestoreDb = firebase.firestore();
+        } catch (err) {
+          console.warn("Firestore unavailable, running in Local Vault mode:", err);
+        }
       }
 
-      const typingEl = appendAiMessage("خەریکی شیکردنەوەی پرسیارەکەتم...", false, true);
-      chatHistory.push({ role: "user", parts: [{ text: question }] });
+      /* ========================
+         2. MATRIX BACKGROUND (Optimized)
+      ======================== */
+      const matrixCanvas = document.getElementById("matrixCanvas");
+      const mCtx = matrixCanvas.getContext("2d");
+      const matrixChars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
+      let drops = [];
+      let lastFrameTime = 0;
 
-      try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: SYSTEM_PROMPT }]
-            },
-            contents: chatHistory,
-            generationConfig: {
-              temperature: 0.6,
-              maxOutputTokens: 1200
+      function setupMatrix() {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+        drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
+      }
+
+      function renderMatrix(timestamp) {
+        if (!document.hidden && timestamp - lastFrameTime >= 45) {
+          lastFrameTime = timestamp;
+          mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
+          mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+          mCtx.font = "bold 15px Consolas, monospace";
+          for (let i = 0; i < drops.length; i++) {
+            mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
+            const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+            mCtx.fillText(char, i * 15, drops[i] * 15);
+            drops[i] = drops[i] * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : drops[i] + 1;
+          }
+        }
+        requestAnimationFrame(renderMatrix);
+      }
+
+      setupMatrix();
+      window.addEventListener("resize", setupMatrix);
+      requestAnimationFrame(renderMatrix);
+
+      /* ========================
+         3. SAFE STORAGE & HELPERS
+      ======================== */
+      function getLocalVault() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveLocalVault(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          console.warn("Could not write to localStorage:", err);
+        }
+      }
+
+      function withTimeout(promise, ms) {
+        return Promise.race([
+          promise,
+          new Promise((_, reject) => setTimeout(() => reject(new Error("TIMEOUT")), ms))
+        ]);
+      }
+
+      function formatFileSize(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      /* ========================
+         4. PHASH ENGINE (64-BIT)
+      ======================== */
+      const hashCanvas = document.getElementById("hashCanvas");
+      const hashCtx = hashCanvas.getContext("2d", { willReadFrequently: true });
+
+      function computeAverageHash(img) {
+        hashCtx.clearRect(0, 0, 8, 8);
+        hashCtx.drawImage(img, 0, 0, 8, 8);
+        const { data } = hashCtx.getImageData(0, 0, 8, 8);
+        const lums = new Array(64);
+        let sum = 0;
+
+        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+          const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+          lums[p] = lum;
+          sum += lum;
+        }
+
+        const avg = Math.floor(sum / 64);
+        let bits = "";
+        for (let i = 0; i < 64; i++) {
+          bits += lums[i] >= avg ? "1" : "0";
+        }
+        return bits;
+      }
+
+      function getHammingDistance(a, b) {
+        const len = Math.min(a.length, b.length);
+        let dist = 0;
+        for (let i = 0; i < len; i++) {
+          if (a[i] !== b[i]) dist++;
+        }
+        return dist;
+      }
+
+      function getSimilarityPercent(distance) {
+        return Math.max(0, Math.round(((64 - distance) / 64) * 100));
+      }
+
+      /* ========================
+         5. DOM ELEMENTS & STATE
+      ======================== */
+      const imageInput = document.getElementById("imageInput");
+      const pickImageBtn = document.getElementById("pickImageBtn");
+      const uploadBox = document.getElementById("uploadBox");
+      const previewGrid = document.getElementById("previewGrid");
+      const imagePreview = document.getElementById("imagePreview");
+      const fileMetaText = document.getElementById("fileMetaText");
+      const hashOutput = document.getElementById("hashOutput");
+      const statusBadge = document.getElementById("statusBadge");
+      const statusMessage = document.getElementById("statusMessage");
+      const userIdInput = document.getElementById("userIdInput");
+      const clearHashesBtn = document.getElementById("clearHashesBtn");
+      const copyHashBtn = document.getElementById("copyHashBtn");
+      const vaultCountStat = document.getElementById("vaultCountStat");
+
+      let isProcessing = false;
+      let currentPreviewUrl = null;
+
+      function updateStatus(type, badgeText, detailText) {
+        statusBadge.className = `status-pill ${type}`;
+        statusBadge.textContent = badgeText;
+        statusMessage.textContent = detailText;
+      }
+
+      async function refreshVaultCount() {
+        const localCount = getLocalVault().length;
+        vaultCountStat.textContent = String(localCount);
+
+        if (firestoreDb) {
+          try {
+            const snap = await withTimeout(firestoreDb.collection("protected_hashes").get(), FIRESTORE_TIMEOUT_MS);
+            vaultCountStat.textContent = String(Math.max(localCount, snap.size));
+          } catch {
+            // Keep local count silently
+          }
+        }
+      }
+
+      /* ========================
+         6. CORE VERIFICATION FLOW
+      ======================== */
+      async function checkAndRegisterHash(hash, ownerId) {
+        // Step A: Try Cloud Firestore with timeout protection
+        if (firestoreDb) {
+          try {
+            const snap = await withTimeout(
+              firestoreDb.collection("protected_hashes").get(),
+              FIRESTORE_TIMEOUT_MS
+            );
+
+            for (const doc of snap.docs) {
+              const d = doc.data();
+              if (!d || typeof d.hash !== "string") continue;
+              const dist = getHammingDistance(hash, d.hash);
+              if (dist <= HAMMING_THRESHOLD) {
+                return {
+                  duplicate: true,
+                  source: "Firebase Cloud Firestore",
+                  ownerId: d.ownerId || "123",
+                  distance: dist
+                };
+              }
             }
-          })
-        });
 
-        const data = await response.json();
-        typingEl.remove();
+            await withTimeout(
+              firestoreDb.collection("protected_hashes").add({
+                hash,
+                ownerId,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+              }),
+              FIRESTORE_TIMEOUT_MS
+            );
 
-        if (data.error) {
-          appendAiMessage(`هەڵەی API: ${data.error.message}`, false);
-          chatHistory.pop();
+            // Sync to local vault too for offline SDK consistency
+            const local = getLocalVault();
+            if (!local.some((item) => getHammingDistance(hash, item.hash) <= HAMMING_THRESHOLD)) {
+              local.push({ hash, ownerId, createdAt: Date.now() });
+              saveLocalVault(local);
+            }
+
+            return { duplicate: false, source: "Firebase Cloud + Local Vault", ownerId };
+          } catch {
+            // Fallback seamlessly to local vault below
+          }
+        }
+
+        // Step B: Local Vault fallback
+        const stored = getLocalVault();
+        for (const item of stored) {
+          if (!item || typeof item.hash !== "string") continue;
+          const dist = getHammingDistance(hash, item.hash);
+          if (dist <= HAMMING_THRESHOLD) {
+            return {
+              duplicate: true,
+              source: "Local Hash Vault",
+              ownerId: item.ownerId || "123",
+              distance: dist
+            };
+          }
+        }
+
+        stored.push({ hash, ownerId, createdAt: Date.now() });
+        saveLocalVault(stored);
+        return { duplicate: false, source: "Local Hash Vault", ownerId };
+      }
+
+      function processFile(file) {
+        if (isProcessing) return;
+
+        if (!file.type || !file.type.startsWith("image/")) {
+          previewGrid.hidden = false;
+          updateStatus("blocked", "فایلی نادروست", "تکایە تەنها فایلی وێنە (PNG, JPG, WEBP) هەڵبژێرە.");
           return;
         }
 
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "ببورە، وەڵامێک وەرنەگیرا.";
-        chatHistory.push({ role: "model", parts: [{ text: reply }] });
-        appendAiMessage(reply, false);
-      } catch (err) {
-        typingEl.remove();
-        chatHistory.pop();
-        appendAiMessage("کێشەیەک لە پەیوەندی بە سێرڤەری AI هەیە، تکایە ئینتەرنێتەکەت بپشکنە.", false);
+        if (file.size > MAX_FILE_SIZE_BYTES) {
+          previewGrid.hidden = false;
+          updateStatus("blocked", "قەبارەی فایل زۆر گەورەیە", "قەبارەی وێنەکە دەبێت کەمتر بێت لە 25MB.");
+          return;
+        }
+
+        isProcessing = true;
+        pickImageBtn.disabled = true;
+        previewGrid.hidden = false;
+        hashOutput.value = "";
+        fileMetaText.textContent = `${file.name} • ${formatFileSize(file.size)}`;
+        updateStatus("neutral", "خەریکی سکان و پشکنین...", "دروستکردنی پەنجەمۆری ٦٤-بتی لەناو ئامێرەکەتدا (0 KB ناردن بۆ سێرڤەر)...");
+
+        if (currentPreviewUrl) {
+          URL.revokeObjectURL(currentPreviewUrl);
+        }
+        currentPreviewUrl = URL.createObjectURL(file);
+
+        const img = new Image();
+        img.onload = async () => {
+          try {
+            imagePreview.src = currentPreviewUrl;
+            const hash = computeAverageHash(img);
+            hashOutput.value = hash;
+
+            const ownerId = userIdInput.value.trim() || "123";
+            const result = await checkAndRegisterHash(hash, ownerId);
+
+            if (result.duplicate) {
+              const similarity = getSimilarityPercent(result.distance);
+              updateStatus(
+                "blocked",
+                "قەدەغەکراو • وێنەی پارێزراوە",
+                `ئەم وێنەیە پێشتر بە ناسنامەی (${result.ownerId}) لە ${result.source} تۆمار کراوە (ڕێژەی لێکچوون: ${similarity}% • هامینگ: ${result.distance}).`
+              );
+            } else {
+              updateStatus(
+                "safe",
+                `سەلامەت و تۆمارکراو (${result.source})`,
+                `پەنجەمۆری وێنەکە بە ناسنامەی (${result.ownerId}) پاشەکەوت کرا. ئێستا دەتوانیت لە لاپەڕەی سۆشیال میدیا SDK تاقی بکەیتەوە و ببینیت چۆن بلۆک دەکرێت!`
+              );
+            }
+
+            refreshVaultCount();
+          } catch (err) {
+            updateStatus("blocked", "هەڵە لە پشکنین", "نەتوانرا کۆدی pHash بۆ ئەم وێنەیە دروست بکرێت. تکایە وێنەیەکی تر تاقی بکەرەوە.");
+          } finally {
+            isProcessing = false;
+            pickImageBtn.disabled = false;
+          }
+        };
+
+        img.onerror = () => {
+          updateStatus("blocked", "وێنەکە نەخوێندرایەوە", "فایلەکە تێکچووە یان شێوازەکەی لەلایەن براوسەرەوە پشتگیری ناکرێت.");
+          isProcessing = false;
+          pickImageBtn.disabled = false;
+        };
+
+        img.src = currentPreviewUrl;
       }
-    }
 
-    function handleAiSend() {
-      const q = aiUserInput.value.trim();
-      if (!q) return;
-      appendAiMessage(q, true);
-      aiUserInput.value = "";
-      askSafeGuardAI(q);
-    }
-
-    aiSendBtn.addEventListener("click", handleAiSend);
-    aiUserInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleAiSend();
-    });
-
-    document.querySelectorAll(".ai-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        aiUserInput.value = chip.dataset.q;
-        handleAiSend();
+      /* ========================
+         7. EVENT LISTENERS
+      ======================== */
+      pickImageBtn.addEventListener("click", () => {
+        if (!isProcessing) imageInput.click();
       });
-    });
+
+      imageInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        imageInput.value = ""; // Allows selecting the same image again
+        if (file) processFile(file);
+      });
+
+      uploadBox.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        uploadBox.classList.add("dragover");
+      });
+
+      uploadBox.addEventListener("dragleave", () => {
+        uploadBox.classList.remove("dragover");
+      });
+
+      uploadBox.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uploadBox.classList.remove("dragover");
+        const file = e.dataTransfer?.files?.[0];
+        if (file) processFile(file);
+      });
+
+      clearHashesBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        refreshVaultCount();
+        previewGrid.hidden = false;
+        updateStatus("neutral", "تۆماری ناوخۆیی پاککرایەوە", "سەرجەم هاشە پاشەکەوتکراوەکانی ناو براوسەرەکەت سڕانەوە.");
+      });
+
+      copyHashBtn.addEventListener("click", async () => {
+        if (!hashOutput.value) return;
+        try {
+          await navigator.clipboard.writeText(hashOutput.value);
+          copyHashBtn.textContent = "کۆپی کرا ✓";
+          setTimeout(() => {
+            copyHashBtn.textContent = "کۆپیکردنی کۆدی pHash";
+          }, 1800);
+        } catch {
+          hashOutput.select();
+          document.execCommand("copy");
+        }
+      });
+
+      refreshVaultCount();
+    })();
   </script>
 </body>
 </html>
