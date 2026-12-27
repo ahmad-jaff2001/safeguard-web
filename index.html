@@ -1,492 +1,1000 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ckb" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeGuard CYBER v5.0 // پاراستنی وێنە (pHash)</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeGuard | پشکنینی دەنگی AI، کامێرای شاراوە و لینکی ساختە</title>
+<meta name="description" content="دەنگی AI، کامێرای شاراوە، لینک و نامەی ساختە، وێنە، وشەی نهێنی و فایل بپشکنە. دەنگ و وێنە و فایلەکانت لە ئامێرەکەت ناچنە دەرەوە.">
+<meta property="og:title" content="SafeGuard | گومانت هەیە؟ لێرە بیپشکنە">
+<meta property="og:description" content="پشکنینی دەنگی AI، کامێرای شاراوە، لینکی ساختە و فایلی مەترسیدار بە کوردی.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0C3B33">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Crect x='-50' y='-50' width='100' height='100' rx='22' fill='%230C3B33'/%3E%3Ccircle r='17' fill='%23F6B400'/%3E%3Ccircle r='30' fill='none' stroke='%23F6B400' stroke-width='13' stroke-dasharray='4.5 4.476'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0C3B33; --pine-soft:#165146; --on-pine:#EAF3F0; --on-pine-mute:#A9C7BE;
+  --sun:#F6B400; --sun-press:#DDA100; --on-sun:#241A00;
+  --field:#E6EFEB; --paper:#FFFFFF; --ink:#0B211D; --mute:#48615A; --line:#BFD0CA;
+  --danger:#B3261E; --warn:#8F5600; --safe:#13694A; --none:#48615A;
+  --danger-bg:#FBE9E7; --warn-bg:#FFF3D6; --safe-bg:#DDF1E8; --none-bg:#DCE8E4;
+  --display:"Noto Kufi Arabic","Vazirmatn",Tahoma,sans-serif;
+  --body:"Vazirmatn","Noto Sans Arabic",Tahoma,sans-serif;
+  --gutter:clamp(18px,5vw,56px);
+}
+@media (prefers-color-scheme:dark){:root{
+  --field:#071A17; --paper:#0E2924; --ink:#E6F1ED; --mute:#9DB8B0; --line:#26483F;
+  --danger:#FF9088; --warn:#FFC757; --safe:#73D6A8; --none:#A9C7BE;
+  --danger-bg:#3A1614; --warn-bg:#35270A; --safe-bg:#0F3628; --none-bg:#17352E;
+  --pine:#0A3029;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;background:var(--field);color:var(--ink);font:400 1.0625rem/1.8 var(--body);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.45;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:12px;top:12px;background:var(--sun);color:var(--on-sun);padding:8px 16px;z-index:50}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--pine);color:var(--on-pine);padding-top:env(safe-area-inset-top)}
+.bar-in{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;column-gap:32px;padding:0 var(--gutter)}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.2rem/1 var(--display);text-decoration:none;padding:14px 0;direction:ltr}
+.brand svg{width:34px;height:34px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);flex:1 1 100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;color:var(--on-pine-mute);padding:9px 12px 11px;border-bottom:3px solid transparent;font-weight:600;font-size:1rem;line-height:1.5}
+.tabs a:hover{color:var(--on-pine)}
+.tabs a[aria-current]{color:var(--on-pine);border-color:var(--sun)}
+@media(min-width:860px){.tabs{flex:1 1 0;margin:0;padding:0;justify-content:flex-end}.tabs a{padding-block:18px 17px}}
+
+/* hero */
+.hero{background:var(--pine);color:var(--on-pine);position:relative;overflow:hidden}
+.hero-in{max-width:1180px;margin:auto;padding:clamp(28px,7vw,84px) var(--gutter) clamp(36px,7vw,92px);position:relative}
+.hero-sun{position:absolute;left:-86px;top:-64px;width:204px;height:204px;pointer-events:none}
+.hero h1{font-size:clamp(2.35rem,10.5vw,5rem);line-height:1.4;max-width:8.5em;position:relative}
+.hero h1 span{display:block}
+.hero .lead{max-width:34em;margin-top:14px;color:var(--on-pine-mute);position:relative}
+.intake{position:relative;margin-top:26px;max-width:680px}
+.intake textarea{background:var(--on-pine);color:#0B211D;border:0}
+@media(min-width:860px){.hero-sun{width:600px;height:600px;left:-190px;top:-50px}.hero .lead{font-size:1.2rem}}
+.busy .hero-sun g,.sun.spin g{animation:turn 6s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+textarea,input[type=text],input[type=password]{width:100%;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.7}
+textarea{min-height:104px;resize:vertical;display:block}
+textarea:placeholder-shown{direction:rtl;text-align:right}
+textarea::placeholder,input::placeholder{color:#5A736B;opacity:1}
+@media (prefers-color-scheme:dark){.view:not(.home) ::placeholder{color:#8FAAA2}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{appearance:none;border:2px solid var(--sun);background:var(--sun);color:var(--on-sun);font-weight:700;border-radius:12px;padding:10px 20px;min-height:50px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.5}
+.btn:hover{background:var(--sun-press);border-color:var(--sun-press)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn.rec{background:var(--danger);border-color:var(--danger);color:var(--paper)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.small{min-height:42px;padding:6px 14px;font-size:.95rem}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.file:focus-within{outline:3px solid var(--sun);outline-offset:3px}
+
+/* home list */
+.wrap{max-width:1180px;margin:auto;padding:clamp(32px,6vw,72px) var(--gutter)}
+.tools{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.tools a{display:grid;grid-template-columns:52px 1fr;gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:start}
+.tools svg{width:44px;height:44px;grid-row:span 2;margin-top:4px;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tools svg .f{fill:var(--sun);stroke:none}
+.tools h2{font-size:clamp(1.3rem,5.4vw,1.9rem)}
+.tools p{color:var(--mute);max-width:38em}
+.tools a:hover h2{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--sun);text-underline-offset:10px}
+@media(min-width:860px){.tools{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}.tools a{height:100%;padding:30px 0}}
+
+.priv{margin-top:clamp(40px,7vw,80px)}
+.priv h2,.block h3{font-size:1.45rem}
+.priv dl{margin:16px 0 0}
+.priv dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.priv dt{font-weight:700}
+.priv dd{margin:0;color:var(--mute)}
+@media(min-width:860px){.priv dl div{display:grid;grid-template-columns:220px 1fr;gap:24px}}
+
+/* tool views */
+.tool{max-width:820px;margin:auto;padding:clamp(26px,6vw,56px) var(--gutter) 72px}
+.tool>h1{font-size:clamp(1.75rem,7.6vw,2.9rem)}
+.tool>.lead{margin-top:8px;color:var(--mute);max-width:38em}
+.work{margin-top:24px}
+.block{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.block>p{color:var(--mute);max-width:40em}
+.hint{color:var(--mute);font-size:.95rem;margin-top:10px;max-width:42em}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;color:var(--mute);font-size:.98rem;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--safe);margin:4px 0 0;flex:none}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center;color:var(--mute);font-size:.95rem}
+.try button{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;color:var(--ink)}
+.try button:hover{border-color:var(--ink)}
+.limits{margin-top:40px;color:var(--mute);font-size:.98rem}
+.limits summary{cursor:pointer;font-weight:700;color:var(--ink);padding:8px 0}
+ol{list-style:arabic-indic}
+.limits ul,.steps{margin:6px 0 0;padding-inline-start:1.3em}
+.limits li,.steps li{margin:6px 0}
+
+/* verdict */
+.verdict{margin-top:28px;background:var(--lv-bg);border-radius:18px 4px 4px 18px;border-inline-start:10px solid var(--lv);padding:22px clamp(16px,4vw,30px) 24px}
+.lv-danger{--lv:var(--danger);--lv-bg:var(--danger-bg)}
+.lv-warn{--lv:var(--warn);--lv-bg:var(--warn-bg)}
+.lv-ok{--lv:var(--safe);--lv-bg:var(--safe-bg)}
+.lv-none{--lv:var(--none);--lv-bg:var(--none-bg)}
+.v-top{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}
+.v-top .sun{width:92px;height:92px}
+.v-top h2{font-size:clamp(1.25rem,5.4vw,1.75rem);color:var(--lv)}
+@media(min-width:620px){.v-top{grid-template-columns:140px 1fr;gap:26px}.v-top .sun{width:140px;height:140px}}
+.v-sub{margin-top:4px}
+.reasons{list-style:none;margin:18px 0 0;padding:0}
+.reasons li{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.reasons b{display:flex;gap:9px;align-items:baseline}
+.reasons b::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--lv);transform:translateY(1px)}
+.reasons li.lv-none b::before{background:transparent;border:2px solid var(--lv)}
+.reasons p{padding-inline-start:20px;color:var(--mute);font-size:.98rem}
+.advice{margin-top:16px}
+.advice h3{font-size:1.1rem}
+
+.bars{display:flex;gap:4px;align-items:flex-end;height:96px;margin-top:20px;direction:ltr;border-bottom:2px solid var(--ink)}
+.bars button{flex:1;min-width:8px;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;cursor:pointer}
+.bars i{display:block;width:100%;min-height:4px;background:var(--lv);border-radius:3px 3px 0 0}
+.bars button:hover i{filter:brightness(.85)}
+.bars-x{display:flex;justify-content:space-between;direction:ltr;color:var(--mute);font-size:.9rem}
+
+.prog{margin-top:20px}
+.prog div{height:12px;background:var(--none-bg);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--sun)}
+.prog p{margin-top:8px;color:var(--mute)}
+.meter{height:12px;background:var(--none-bg);border-radius:6px;overflow:hidden;margin-top:16px;direction:ltr}
+.meter i{display:block;height:100%;width:0;background:var(--danger)}
+audio{width:100%;margin-top:16px;display:block}
+.err{margin-top:16px;padding:14px 18px;background:var(--danger-bg);border-inline-start:6px solid var(--danger);border-radius:12px 4px 4px 12px}
+
+/* camera */
+.cam{position:relative;background:#000;border-radius:12px;overflow:hidden;margin-top:18px}
+.cam video{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain}
+.cam canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cam-say{margin-top:12px;font-weight:700;min-height:1.8em}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px;color:var(--mute);font-size:.95rem}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--c);margin-inline-end:7px;vertical-align:-2px}
+.places{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px}
+.places label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.places input{width:24px;height:24px;flex:none;accent-color:var(--safe);margin-top:2px}
+
+.facts{margin:16px 0 0}
+.facts div{display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.thumb{max-width:220px;max-height:220px;border-radius:10px;display:block;margin-top:16px}
+.vault{list-style:none;margin:14px 0 0;padding:0}
+.vault li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pw{position:relative}
+.pw input{padding-right:112px;direction:ltr;text-align:left}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px 12px;cursor:pointer;font-weight:700}
+footer{background:var(--pine);color:var(--on-pine-mute);padding:30px 0 calc(30px + env(safe-area-inset-bottom))}
+footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <canvas id="matrixCanvas"></canvas>
-  <div class="scanlines"></div>
+<a class="skip" href="#main">بڕۆ بۆ ناوەڕۆک</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#home"><svg viewBox="-50 -50 100 100" aria-hidden="true" data-sun="logo"></svg>SafeGuard</a>
+  <nav class="tabs" aria-label="ئامرازەکان">
+    <a href="#voice">دەنگی AI</a><a href="#camera">کامێرای شاراوە</a><a href="#link">لینک و نامە</a><a href="#photo">وێنە</a><a href="#password">وشەی نهێنی</a><a href="#file">فایل</a>
+  </nav>
+</div></header>
 
-  <header class="cyber-nav">
-    <div class="container nav-inner">
-      <div class="brand">
-        <div class="logo-3d"><span>SG</span></div>
-        <div>
-          <h1>SafeGuard <span class="badge-cyber">CYBER v5.0</span></h1>
-          <p class="mono-sub"><span class="pulse-dot"></span> SHIELD ACTIVE // قەڵغانی پاراستنی دیجیتاڵی</p>
-        </div>
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section class="view home" id="v-home">
+  <div class="hero" id="hero"><div class="hero-in">
+    <svg class="hero-sun" viewBox="-50 -50 100 100" aria-hidden="true" data-sun="hero"></svg>
+    <h1><span>گومانت هەیە؟</span><span>لێرە بیپشکنە.</span></h1>
+    <p class="lead">لینک یان نامەیەک بلکێنە، یان دەنگ و وێنە و فایل هەڵبژێرە. ئامرازی گونجاو خۆی دەکرێتەوە.</p>
+    <div class="intake">
+      <textarea id="intake" dir="auto" aria-label="لینک یان نامە" placeholder="لینک یان نامەکە لێرە بلکێنە"></textarea>
+      <div class="row">
+        <button class="btn" id="intakeGo">بیپشکنە</button>
+        <label class="btn line file">فایل هەڵبژێرە<input type="file" id="intakeFile"></label>
       </div>
-
-      <nav class="nav-pills" aria-label="سەرەکی">
-        <a href="index.html" class="tab-btn active" style="text-decoration:none;"><span class="tab-code">[01]</span> پاراستنی وێنە</a>
-        <a href="phishing.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[02]</span> لینکی ساختە</a>
-        <a href="video.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[03]</span> فلتەری ڤیدیۆ</a>
-        <a href="simulator.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[04]</span> سۆشیال میدیا SDK</a>
-        <a href="shield.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[05]</span> کامێرای نهێنی و QR</a>
-        <a href="recovery.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[06]</span> گەڕاندنەوەی هەژمار</a>
-        <a href="ai.html" class="tab-btn" style="text-decoration:none;"><span class="tab-code">[07]</span> زیرەکی دەستکرد AI</a>
-      </nav>
     </div>
-  </header>
+  </div></div>
+  <div class="wrap">
+    <ul class="tools">
+      <li><a href="#voice"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="9"/><path d="M6 20v8M13 13v22M24 6v36M35 13v22M42 20v8"/></svg><h2>دەنگی AI یان ڕاستەقینە؟</h2><p>فایلی دەنگ یان تۆمارێک بدە بە مۆدێلێک کە بۆ ناسینەوەی دەنگی دروستکراو ڕاهێنراوە.</p></a></li>
+      <li><a href="#camera"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="14"/><path d="M6 14V6h8M34 6h8v8M42 34v8h-8M14 42H6v-8"/></svg><h2>کامێرای شاراوە</h2><p>بە کامێرای مۆبایلەکەت ژوور بپشکنە بۆ تیشکی ژێرسوور و درەوشانەوەی هاوێنە.</p></a></li>
+      <li><a href="#link"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="8"/><path d="M20 30l-5 5a8 8 0 01-11-11l8-8a8 8 0 0111 0M28 18l5-5a8 8 0 0111 11l-8 8a8 8 0 01-11 0"/></svg><h2>لینک، نامە و QR</h2><p>دۆمەینی لاساییکراو، نامەی فێڵ و کۆدی QR پێش کردنەوە بناسەوە.</p></a></li>
+      <li><a href="#photo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="33" cy="17" r="6"/><path d="M5 9h38v30H5zM5 33l11-12 10 10 6-6 11 9"/></svg><h2>وێنە</h2><p>شوێن و زانیاریی شاراوەی ناو وێنە ببینە و بیسڕەوە، و پەنجەمۆری وێنەکانت هەڵبگرە.</p></a></li>
+      <li><a href="#password"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="31" r="6"/><path d="M9 21h30v21H9zM15 21v-6a9 9 0 0118 0v6"/></svg><h2>وشەی نهێنی</h2><p>بزانە وشەی نهێنییەکەت پێشتر دزراوە یان نا، و وشەیەکی بەهێز دروست بکە.</p></a></li>
+      <li><a href="#file"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="29" r="7"/><path d="M10 5h19l10 10v28H10zM29 5v10h10"/></svg><h2>فایل و APK</h2><p>پێش دامەزراندن بزانە فایلەکە چییە و بەرنامەکە داوای چ مۆڵەتێک دەکات.</p></a></li>
+    </ul>
+    <div class="priv">
+      <h2>چی لە ئامێرەکەت دەچێتە دەرەوە؟</h2>
+      <dl>
+        <div><dt>دەنگ، وێنە، کامێرا، فایل</dt><dd>هیچ. هەمووی لەناو براوسەرەکەتدا دەپشکنرێت. تەنها مۆدێلی دەنگ جارێک دادەبەزێت.</dd></div>
+        <div><dt>لینک</dt><dd>تەنها ناوی دۆمەینەکە دەنێردرێت بۆ Cloudflare، Google و تۆماری دۆمەین (RDAP). دەتوانیت ئەمە بکوژێنیتەوە.</dd></div>
+        <div><dt>وشەی نهێنی</dt><dd>تەنها ٥ پیتی یەکەمی کۆدی SHA-1 دەنێردرێت بۆ Have I Been Pwned، نەک وشەکە خۆی.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-  <main class="container">
-    <section class="hero-3d glass-cyber">
-      <div class="hero-content">
-        <span class="pill-cyber" dir="ltr">&gt;_ CLIENT-SIDE SECURITY SUITE • ZERO MEDIA UPLOAD • 7 MODULES</span>
-        <h2>قەڵغانی گشتگیری سایبەری بۆ پاراستنی خەڵک لە فێڵ، هاککردن و هەڕەشەی دیجیتاڵی</h2>
-        <p>هەموو پشکنینەکانی وێنە، ڤیدیۆ، کامێرای نهێنی، QR کۆد، دەنگی ساختە و لینکەکان ڕاستەوخۆ لەناو مۆبایل و براوسەرەکەتدا ئەنجام دەدرێن بەبێ ناردنی هیچ فایلێکی تایبەت بۆ سێرڤەر.</p>
-        <div class="stats-grid">
-          <div class="stat-box"><strong dir="ltr">0 KB</strong><span>ناردنی فایلی تایبەت</span></div>
-          <div class="stat-box"><strong dir="ltr" id="vaultCountStat">0</strong><span>وێنەی پارێزراو لە Vault</span></div>
-          <div class="stat-box"><strong dir="ltr">24/7 AI</strong><span>یاریدەدەری کوردیی ئاسایش</span></div>
-        </div>
+<!-- VOICE -->
+<section class="view" id="v-voice" hidden><div class="tool">
+  <h1 tabindex="-1">دەنگی AI یان ڕاستەقینە؟</h1>
+  <p class="lead">فایلێک هەڵبژێرە یان تۆماری بکە. مۆدێلەکە دەنگەکە بەش بە بەش دەپشکنێت و پیشانت دەدات کام بەش گوماناوییە.</p>
+  <div class="work">
+    <div class="row">
+      <label class="btn file">فایلی دەنگ هەڵبژێرە<input type="file" id="vFile" accept="audio/*,video/*,.opus,.ogg,.oga,.m4a,.amr"></label>
+      <button class="btn line" id="vRec">تۆمارکردن</button>
+    </div>
+    <p class="hint">فایلە ئەسڵییەکە باشترە لە تۆمارکردنی دەنگی مۆبایلێکی تر. لانیکەم ٤ چرکە قسە پێویستە.</p>
+    <div class="meter" id="vMeter" hidden><i></i></div>
+    <div id="vReady" hidden>
+      <audio id="vAudio" controls></audio>
+      <div class="row"><button class="btn" id="vGo">دەنگەکە بپشکنە</button></div>
+      <p class="hint" id="vSize">جاری یەکەم مۆدێلەکە دادەبەزێت (زیاتر لە ٤٨ مێگابایت، باشترە بە Wi-Fi). دوای ئەوە لە براوسەرەکەتدا دەمێنێتەوە.</p>
+    </div>
+    <div id="vOut" aria-live="polite"></div>
+  </div>
+  <div class="block">
+    <h3>ئەگەر کەسێک بە تەلەفۆن داوای پارەی لێ کردیت</h3>
+    <ol class="steps">
+      <li>دایبخە و خۆت پەیوەندی بکە بەو ژمارەیەی کە پێشتر هەتبوو.</li>
+      <li>پرسیارێک بکە کە تەنها ئەو کەسە وەڵامەکەی دەزانێت.</li>
+      <li>لەگەڵ خێزانەکەت وشەیەکی نهێنی دابنێن بۆ کاتی تەنگانە.</li>
+    </ol>
+    <p style="margin-top:10px">ئەم سێ هەنگاوە لە هەر مۆدێلێک باوەڕپێکراوترن.</p>
+  </div>
+  <details class="limits"><summary>وردیی ئەم پشکنینە چەندە؟</summary><ul>
+    <li>مۆدێلەکە <span class="ltr">voice-deepfake-guard-tiny-en</span>ـە و بە ئینگلیزی ڕاهێنراوە. بۆ کوردی تاقی نەکراوەتەوە.</li>
+    <li>بەپێی ژمارەکانی دروستکەرەکەی، نزیکەی ٧٠٪ی دەنگی ئامرازە بازرگانییەکان دەدۆزێتەوە کاتێک ٥٪ی دەنگە ڕاستەقینەکان بە هەڵە نیشان دەکرێن.</li>
+    <li>دەنگی واتساپ و تەلەفۆن پەستێنراوە، بۆیە وردی زۆر کەمتر دەبێت.</li>
+    <li>ئەنجامەکە وەک بەڵگەی یاسایی یان تۆمەت بەکارمەهێنە.</li>
+  </ul></details>
+</div></section>
+
+<!-- CAMERA -->
+<section class="view" id="v-camera" hidden><div class="tool">
+  <h1 tabindex="-1">کامێرای شاراوە</h1>
+  <p class="lead">ژوورەکە تاریک بکە، پاشان مۆبایلەکە بە هێواشی بسووڕێنە. خاڵە گوماناوییەکان بازنەیان لە دەور دەکێشرێت.</p>
+  <div class="work">
+    <div class="row">
+      <button class="btn" id="cFront">گەڕان بە دوای تیشکی ژێرسوور</button>
+      <button class="btn line" id="cBack">گەڕان بە دوای هاوێنە</button>
+    </div>
+    <p class="hint">یەکەم جار مۆبایلەکەت تاقی بکەوە: ڕیمۆتی تەلەفزیۆن ڕوو لە کامێرا بکە و دوگمەیەک دابگرە. ئەگەر ڕووناکییەکی مۆر دەرکەوت، مۆبایلەکەت تیشکی ژێرسوور دەبینێت.</p>
+    <div id="cLive" hidden>
+      <div class="cam"><video id="cVid" playsinline muted autoplay></video><canvas id="cOver"></canvas></div>
+      <p class="cam-say" id="cSay" aria-live="polite"></p>
+      <div class="key"><span style="--c:#B56BFF">وەک ژێرسوور (مۆر)</span><span style="--c:#F6B400">خاڵی ڕووناک</span></div>
+      <div class="row">
+        <button class="btn small" id="cDeep" hidden>تاقیکردنەوەی درەوشانەوە</button>
+        <button class="btn line small" id="cTorch" hidden>فلاش</button>
+        <button class="btn line small" id="cStop">وەستاندن</button>
       </div>
+      <p class="hint" id="cDeepHint" hidden>مۆبایلەکە بێ جووڵە ڕوو لە شتە گوماناوییەکە ڕابگرە. فلاشەکە سێ جار دادەگیرسێت و دەکوژێتەوە بۆ ئەوەی هاوێنە لە گڵۆپ جیا بکرێتەوە.</p>
+      <p class="hint" id="cNoTorch" hidden>براوسەرەکەت ڕێگە نادات فلاش بەکاربهێنرێت. چرایەک یان مۆبایلێکی تر لە تەنیشت کامێراکەوە ڕابگرە.</p>
+    </div>
+    <div id="cOut" aria-live="polite"></div>
+  </div>
+  <div class="block">
+    <h3>ئەم شوێنانە بە چاو بپشکنە</h3>
+    <p>هەر شتێک کە ڕووی لە جێگەی خەو یان گەرماو بێت.</p>
+    <ul class="places" id="cPlaces"></ul>
+    <p class="hint" id="cCount"></p>
+  </div>
+  <div class="block">
+    <h3>ئەگەر شتێکت دۆزییەوە</h3>
+    <ol class="steps"><li>دەستی لێ مەدە و مەیکوژێنەوە، چونکە بەڵگەیە.</li><li>وێنەی خۆی و شوێنەکەی بگرە.</li><li>ژوورەکە جێبهێڵە و پۆلیس ئاگادار بکەرەوە.</li></ol>
+  </div>
+  <details class="limits"><summary>چی نابینێت؟</summary><ul>
+    <li>کامێرایەک کە کوژاوەتەوە، تیشکی ژێرسووری نییە یان بە باشی شاردراوەتەوە.</li>
+    <li>زۆربەی کامێرای پشتەوەی مۆبایل فلتەری ژێرسووری هەیە، بۆیە کامێرای پێشەوە باشترە.</li>
+    <li>وێبسایت ناتوانێت ئامێرەکانی سەر Wi-Fi ببینێت. لیستی ئامێرەکان لە ڕاوتەرەکە ببینە.</li>
+    <li>شووشە، کانزا و سێنسەری دووکەڵیش دەدرەوشێنەوە. بازنە واتای «سەیری بکە»یە، نەک «کامێرایە».</li>
+  </ul></details>
+</div></section>
 
-      <div class="hero-visual">
-        <div class="radar-shield">
-          <div class="ring ring-1"></div>
-          <div class="ring ring-2"></div>
-          <div class="radar-sweep"></div>
-          <div class="shield-core">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M12 2L4 5.5v6.2c0 5.2 3.4 10 8 11.3 4.6-1.3 8-6.1 8-11.3V5.5L12 2z" />
-              <path d="M9 12.2l2.1 2.1 4.2-4.5" />
-            </svg>
-            <span dir="ltr">SAFEGUARD</span>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- LINK -->
+<section class="view" id="v-link" hidden><div class="tool">
+  <h1 tabindex="-1">لینک، نامە و QR</h1>
+  <p class="lead">لینکەکە یان هەموو نامەکە بلکێنە. لینکەکە ناکرێتەوە، تەنها دەخوێندرێتەوە.</p>
+  <div class="work">
+    <textarea id="lText" dir="auto" aria-label="لینک یان نامە" placeholder="بۆ نموونە: https://example.com یان دەقی نامەکە"></textarea>
+    <div class="row">
+      <button class="btn" id="lGo">بیپشکنە</button>
+      <label class="btn line file">کۆدی QR لە وێنە<input type="file" id="lQr" accept="image/*"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="lOnline" checked><span>پشکنینی ئۆنلاینیش بکە (تەمەنی دۆمەین و لیستی مەترسی). تەنها ناوی دۆمەینەکە دەنێردرێت.</span></label>
+    <div class="try"><span>تاقی بکەوە:</span><button data-try="https://www.facebook.com/">فەیسبووکی فەرمی</button><button data-try="http://faceb00k-login.xyz/verify">فەیسبووکی ساختە</button><button data-try="https://bit.ly/3abcXYZ">لینکی کورتکراوە</button><button data-try="پیرۆزە! تۆ براوەی ٥٠٠ هەزار دیناری FastPay. بەپەلە ئەو کۆدەی بۆت هات بۆمان بنێرە و لێرە داخڵ ببە: http://fastpay-gift.top/login">نامەی فێڵ</button></div>
+    <div id="lOut" aria-live="polite"></div>
+  </div>
+  <details class="limits"><summary>سنوورەکانی ئەم پشکنینە</summary><ul>
+    <li>لینکێکی ساختەی نوێ ڕەنگە هێشتا لە هیچ لیستێکدا نەبێت.</li>
+    <li>ماڵپەڕێکی ڕاستەقینەش دەکرێت هاک کرابێت.</li>
+    <li>وشەی نهێنی و کۆدی SMS تەنها لەو ئەپ و ماڵپەڕەدا بنووسە کە خۆت کردووتەتەوە، نەک لە لینکی نامەوە.</li>
+  </ul></details>
+</div></section>
 
-    <section class="tool-section active">
-      <div class="glass-cyber main-panel">
-        <div class="panel-header">
-          <div>
-            <h3><span class="accent-code">[01]</span> قەڵغانی پاراستنی مافی وێنە (pHash Shield)</h3>
-            <p>وێنەکە لەناو ئامێرەکەی خۆتدا دەگۆڕدرێت بۆ کۆدی ٦٤-بتی و لە تۆماری پاراستن (Firestore + Local Vault) پاشەکەوت دەکرێت تا لە هەموو شوێنێک بلۆک بکرێت.</p>
-          </div>
-          <div class="panel-controls">
-            <div class="user-id-box">
-              <label for="userIdInput">ناسنامە (ID):</label>
-              <input type="text" id="userIdInput" value="123" maxlength="32" autocomplete="off" />
-            </div>
-            <button type="button" id="clearHashesBtn" class="btn-ghost">پاککردنەوەی تۆماری ناوخۆیی</button>
-          </div>
-        </div>
+<!-- PHOTO -->
+<section class="view" id="v-photo" hidden><div class="tool">
+  <h1 tabindex="-1">وێنە</h1>
+  <p class="lead">پێش بڵاوکردنەوە بزانە وێنەکە چی لەسەر تۆ دەڵێت: شوێن، کات، مۆبایل و نیشانەی دەستکاری.</p>
+  <div class="work">
+    <div class="row"><label class="btn file">وێنە هەڵبژێرە<input type="file" id="pFile" accept="image/*"></label></div>
+    <div id="pOut" aria-live="polite"></div>
+  </div>
+  <div class="block">
+    <h3>پەنجەمۆری وێنەکانم</h3>
+    <p>پەنجەمۆری وێنەکەت هەڵبگرە. دواتر هەر وێنەیەک هەڵبژێریت، لەگەڵ ئەم لیستەدا بەراورد دەکرێت، تەنانەت ئەگەر بچووک کرابێتەوە، فلتەری لێ درابێت، کەمێک بڕابێت یان ئاوێنە کرابێت.</p>
+    <ul class="vault" id="pVault"></ul>
+    <p class="hint">لیستەکە تەنها لەم براوسەرەدایە و خۆی لە ئینتەرنێت ناگەڕێت. ئەگەر کەسێک هەڕەشەی بڵاوکردنەوەی وێنەی تایبەتت لێ دەکات، <a href="https://stopncii.org" target="_blank" rel="noopener noreferrer">StopNCII.org</a> بە هەمان شێوە پەنجەمۆر دروست دەکات و لە تۆڕە کۆمەڵایەتییە بەشدارەکان ڕێگری دەکات.</p>
+  </div>
+</div></section>
 
-        <div class="upload-zone" id="uploadBox" role="region" aria-label="ناوچەی هەڵبژاردنی وێنە">
-          <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/gif,image/*" hidden />
-          <div class="cyber-icon">🧬</div>
-          <button type="button" class="btn-cyber green" id="pickImageBtn">هەڵبژاردن و تۆمارکردنی وێنە</button>
-          <p class="hint">یان وێنەکە ڕابکێشە بۆ ناو ناوچەی سکان (PNG, JPG, WEBP — تا 25MB)</p>
-        </div>
+<!-- PASSWORD -->
+<section class="view" id="v-password" hidden><div class="tool">
+  <h1 tabindex="-1">وشەی نهێنی</h1>
+  <p class="lead">بهێزیی وشەکە لە ئامێرەکەتدا دەپێورێت. وشەکە خۆی بۆ هیچ شوێنێک نانێردرێت.</p>
+  <div class="work">
+    <form class="pw" onsubmit="return false"><input type="password" id="wText" aria-label="وشەی نهێنی" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="password"><button type="button" id="wShow">پیشاندان</button></form>
+    <div class="row"><button class="btn" id="wGo">بزانە دزراوە یان نا</button><button class="btn line" id="wGen">وشەیەکی بەهێز دروست بکە</button></div>
+    <div id="wOut" aria-live="polite"></div>
+  </div>
+</div></section>
 
-        <div class="result-grid" id="previewGrid" hidden>
-          <div class="sub-panel">
-            <h4>پێشبینینی وێنە</h4>
-            <div class="img-frame">
-              <img id="imagePreview" alt="پێشبینینی وێنەی هەڵبژێردراو" />
-            </div>
-            <p id="fileMetaText" class="domain-meta" dir="ltr" style="margin-top:10px;"></p>
-          </div>
+<!-- FILE -->
+<section class="view" id="v-file" hidden><div class="tool">
+  <h1 tabindex="-1">فایل و APK</h1>
+  <p class="lead">فایلەکە هەڵبژێرە بەبێ ئەوەی بیکەیتەوە. جۆری ڕاستەقینە، ناوی فێڵاوی و مۆڵەتەکانی ئەپی ئەندرۆید دەپشکنرێن.</p>
+  <div class="work">
+    <div class="row"><label class="btn file">فایل هەڵبژێرە<input type="file" id="fFile"></label></div>
+    <div id="fOut" aria-live="polite"></div>
+  </div>
+  <details class="limits"><summary>سنوورەکانی ئەم پشکنینە</summary><ul>
+    <li>ئەمە ئانتیڤایرۆس نییە و کۆدی فایلەکە جێبەجێ ناکات.</li>
+    <li>لینکی VirusTotal تەنها پەنجەمۆری فایلەکە دەنێرێت. ئەگەر پێشتر کەسێک هەمان فایلی پشکنیبێت، ئەنجامەکەی دەبینیت.</li>
+  </ul></details>
+</div></section>
+</main>
+<footer><p>SafeGuard یارمەتیدەرە بۆ بڕیاردان، نەک بەڵگەی کۆتایی. کاتێک گومانت ماوە، پارە مەنێرە و کۆد مەدە بە کەس.</p></footer>
 
-          <div class="sub-panel">
-            <h4>ئەنجامی پشکنینی تۆماری پاراستن (Hash Vault)</h4>
-            <div id="statusBadge" class="status-pill neutral">چاوەڕوانی سکان...</div>
-            <p id="statusMessage" class="status-text"></p>
+<script>
+'use strict';
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ku=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const pct=x=>ku(Math.round(x*100))+'٪';
+function el(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(props||{})){
+    if(v==null||v===false)continue;
+    if(k==='class')e.className=v; else if(k==='text')e.textContent=v;
+    else if(k==='on')for(const[t,f]of Object.entries(v))e.addEventListener(t,f);
+    else e.setAttribute(k,v===true?'':v);
+  }
+  e.append(...kids.flat(3).filter(k=>k!=null&&k!==false)); return e;
+}
+const ltr=t=>el('bdi',{class:'ltr',dir:'ltr',text:t});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const size=b=>b<1024?ku(b)+' بایت':b<1048576?ku(Math.round(b/1024))+' کیلۆبایت':ku((b/1048576).toFixed(1)).replace('.','٫')+' مێگابایت';
+function errBox(t){return el('p',{class:'err',text:t})}
 
-            <label for="hashOutput" class="field-label">کۆدی pHash (٦٤ بت):</label>
-            <textarea id="hashOutput" rows="3" dir="ltr" readonly placeholder="010101..."></textarea>
+/* the 21-ray sun: rays fill up with the level of risk */
+function sunParts(svg,{score=1,lit='var(--sun)',off='none',stroke=null,r0=25,r1=48,core=17,mark=null}={}){
+  const NS='http://www.w3.org/2000/svg', g=document.createElementNS(NS,'g'), n=21, on=Math.round(score*n);
+  for(let i=0;i<n;i++){
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',`M-2.9 ${-r0}L0 ${-r1}L2.9 ${-r0}Z`); p.setAttribute('transform',`rotate(${i*360/n})`);
+    const isOn=i<on; p.setAttribute('fill',isOn?lit:off);
+    if(stroke&&!isOn){p.setAttribute('stroke',stroke);p.setAttribute('stroke-width','.9')}
+    g.append(p);
+  }
+  const c=document.createElementNS(NS,'circle'); c.setAttribute('r',core); c.setAttribute('fill',lit); svg.append(g,c);
+  if(mark){const m=document.createElementNS(NS,'path');m.setAttribute('d',mark);m.setAttribute('stroke','var(--paper)');m.setAttribute('stroke-width','4');m.setAttribute('stroke-linecap','round');m.setAttribute('stroke-linejoin','round');m.setAttribute('fill','none');svg.append(m)}
+}
+const MARK={danger:'M-6 -6L6 6M6 -6L-6 6',warn:'M0 -8V2M0 8V8.1',ok:'M-7 0L-2 6L8 -6',none:'M-7 0H7'};
+function sun(score,level){
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','-50 -50 100 100'); s.setAttribute('class','sun'); s.setAttribute('aria-hidden','true');
+  sunParts(s,{score,lit:'var(--lv)',stroke:'var(--lv)',mark:MARK[level]}); return s;
+}
+$$('[data-sun]').forEach(s=>sunParts(s,s.dataset.sun==='hero'?{lit:'#F6B400',r0:24,r1:49,core:20}:{lit:'#F6B400',r0:23,r1:48,core:18}));
 
-            <div class="btn-row" style="margin-top:10px;">
-              <button type="button" id="copyHashBtn" class="btn-cyber cyan">کۆپیکردنی کۆدی pHash</button>
-              <a href="simulator.html" class="btn-ghost" style="text-decoration:none;">تاقیکردنەوە لە SDK ↗</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+function verdict({level,score,title,text,reasons=[],extra=[],advice=[],share}){
+  const box=el('div',{class:'verdict lv-'+level},
+    el('div',{class:'v-top'},sun(score,level),el('div',{},el('h2',{},title),text&&el('p',{class:'v-sub'},text))),
+    extra,
+    reasons.length?el('ul',{class:'reasons'},reasons.map(r=>el('li',{class:'lv-'+(r.level||'none')},el('b',{},el('span',{},r.title)),r.text&&el('p',{},r.text)))):null,
+    advice.length?el('div',{class:'advice'},el('h3',{text:'ئێستا چی بکەیت'}),el('ul',{class:'steps'},advice.map(a=>el('li',{text:a})))):null);
+  if(share)box.append(el('div',{class:'row'},el('button',{class:'btn line small',on:{click:e=>shareText(share,e.currentTarget)},text:'ئاگاداری بنێرە بۆ کەسێک'})));
+  return box;
+}
+async function shareText(t,btn){
+  try{ if(navigator.share){await navigator.share({text:t});return} await navigator.clipboard.writeText(t); btn.textContent='کۆپی کرا'; }
+  catch(e){ if(e.name!=='AbortError')btn.textContent='نەکرا، خۆت کۆپی بکە' }
+}
+function show(out,...n){const o=typeof out==='string'?$(out):out;o.replaceChildren(...n);return o}
+function reveal(node){node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 
-  <canvas id="hashCanvas" width="8" height="8" hidden></canvas>
+/* ---------- views ---------- */
+const VIEWS=['home','voice','camera','link','photo','password','file'];
+let current='home';
+function route(){
+  const id=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  if(id!==current&&current==='camera')Cam.stop();
+  if(id!==current&&current==='voice')Voice.stopRec();
+  current=id;
+  VIEWS.forEach(v=>$('#v-'+v).hidden=v!==id);
+  $$('.tabs a').forEach(a=>{const on=a.hash==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const t=a.parentElement;t.scrollLeft+=a.getBoundingClientRect().left+a.offsetWidth/2-t.getBoundingClientRect().left-t.offsetWidth/2}});
+  scrollTo(0,0);
+  if(id!=='home')$('#v-'+id+' h1').focus({preventScroll:true});
+}
+function go(id){ if(location.hash==='#'+id)route(); else location.hash=id; return new Promise(r=>setTimeout(r,30)); }
+addEventListener('hashchange',route);
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script>
-    (() => {
-      "use strict";
+/* ---------- LINK ENGINE ---------- */
+const BRANDS=[
+  ['Facebook',['facebook'],['facebook.com','fb.com','fb.me','fb.watch','messenger.com']],
+  ['Instagram',['instagram'],['instagram.com','ig.me']],
+  ['WhatsApp',['whatsapp'],['whatsapp.com','wa.me','whatsapp.net']],
+  ['Telegram',['telegram'],['telegram.org','t.me','telegram.me']],
+  ['Google',['google','gmail'],['google.com','gmail.com','goo.gl','g.co','forms.gle','google.iq','googleusercontent.com','withgoogle.com','android.com']],
+  ['YouTube',['youtube'],['youtube.com','youtu.be']],
+  ['TikTok',['tiktok'],['tiktok.com']],
+  ['Snapchat',['snapchat'],['snapchat.com']],
+  ['PayPal',['paypal'],['paypal.com','paypal.me']],
+  ['Apple',['apple','icloud'],['apple.com','icloud.com']],
+  ['Microsoft',['microsoft','outlook','office365'],['microsoft.com','outlook.com','live.com','office.com','microsoftonline.com','office365.com']],
+  ['Netflix',['netflix'],['netflix.com']],
+  ['Amazon',['amazon'],['amazon.com','amazon.co.uk','amazon.de','amazon.ae','amazon.com.tr','amazonaws.com']],
+  ['Binance',['binance'],['binance.com']],
+  ['MetaMask',['metamask'],['metamask.io']],
+  ['Steam',['steamcommunity','steampowered'],['steamcommunity.com','steampowered.com']],
+  ['Discord',['discord'],['discord.com','discord.gg','discordapp.com']],
+  ['Roblox',['roblox'],['roblox.com']],
+  ['FastPay',['fastpay'],['fast-pay.iq']],
+  ['FIB',['fib','firstiraqibank'],['fib.iq']],
+  ['ZainCash',['zaincash'],['zaincash.iq']],
+  ['Qi Card',['qicard'],['qi.iq']],
+  ['Asiacell',['asiacell'],['asiacell.com']],
+  ['Korek',['korek','korektel'],['korektel.com']],
+  ['Zain',['zain'],['zain.com']],
+  ['Rudaw',['rudaw'],['rudaw.net']],
+  ['Kurdistan24',['kurdistan24'],['kurdistan24.net']],
+];
+const SHORT=new Set('bit.ly tinyurl.com t.co is.gd v.gd cutt.ly rb.gy shorturl.at ow.ly buff.ly rebrand.ly t.ly tiny.cc s.id lnkd.in bl.ink shorte.st adf.ly linktr.ee surl.li urlz.fr qr.ae clck.ru goo.su'.split(' '));
+const HOSTING='vercel.app netlify.app github.io web.app firebaseapp.com pages.dev workers.dev weebly.com wixsite.com blogspot.com wordpress.com 000webhostapp.com glitch.me ngrok-free.app ngrok.io trycloudflare.com herokuapp.com onrender.com repl.co replit.app surge.sh webflow.io framer.app godaddysites.com square.site myshopify.com webcindario.com duckdns.org r2.dev'.split(' ');
+const TWO_LEVEL=new Set('com.iq gov.iq edu.iq org.iq net.iq co.uk org.uk gov.uk ac.uk com.tr gov.tr org.tr edu.tr com.au co.in com.br co.jp com.sa com.eg com.jo com.kw com.lb co.ir ac.ir gov.ir com.sy com.pk com.cn co.za com.mx'.split(' '));
+const RISKY_TLD=new Set('xyz top click tk ml ga cf gq icu cyou buzz rest sbs cfd zip mov quest monster bond lol cam beauty hair skin makeup autos boats homes pics wang vip win loan work support country stream download racing review'.split(' '));
+const USER_CONTENT=['t.me','telegram.me','wa.me','forms.gle','docs.google.com','sites.google.com','drive.google.com','script.google.com','storage.googleapis.com','amazonaws.com','facebook.com/groups','discord.gg'];
+const LURE='login signin verify verification secure security account update confirm wallet bonus gift free prize winner claim otp unlock suspended recover support bank payment reward giveaway airdrop'.split(' ');
+const DOWNLOAD=/\.(apk|xapk|apks|exe|scr|msi|bat|cmd|js|vbs|jar|dmg|iso|lnk|ps1|hta)$/i;
+const CONFUSE={'а':'a','е':'e','о':'o','р':'p','с':'c','у':'y','х':'x','і':'i','ѕ':'s','ј':'j','һ':'h','ԁ':'d','к':'k','м':'m','т':'t','в':'b','н':'h','ո':'n','ս':'u','ο':'o','α':'a','ν':'v','ρ':'p','ι':'i','κ':'k','τ':'t','ı':'i','ł':'l','ø':'o','đ':'d','ɡ':'g','ɑ':'a'};
+function skel(s){return [...s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')].map(c=>CONFUSE[c]||c).join('').replace(/0/g,'o').replace(/[1|]/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t').replace(/rn/g,'m').replace(/vv/g,'w')}
+function lev(a,b){ // edit distance with neighbour swaps
+  const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+  return d[a.length][b.length];
+}
+function punyLabel(label){
+  if(!label.startsWith('xn--'))return label;
+  try{const inp=label.slice(4),out=[];let n=128,i=0,bias=72,b=inp.lastIndexOf('-');if(b>0)out.push(...inp.slice(0,b));
+    const adapt=(d,len,first)=>{let k=0;d=first?Math.floor(d/700):d>>1;d+=Math.floor(d/len);while(d>455){d=Math.floor(d/35);k+=36}return k+Math.floor(36*d/(d+38))};
+    for(let p=b>0?b+1:0;p<inp.length;){const old=i;let w=1;for(let k=36;;k+=36){const c=inp.charCodeAt(p++),dg=c>=48&&c<=57?c-22:c>=97&&c<=122?c-97:NaN;if(isNaN(dg))throw 0;i+=dg*w;const t=k<=bias?1:k>=bias+26?26:k-bias;if(dg<t)break;w*=36-t}
+      const len=out.length+1;bias=adapt(i-old,len,old===0);n+=Math.floor(i/len);i%=len;out.splice(i++,0,String.fromCodePoint(n))}
+    return out.join('')}catch{return label}
+}
+const isIp=h=>/^\d+\.\d+\.\d+\.\d+$/.test(h)||h.startsWith('[');
+const under=(h,d)=>h===d||h.endsWith('.'+d);
+function regDomain(h){
+  if(isIp(h))return h; const host=HOSTING.find(d=>h!==d&&h.endsWith('.'+d)); if(host)return h.split('.').slice(-(host.split('.').length+1)).join('.');
+  const p=h.split('.'),n=TWO_LEVEL.has(p.slice(-2).join('.'))?3:2; return p.slice(-n).join('.');
+}
+function parseLink(raw){
+  let s=raw.trim().replace(/^[<("'«\[]+|[>)"'»\],،.؛]+$/g,'').replace(/^hxxp/i,'http').replace(/\[\.\]|\(\.\)/g,'.');
+  const hidden=/[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/.test(s); s=s.replace(/[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g,'');
+  const m=s.match(/^([a-z][a-z0-9+.-]*):/i), scheme=m&&!/^[^:]+:\d+(\/|$)/.test(s)?m[1].toLowerCase():null;
+  if(scheme&&!/^https?$/.test(scheme))return{raw:s,scheme,odd:true,hidden};
+  try{const u=new URL(scheme?s:'http://'+s);if(!u.hostname.includes('.')&&!isIp(u.hostname))return null;return{raw:s,scheme,u,hidden}}catch{return null}
+}
+function brandHit(uni,reg){
+  const parts=uni.split('.'), tldN=TWO_LEVEL.has(parts.slice(-2).join('.'))?2:1, body=parts.slice(0,-tldN);
+  const tokens=new Set(body.flatMap(l=>[...l.split('-'),l.replace(/-/g,'')])); let best=null;
+  const put=h=>{if(!best||h.w>best.w)best=h};
+  for(const[name,keys,doms]of BRANDS){
+    if(doms.some(d=>under(uni,d)))return{official:true,name};
+    for(const k of keys)for(const t of tokens){ if(!t)continue; const s=skel(t);
+      if(t===k)put({name,dom:doms[0],kind:'name',w:k.length<=4?22:48});
+      else if(s===skel(k))put({name,dom:doms[0],kind:'swap',w:75});
+      else if(k.length>=6&&Math.abs(s.length-k.length)<=1&&lev(s,k)===1)put({name,dom:doms[0],kind:'typo',w:58});
+      else if(k.length>=6&&s.includes(k))put({name,dom:doms[0],kind:'inside',w:38});
+    }
+  }
+  return best;
+}
+function analyzeLink(raw,depth=0){
+  const p=parseLink(raw); if(!p)return null;
+  const R=[]; let score=0; const add=(w,level,title,text)=>{score+=w;R.push({w,level,title,text})};
+  if(p.hidden)add(45,'danger','پیتی نەبینراوی تێدایە','لینکەکە نیشانەی شاراوەی تێدایە کە دەتوانێت شێوەی ڕاستەقینەی بگۆڕێت.');
+  if(p.odd){const bad=/^(javascript|data|vbscript|file|intent|blob)$/.test(p.scheme);
+    if(bad)add(90,'danger','ئەمە لینکی ماڵپەڕ نییە','بە «'+p.scheme+':» دەست پێ دەکات و دەتوانێت کۆد لەسەر ئامێرەکەت جێبەجێ بکات.');
+    else add(20,'warn','ئەپێک دەکاتەوە نەک ماڵپەڕ','جۆری لینکەکە «'+p.scheme+':»ـە.');
+    return{raw:p.raw,host:null,score:Math.min(score,100),reasons:R,level:bad?'danger':'warn'}}
+  const u=p.u, host=u.hostname.replace(/\.$/,'').toLowerCase(), uni=host.split('.').map(punyLabel).join('.'), reg=regDomain(host), tld=host.split('.').pop();
+  const path=(()=>{try{return decodeURIComponent(u.pathname+u.search)}catch{return u.pathname+u.search}})();
+  const hosted=HOSTING.some(d=>host.endsWith('.'+d)), short=SHORT.has(host.replace(/^www\./,'')), ip=isIp(host), b=ip?null:brandHit(uni,reg), official=!!b?.official;
+  if(b&&!official){const w=b.w+(hosted?15:0);
+    const T={swap:['پیتەکانی ناوی '+b.name+' گۆڕدراون','وا دیارە '+b.name+'ـە، بەڵام پیت یان ژمارەی لاساییکراوی تێدایە.'],typo:['زۆر لە ناوی '+b.name+' دەچێت','تەنها پیتێک جیاوازە لە ناوە ڕاستەقینەکە.'],name:['ناوی '+b.name+' لە دۆمەینێکی تردا','ئەم دۆمەینە لە لیستی دۆمەینە فەرمییەکاندا نییە.'],inside:['ناوی '+b.name+' لەناو دۆمەینەکەدایە','ئەم دۆمەینە لە لیستی دۆمەینە فەرمییەکاندا نییە.']}[b.kind];
+    add(w,w>=45?'danger':'warn',T[0],[T[1],' دۆمەینی فەرمی: ',ltr(b.dom)])}
+  if(u.username||u.password)add(50,'danger','ناونیشانی ڕاستەقینە دوای @ شاردراوەتەوە',['ئەوەی پێش @ هاتووە گرنگ نییە. لینکەکە دەچێتە ',ltr(host)]);
+  if(ip)add(42,'danger','ناوی دۆمەینی نییە','لەجیاتی ناو، ژمارەی IP بەکارهاتووە. خزمەتگوزارییە فەرمییەکان وا ناکەن.');
+  if(host.includes('xn--')&&(!b||b.kind!=='swap')){const mixed=uni.split('.').some(l=>/[a-z]/i.test(l)&&/[\u0370-\u058f]/.test(l));add(mixed?55:18,mixed?'danger':'warn',mixed?'پیتی دوو زمان تێکەڵ کراون':'پیتی نا-ئینگلیزی لە دۆمەینەکەدایە',['ناوەکە لە ڕاستیدا ئەمەیە: ',ltr(host)])}
+  if(short)add(32,'warn','لینکی کورتکراوەیە','شوێنی کۆتایی شاردراوەتەوە. داوا لە نێرەرەکە بکە لینکە تەواوەکە بنێرێت.');
+  if(!official&&!ip&&RISKY_TLD.has(tld))add(18,'warn',['کۆتاییەکەی ',ltr('.'+tld),' زۆر بۆ فێڵ بەکاردێت'],'ئەم جۆرە دۆمەینە هەرزانە و زوو دروست دەکرێت.');
+  if(hosted)add(14,'warn','لەسەر خزمەتگوزارییەکی خۆڕاییە','هەرکەسێک دەتوانێت بە چەند خولەک ماڵپەڕێک لێرە دروست بکات.');
+  if(p.scheme==='http')add(15,'warn','پەیوەندییەکە پارێزراو نییە','بە http دەست پێ دەکات، نەک https. زانیاری تێیدا مەنووسە.');
+  if(!official){const hw=LURE.filter(w=>skel(uni.slice(0,-tld.length)).includes(skel(w))), pw=LURE.filter(w=>!hw.includes(w)&&path.toLowerCase().includes(w));
+    if(hw.length)add(Math.min(24,12*hw.length),'warn','وشەی سەرنجڕاکێش لە دۆمەینەکەدایە',ltr(hw.join(', ')));
+    if(pw.length)add(Math.min(14,7*pw.length),'warn','داوای چوونەژوورەوە یان دڵنیاکردنەوە دەکات',ltr(pw.join(', ')))}
+  const labels=host.split('.').length; if(!ip&&!official&&labels>=5)add(12,'warn','ژێردۆمەینی زۆرە',['بەشی گرنگ تەنها ئەمەیە: ',ltr(reg)]);
+  if(!official&&!reg.startsWith('xn--')&&(reg.split('.')[0].match(/-/g)||[]).length>=3)add(9,'warn','هێڵی زۆر لە ناوەکەدایە',null);
+  if(u.port&&!['80','443'].includes(u.port))add(14,'warn','پۆرتێکی نائاسایی بەکاردەهێنێت',ltr(':'+u.port));
+  if(DOWNLOAD.test(u.pathname))add(38,'danger','فایلێکی جێبەجێکراو دادەبەزێنێت',ltr(u.pathname.split('/').pop()));
+  if(u.href.length>220)add(6,'warn','لینکەکە زۆر درێژە',null);
+  const uc=USER_CONTENT.find(d=>d.includes('/')?(host.replace(/^www\./,'')+u.pathname).startsWith(d):under(host,d));
+  if(uc&&(official||!hosted))add(20,'warn','ناوەڕۆکەکەی هی خەڵکە','دۆمەینەکە ڕاستەقینەیە، بەڵام هەرکەسێک دەتوانێت پەیج، فۆڕم یان بۆت لەوێ دروست بکات.');
+  let inner=null; if(depth<1){const m=path.match(/https?:\/\/[^\s&"']+/i); if(m){inner=analyzeLink(m[0],depth+1);
+    if(inner&&inner.host&&inner.reg!==reg)add(Math.max(12,Math.round(inner.score*.9)),inner.level==='danger'?'danger':'warn','لینکێکی تر لەناویدایە',['دەتباتە: ',ltr(inner.host)])}}
+  score=Math.min(100,score); R.sort((a,c)=>c.w-a.w);
+  return{raw:p.raw,host,uni,reg,hosted,ip,short,official,brand:official?b.name:null,score,reasons:R,level:score>=48?'danger':score>=18?'warn':'ok'};
+}
+async function getJson(url,opt={},ms=7000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+async function onlineLink(a){
+  const out={score:0,reasons:[]}; if(!a.host||a.ip)return out;
+  const q=encodeURIComponent(a.host), dns={headers:{accept:'application/dns-json'}};
+  const rd=a.reg.endsWith('.com')||a.reg.endsWith('.net')?`https://rdap.verisign.com/${a.reg.split('.').pop()}/v1/domain/${a.reg}`:`https://rdap.org/domain/${a.reg}`;
+  const[cf,gg,rdap]=await Promise.allSettled([getJson('https://security.cloudflare-dns.com/dns-query?type=A&name='+q,dns),getJson('https://dns.google/resolve?type=A&name='+q),a.hosted||a.official?Promise.reject(0):getJson(rd)]);
+  const blocked=cf.status==='fulfilled'&&(cf.value.Answer||[]).some(x=>x.type===1&&x.data==='0.0.0.0'), missing=gg.status==='fulfilled'&&gg.value.Status===3;
+  if(blocked&&!missing){out.score=100;out.reasons.push({level:'danger',title:'لە لیستی مەترسیی Cloudflareـدایە',text:'Cloudflare ئەم دۆمەینەی وەک ماڵوێر یان فیشینگ ناساندووە.'})}
+  else if(cf.status==='fulfilled'&&!missing)out.reasons.push({level:'none',title:'لە لیستی مەترسیی Cloudflareـدا نییە',text:null});
+  if(missing){out.missing=true;out.reasons.push({level:'none',title:'ئەم دۆمەینە ئێستا بوونی نییە',text:'لینکەکە ناکرێتەوە. ڕەنگە داخرابێت یان بە هەڵە نووسرابێت.'})}
+  if(rdap.status==='fulfilled'){const ev=(rdap.value.events||[]).find(e=>e.eventAction==='registration');
+    if(ev){const days=Math.floor((Date.now()-new Date(ev.eventDate))/864e5);
+      if(days<30){out.score+=40;out.reasons.push({level:'danger',title:'دۆمەینەکە تەنها '+ku(Math.max(days,0))+' ڕۆژ تەمەنی هەیە',text:'زۆربەی لینکە ساختەکان دۆمەینی تازە بەکاردەهێنن.'})}
+      else if(days<180){out.score+=18;out.reasons.push({level:'warn',title:'دۆمەینەکە نوێیە',text:'نزیکەی '+ku(Math.round(days/30))+' مانگ لەمەوبەر تۆمارکراوە.'})}
+      else out.reasons.push({level:'none',title:'تەمەنی دۆمەین: '+(days<730?ku(Math.round(days/30))+' مانگ':ku(Math.floor(days/365))+' ساڵ'),text:null})}}
+  if(cf.status==='rejected'&&gg.status==='rejected')out.reasons.push({level:'none',title:'پشکنینی ئۆنلاین نەکرا',text:'ئینتەرنێتەکەت بپشکنە. ئەنجامەکە تەنها لەسەر شێوەی لینکەکەیە.'});
+  return out;
+}
 
-      /* ========================
-         1. CONFIG & CONSTANTS
-      ======================== */
-      const STORAGE_KEY = "safeguard_hashes_v1";
-      const HAMMING_THRESHOLD = 5;
-      const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024; // 25MB
-      const FIRESTORE_TIMEOUT_MS = 4000;
+/* ---------- MESSAGE ENGINE ---------- */
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[هھ]\u200c/g,'ە').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\u0640\u064b-\u0652]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/ھ/g,'ه').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\s+/g,' ');
+const M=(w,level,title,text,phrases,re)=>({w,level,title,text,phrases:phrases.map(norm),re});
+const MSG=[
+  M(48,'danger','داوای کۆدی SMS دەکات','هیچ بانک و کۆمپانیایەک داوای ئەو کۆدەت لێ ناکات. هەرکەسێک کۆدەکەی هەبێت، هەژمارەکەت دەبات.',['کۆدەکە بنێرە','کۆدەکەم بۆ بنێرە','کۆدەکەمان بۆ بنێرە','ئەو کۆدەی بۆت','کۆدەی بۆت هات','کۆدەکە بڵێ','کۆدی دڵنیایی بنێرە','ارسل الرمز','ارسل الكود','ارسل لي الرمز','ارسل لنا الرمز','اعطني الرمز'],/\b(send|share|tell|give|forward)\b.{0,25}\b(code|otp|pin)\b/),
+  M(24,'warn','بەڵێنی خەڵات یان دیاری دەدات','ئەگەر بەشداریی هیچ پێشبڕکێیەکت نەکردووە، نەتبردووەتەوە.',['بردتەوە','براوەی','براوەیت','خەڵاتی','خەڵاتێک','دیاریی بەخۆڕای','دیاری بەخۆڕای','بەلاش','ربحت','لقد فزت','جائزة','هدية مجانية'],/\b(you('| ha)?ve won|you won|winner|prize|free gift|lottery|giveaway)\b/),
+  M(16,'warn','پەلەت لێ دەکات','پەلەکردن بۆ ئەوەیە کاتی بیرکردنەوەت نەبێت.',['بەپەلە','بە پەلە','هەر ئێستا','تەنها ئەمڕۆ','24 کاتژمێر','24 سەعات','پێش ئەوەی دابخرێت','عاجل','فورا','خلال 24','اليوم فقط'],/\b(urgent|immediately|within \d+ hours?|act now|expires? (today|soon)|last chance)\b/),
+  M(26,'warn','هەڕەشەی داخستنی هەژمار دەکات','خۆت ئەپە فەرمییەکە بکەرەوە و لەوێ سەیری بکە.',['هەژمارەکەت دادەخرێت','هەژمارەکەت ڕاگیرا','هەژمارەکەت بلۆک','ئەکاونتەکەت دادەخرێت','ئەکاونتەکەت بلۆک','ئەکاونتەکەت ڕاگیرا','تم ايقاف حسابك','تم إيقاف حسابك','سيتم اغلاق حسابك','سيتم إغلاق حسابك','حسابك سيتوقف','تم تعليق حسابك'],/\b(account|profile|page)\b.{0,40}\b(suspend(ed)?|locked|disabled|closed|limited|deleted)\b|\bverify your (account|identity)\b/),
+  M(28,'warn','داوای پارە یان زانیاریی کارت دەکات','پارە مەنێرە تا بە دەنگ یان ڕووبەڕوو دڵنیا نەبیت.',['پارە بنێرە','پارەم بۆ بنێرە','پارەکە بنێرە','باڵانسم بۆ','باڵانس بنێرە','کارتی باڵانس','ژمارەی کارت','ژمارەی جزدان','پارە حەواڵە','حەواڵەی بکە','پێش وەخت پارە','رقم البطاقة','رقم المحفظة','حول المبلغ','ارسل المبلغ','ارسل رصيد'],/\b(send (me )?money|gift cards?|cvv|card number|wire transfer|western union|usdt)\b/),
+  M(30,'warn','بەڵێنی قازانج یان کاری ئاسان دەدات','قازانجی مسۆگەر بوونی نییە. سەرەتا بڕێکی کەم دەدەنەوە بۆ ئەوەی زیاتر بنێریت.',['قازانجی مسۆگەر','قازانجی ڕۆژانە','ڕۆژانە قازانج','کار لە ماڵەوە','ئیش لە ماڵەوە','وەبەرهێنان بکە','پارەی ئاسان','ربح مضمون','ارباح يومية','أرباح يومية','العمل من المنزل','استثمر الان','استثمر الآن'],/\b(guaranteed (profit|return)|daily (profit|income)|work from home|double your|easy money|investment opportunity)\b/),
+  M(24,'danger','دەڵێت بە کەس مەڵێ','فێڵباز دەیەوێت کەس ئاگادارت نەکاتەوە.',['بە کەس مەڵێ','بەکەس مەڵێ','لای کەس باسی مەکە','با کەس نەزانێت','لا تخبر احد','لا تخبر أحد','لا تقل لاحد'],/\b(don'?t tell (anyone|anybody)|keep (this|it) (a )?secret)\b/),
+  M(24,'warn','خۆی دەکات بە کەسێکی ناسراو','پەیوەندی بکە بە ژمارە کۆنەکەی پێش ئەوەی هیچ بکەیت.',['ژمارەی نوێم','ژمارە نوێیەکەم','مۆبایلەکەم شکا','مۆبایلەکەم ون بوو','رقمي الجديد','جوالي ضاع','موبايلي ضاع'],/\b(my new number|lost my phone|broke my phone|hi (mum|mom|dad))\b/),
+  M(30,'danger','داوای دامەزراندنی بەرنامە دەکات','ئەپ تەنها لە Google Play یان App Store دابەزێنە. AnyDesk و هاوشێوەکانی دەستی بەسەر مۆبایلەکەتدا دەگرن.',['بەرنامەکە دابەزێنە','ئەپەکە دابەزێنە','ئەم بەرنامەیە دابەزێنە','ئەم ئەپە دابەزێنە','حمل التطبيق','نزل التطبيق','حمل البرنامج'],/\b(apk|anydesk|teamviewer|install (this|the) app|quicksupport)\b/),
+  M(50,'danger','هەڕەشەی بڵاوکردنەوە دەکات','پارە مەدە، چونکە داوای زیاتر دەکەن. وێنەی نامەکان هەڵبگرە، بلۆکی بکە و لای کەسێکی متمانەپێکراو یان پۆلیس باسی بکە.',['وێنەکانت بڵاو','ڤیدیۆکەت بڵاو','وێنەکانت دەنێرم','ڤیدیۆکانت بڵاو','سانشر صورك','سأنشر صورك','انشر صورك','فضيحة'],/\b(i (have )?recorded you|leak your|post your (photos|pictures|video|nudes))\b/),
+  M(14,'warn','داوا دەکات بیگەیەنیت بە خەڵک','نامەی زنجیرەیی زۆربەی کات بۆ بڵاوکردنەوەی فێڵە.',['بۆ 10 کەس','بۆ 20 کەس','بۆ هاوڕێکانت بنێرە','بۆ گرووپەکان بنێرە','ارسلها الى','أرسلها إلى','شاركها مع'],/\b(forward this|share (this )?with \d+)\b/),
+];
+const OTP_NOTICE=['مەیدە بە کەس','بە کەسی مەدە','لەگەڵ کەس بەشی مەکە','لا تشارك','لا تشاركه'].map(norm);
+const URL_RE=/(?:[a-z][a-z0-9+.-]*:\/\/|www\.)[^\s<>"'،]+|(?<![@\w.-])(?:[a-z0-9\u00a1-\u024f\u0370-\u052f-]+\.)+(?:[a-z]{2,24}|xn--[a-z0-9-]+)(?::\d+)?(?:\/[^\s<>"'،]*)?/giu;
+function analyzeMessage(text){
+  const t=norm(text), R=[]; let score=0;
+  const notice=OTP_NOTICE.some(p=>t.includes(p))||/\b(do not|don'?t|never) share\b/.test(t);
+  for(const m of MSG){ if(m.phrases.some(p=>t.includes(p))||(m.re&&m.re.test(t))){ if(notice&&m.w===48)continue; score+=m.w; R.push(m) } }
+  const links=[...new Set((text.match(URL_RE)||[]))].map(l=>analyzeLink(l)).filter(Boolean);
+  const worst=links.reduce((a,b)=>!a||b.score>a.score?b:a,null); let total=score;
+  if(worst)total=Math.max(score,worst.score)+Math.round(Math.min(score,worst.score)*.6);
+  total=Math.min(100,total); R.sort((a,b)=>b.w-a.w);
+  return{score:total,level:total>=48?'danger':total>=16?'warn':'ok',reasons:R,links,worst};
+}
+const isOneLink=t=>!/\s/.test(t.trim())&&!!parseLink(t);
+const defang=h=>h.replace(/\./g,'[.]');
+const Link={
+  async run(text){
+    const out=$('#lOut'); text=text.trim(); if(!text)return show(out,errBox('سەرەتا لینک یان نامەیەک بلکێنە.'));
+    const single=isOneLink(text), a=single?analyzeLink(text):analyzeMessage(text);
+    const draw=(on,wait)=>{
+      const target=single?a:a.worst; let score=a.score; if(on)score=Math.min(100,on.score>=100?100:score+on.score);
+      const level=score>=48?'danger':score>=(single?18:16)?'warn':'ok';
+      const what=single?'لینکە':'نامەیە'; let title,sub;
+      if(level==='danger'){title=single?'ئەم لینکە مەکەرەوە':'ئەمە زۆر لە فێڵ دەچێت';sub='چەند نیشانەیەکی بەهێزی مەترسی دۆزرایەوە.'}
+      else if(level==='warn'){title='ئاگاداربە لەم '+what;sub='نیشانەی گوماناوی هەیە. پێش هەر کارێک دڵنیا ببەوە.'}
+      else if(target?.official){title='دۆمەینی فەرمیی '+target.brand;sub='ناونیشانەکە ڕاستەقینەیە.'}
+      else{title='نیشانەی مەترسی نەدۆزرایەوە';sub='ئەمە واتای دڵنیایی تەواو نییە. ئەگەر داوای وشەی نهێنی یان کۆدی کرد، بووەستە.'}
+      const reasons=[...a.reasons.slice(0,6)]; if(!single&&a.links.length)a.links.slice(0,4).forEach(l=>reasons.push({level:l.level==='ok'?'none':l.level,title:['لینک: ',ltr(l.host||l.raw.slice(0,60))],text:l.reasons.length?l.reasons.slice(0,3).map((r,i)=>[i?'، ':'',r.title]).flat(2).map(x=>x instanceof Node?x.cloneNode(true):x):'هیچ نیشانەیەکی مەترسی نەدۆزرایەوە'}));
+      if(on)reasons.push(...on.reasons); if(wait)reasons.push({level:'none',title:'پشکنینی ئۆنلاین بەردەوامە',text:null});
+      const advice=level==='danger'?['لینکەکە مەکەرەوە و وەڵام مەدەرەوە.','ئەگەر پێشتر وشەی نهێنیت تێدا نووسیوە، هەر ئێستا لە ئەپە فەرمییەکەوە بیگۆڕە و چوونەژوورەوەی دوو هەنگاوی چالاک بکە.','ئەگەر زانیاریی کارت یان جزدانت داوە، پەیوەندی بە بانک یان کۆمپانیاکەوە بکە.']:[];
+      const share=level==='danger'?'ئاگاداربە: ئەم '+(single?'لینکە':'نامەیە')+' ساختەیە یان مەترسیدارە'+(target?.host?' ('+defang(target.host)+')':'')+'. مەیکەرەوە و هیچ کۆدێک مەدە.':null;
+      show(out,verdict({level,score:score/100,title,text:[sub,single&&a.host?el('span',{style:'display:block'},ltr(a.uni||a.host)):null],reasons,advice,share}));
+    };
+    const target=single?a:a.worst, online=$('#lOnline').checked&&target?.host&&!target.ip;
+    draw(null,online); reveal(out);
+    if(online){const token=Link.token=Symbol(); const on=await onlineLink(target); if(Link.token===token)draw(on,false)}
+  },
+  async qr(file){
+    const out=$('#lOut');
+    try{const t=await readQr(file); if(!t)return show(out,errBox('کۆدی QR لەم وێنەیەدا نەدۆزرایەوە. وێنەیەکی ڕوونتر و نزیکتر هەڵبژێرە.')); $('#lText').value=t; await Link.run(t)}
+    catch(e){show(out,errBox('خوێنەری QR دانەبەزی. ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵ بدەوە.'))}
+  }
+};
+let jsqrLoad;
+async function readQr(blob){
+  const bmp=await createImageBitmap(blob);
+  if('BarcodeDetector'in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code')){const r=await new BarcodeDetector({formats:['qr_code']}).detect(bmp);if(r[0])return r[0].rawValue}}catch{}}
+  jsqrLoad??=new Promise((ok,no)=>{const s=el('script',{src:'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',on:{load:ok,error:()=>{jsqrLoad=null;no(new Error('jsqr'))}}});document.head.append(s)});
+  await jsqrLoad; const k=Math.min(1,1200/Math.max(bmp.width,bmp.height)),c=el('canvas',{width:Math.round(bmp.width*k),height:Math.round(bmp.height*k)}),x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height),r=window.jsQR(d.data,d.width,d.height);return r?r.data:null;
+}
 
-      const firebaseConfig = {
-        apiKey: "AIzaSyAvYeexL57JTKR_QJNiYyk8JV5JCPzOvbk",
-        authDomain: "safeguard-495b8.firebaseapp.com",
-        databaseURL: "https://safeguard-495b8-default-rtdb.europe-west1.firebasedatabase.app",
-        projectId: "safeguard-495b8",
-        storageBucket: "safeguard-495b8.firebasestorage.app",
-        messagingSenderId: "144696450951",
-        appId: "1:144696450951:web:65715e1e92eea0b1653d22",
-        measurementId: "G-SMYYBM0CVZ"
-      };
-
-      let firestoreDb = null;
-      if (typeof firebase !== "undefined") {
-        try {
-          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-          firestoreDb = firebase.firestore();
-        } catch (err) {
-          console.warn("Firestore unavailable, running in Local Vault mode:", err);
-        }
+/* ---------- VOICE ---------- */
+const LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
+const MODEL={id:'Tamarillo/voice-deepfake-guard-tiny-en',revision:'a93d93c25ac3f96e57fafc45895dc03a9ca11b6b',warn:.2136,strong:.5883};
+const SR=16000, WIN=4, MAX_SEC=120, MAX_WIN=24;
+// Shared by the worker and the main-thread fallback.
+async function makeClassifier(lib,id,revision,onProgress){
+  lib.env.allowLocalModels=false; let last;
+  for(const dtype of['fp16','fp32']){
+    try{return await lib.pipeline('audio-classification',id,{dtype,revision,progress_callback:onProgress})}
+    catch(e){last=e; if(/fetch|network|load failed|locate file|unauthorized/i.test(String(e&&e.message)))break}
+  }
+  throw last;
+}
+const fakeScore=o=>{const f=o.find(x=>/fake/i.test(x.label));return f?f.score:1-o[0].score};
+const WORKER_SRC=`import * as lib from '${LIB}';
+${makeClassifier.toString()}
+const fakeScore=${fakeScore.toString()};
+let clf;
+onmessage=async({data:m})=>{try{
+  if(m.type==='load'){clf=await makeClassifier(lib,m.id,m.revision,p=>postMessage({type:'progress',p:{status:p.status,file:p.file,loaded:p.loaded,total:p.total}}));postMessage({type:'ready'})}
+  else postMessage({type:'score',n:m.n,p:fakeScore(await clf(m.audio,{top_k:2}))});
+}catch(e){postMessage({type:'error',message:String(e&&e.message||e)})}};
+postMessage({type:'boot'});`;
+const Engine={
+  ready:null,
+  load(onProgress){ Engine.onProgress=onProgress; return Engine.ready??=Engine.start().catch(e=>{Engine.ready=null;throw e}) },
+  async start(){
+    const prog=p=>Engine.onProgress?.(p);
+    try{return await new Promise((ok,no)=>{
+      const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})),{type:'module'}), wait=new Map(); let up=false;
+      w.onerror=e=>{e.preventDefault?.();const er=new Error(e.message||'worker');er.boot=!up;no(er);wait.forEach(x=>x.no(er))};
+      w.onmessage=({data:m})=>{
+        if(m.type==='boot'){up=true;w.postMessage({type:'load',id:MODEL.id,revision:MODEL.revision})}
+        else if(m.type==='progress')prog(m.p);
+        else if(m.type==='ready')ok(audio=>new Promise((ok,no)=>{const n=Math.random();wait.set(n,{ok,no});w.postMessage({type:'run',n,audio})}));
+        else if(m.type==='score'){wait.get(m.n)?.ok(m.p);wait.delete(m.n)}
+        else if(m.type==='error'){const er=new Error(m.message);no(er);wait.forEach(x=>x.no(er));wait.clear()}
+      }})}
+    catch(e){ if(!e.boot)throw e; const lib=await import(LIB), clf=await makeClassifier(lib,MODEL.id,MODEL.revision,prog); return async a=>{await sleep(0);return fakeScore(await clf(a,{top_k:2}))} }
+  }
+};
+async function decodeAudio(blob){
+  const AC=window.AudioContext||window.webkitAudioContext, ac=new AC(); let a;
+  try{a=await ac.decodeAudioData(await blob.arrayBuffer())}finally{ac.close?.()}
+  const used=Math.min(a.duration,MAX_SEC), off=new OfflineAudioContext(1,Math.max(1,Math.floor(used*SR)),SR), s=off.createBufferSource();
+  s.buffer=a;s.connect(off.destination);s.start(); return{pcm:(await off.startRendering()).getChannelData(0),dur:a.duration,used};
+}
+function fftMag(re){ // power spectrum, length must be a power of two
+  const n=re.length,im=new Float64Array(n);for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j)[re[i],re[j]]=[re[j],re[i]]}
+  for(let len=2;len<=n;len<<=1){const an=-2*Math.PI/len;for(let i=0;i<n;i+=len)for(let k=0;k<len/2;k++){const c=Math.cos(an*k),s=Math.sin(an*k),a=i+k,b=a+len/2,xr=re[b]*c-im[b]*s,xi=re[b]*s+im[b]*c;re[b]=re[a]-xr;im[b]=im[a]-xi;re[a]+=xr;im[a]+=xi}}
+  const o=new Float64Array(n/2);for(let i=0;i<n/2;i++)o[i]=re[i]*re[i]+im[i]*im[i];return o;
+}
+const quant=(a,q)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(q*s.length))]};
+const std=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)};
+function studyAudio(pcm){
+  const hop=320,N=Math.floor(pcm.length/hop),db=new Float64Array(N),z=new Float64Array(N);let clip=0;
+  for(let i=0;i<N;i++){let e=0,c=0;for(let j=i*hop,k=j+hop;j<k;j++){const v=pcm[j];e+=v*v;if(j&&(v>=0)!==(pcm[j-1]>=0))c++;if(Math.abs(v)>.985)clip++}db[i]=10*Math.log10(e/hop+1e-10);z[i]=c/hop}
+  if(!N)return{active:[],activeSec:0,speech:false};
+  const floor=quant(db,.1),top=quant(db,.95),thr=Math.max(floor+Math.min(10,(top-floor)*.5),top-32,-52);
+  const active=Array.from(db,v=>v>thr),idx=active.flatMap((v,i)=>v?[i]:[]),activeSec=idx.length*hop/SR;
+  const range=top-floor, moving=idx.length>5&&std(idx.map(i=>z[i]))>.012;
+  const spec=new Float64Array(256);let cnt=0;const step=Math.max(1,Math.floor(idx.length/200));
+  for(let q=0;q<idx.length;q+=step){const at=idx[q]*hop;if(at+512>pcm.length)break;const fr=new Float64Array(512);for(let i=0;i<512;i++)fr[i]=pcm[at+i]*(.5-.5*Math.cos(2*Math.PI*i/511));const m=fftMag(fr);for(let i=0;i<256;i++)spec[i]+=m[i];cnt++}
+  let lo=0,hi=0;for(let i=4;i<256;i++)(i<122?lo+=spec[i]:hi+=spec[i]);
+  return{active,hop,activeSec,range,top,clip:clip/pcm.length,narrow:cnt>0&&hi/(lo+1e-12)<2e-4,speech:activeSec>=.5&&range>=9&&moving&&top>-50};
+}
+function pickWindows(pcm,st){
+  const W=WIN*SR,L=pcm.length;if(L<=W)return[[0,L]];
+  const hop=L>40*SR?W:W/2,all=[];for(let s=0;s+SR<L;s+=hop){const e=Math.min(L,s+W),b=e-s<W?L-W:s;if(!all.length||b>all.at(-1)[0])all.push([b,b+W])}
+  const good=all.filter(([a,b])=>{let k=0,n=0;for(let i=Math.floor(a/st.hop);i<Math.floor(b/st.hop);i++){n++;if(st.active[i])k++}return k/n>=.2});
+  if(good.length<=MAX_WIN)return good;return Array.from({length:MAX_WIN},(_,i)=>good[Math.floor(i*good.length/MAX_WIN)]);
+}
+function combine(ps){
+  const lg=ps.map(p=>{p=Math.min(1-1e-5,Math.max(1e-5,p));return Math.log(p/(1-p))}),m=lg.reduce((a,b)=>a+b,0)/lg.length,p=1/(1+Math.exp(-m));
+  let run=0,best=0;ps.forEach(x=>{run=x>=MODEL.strong?run+1:0;best=Math.max(best,run)});
+  return{p,part:best>=2,level:p>=MODEL.strong?'danger':p>=MODEL.warn||best>=2?'warn':'none'};
+}
+async function voiceTag(blob){
+  const k=262144,parts=[blob.slice(0,k)];if(blob.size>k)parts.push(blob.slice(Math.max(k,blob.size-k)));
+  const t=(await Promise.all(parts.map(async b=>new TextDecoder('latin1').decode(await b.arrayBuffer())))).join('\n');
+  const m=t.match(/elevenlabs|trainedAlgorithmicMedia|suno\.(?:com|ai)|udio\.com|openai|play\.ht|murf\.ai|resemble\.ai|speechify|heygen|synthesia/i);return m?m[0]:null;
+}
+const Voice={
+  blob:null,rec:null,
+  set(blob){Voice.blob=blob;const a=$('#vAudio');if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(blob);$('#vReady').hidden=false;show('#vOut')},
+  async record(){
+    if(Voice.rec)return Voice.stopRec();
+    let s;try{s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+    catch(e){return show('#vOut',errBox(e.name==='NotAllowedError'?'ڕێگە بە مایکرۆفۆن نەدراوە. لە ڕێکخستنەکانی براوسەر ڕێگەی پێ بدە.':'مایکرۆفۆن نەدۆزرایەوە.'))}
+    const b=$('#vRec'),mr=new MediaRecorder(s),ch=[],t0=Date.now(),ac=new(window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();ac.createMediaStreamSource(s).connect(an);const d=new Uint8Array(an.fftSize);
+    Voice.rec=mr;b.className='btn rec';$('#vMeter').hidden=false;show('#vOut');
+    const tick=()=>{if(Voice.rec!==mr)return;an.getByteTimeDomainData(d);let pk=0;for(const v of d)pk=Math.max(pk,Math.abs(v-128));$('#vMeter i').style.width=Math.min(100,pk/1.28)+'%';const sec=Math.floor((Date.now()-t0)/1000);b.textContent='وەستاندن ('+ku(sec)+' چرکە)';if(sec>=60)return Voice.stopRec();requestAnimationFrame(tick)};
+    mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+    mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());ac.close();b.className='btn line';b.textContent='تۆمارکردن';$('#vMeter').hidden=true;if(ch.length)Voice.set(new Blob(ch,{type:mr.mimeType}))};
+    mr.start();tick();
+  },
+  stopRec(){const r=Voice.rec;Voice.rec=null;if(r&&r.state!=='inactive')r.stop()},
+  async run(){
+    const btn=$('#vGo'),out=$('#vOut'),blob=Voice.blob;btn.disabled=true;
+    const bar=el('i'),say=el('p',{text:'دەنگەکە دەخوێندرێتەوە'}),pg=el('div',{class:'prog'},el('div',{},bar),say);show(out,pg);
+    const step=(w,t)=>{bar.style.width=w*100+'%';if(t)say.textContent=t};
+    try{
+      const tag=await voiceTag(blob); let au;
+      try{au=await decodeAudio(blob)}catch{return show(out,errBox('ئەم براوسەرە ناتوانێت ئەم جۆرە فایلە بخوێنێتەوە. بیکە بە MP3، M4A یان WAV و دووبارە هەوڵ بدەوە.'))}
+      const st=studyAudio(au.pcm);
+      if(!st.speech&&!tag)return show(out,verdict({level:'none',score:0,title:'قسەی ڕوون نەدۆزرایەوە',text:'مۆدێلەکە تەنها بۆ قسەکردنە. گۆرانی، ژاوەژاو و بێدەنگی ئەنجامی هەڵە دەدەن، بۆیە پشکنینەکە نەکرا.'}));
+      let ps=[],win=[],res=null;
+      if(st.speech){
+        let run;try{run=await Engine.load(p=>{if(p.status==='progress'&&p.total>5e6)step(.6*p.loaded/p.total,'مۆدێل دادەبەزێت: '+ku(Math.round(p.loaded/1048576))+' لە '+ku(Math.round(p.total/1048576))+' مێگابایت');else if(p.status==='done')say.textContent='مۆدێل ئامادە دەکرێت'})}
+        catch(e){console.error(e);if(!tag)return show(out,errBox('مۆدێلەکە دانەبەزی یان لەم براوسەرەدا کار ناکات، بۆیە هیچ ئەنجامێک نییە. ئینتەرنێتەکەت بپشکنە، پاشان دووبارە هەوڵ بدەوە یان Chrome بەکاربهێنە.'))}
+        if(run){win=pickWindows(au.pcm,st);for(let i=0;i<win.length;i++){step(.6+.4*i/win.length,'بەشی '+ku(i+1)+' لە '+ku(win.length)+' دەپشکنرێت');ps.push(await run(au.pcm.slice(...win[i])))}
+          if(ps.length)res=combine(ps)}
       }
+      Voice.last={ps,res,st}; show(out,Voice.draw({tag,res,ps,win,st,au})); reveal(out);
+    }catch(e){console.error(e);show(out,errBox('پشکنینەکە تەواو نەبوو. لاپەڕەکە نوێ بکەرەوە و دووبارە هەوڵ بدەوە.'))}
+    finally{btn.disabled=false}
+  },
+  draw({tag,res,ps,win,st,au}){
+    const R=[];let level=res?res.level:'none',score=res?res.p:0,title,text;
+    if(tag){level='danger';score=1;title='فایلەکە نیشانەی AIـی تێدایە';text=['ناوی ئامرازی دروستکردنی دەنگ لەناو فایلەکەدا نووسراوە: ',ltr(tag)]}
+    else if(level==='danger'){title='نیشانەی بەهێزی دەنگی AI';text='مۆدێلەکە ئەم دەنگەی بە دروستکراو زانی. پێش بڕیاردان بە ڕێگەیەکی تریش دڵنیا ببەوە.'}
+    else if(level==='warn'){title=res.part&&res.p<MODEL.warn?'بەشێکی دەنگەکە گوماناوییە':'گوماناوییە، یەکلا نەبووەوە';text='هەندێک نیشانەی دەنگی دروستکراو هەیە، بەڵام بەس نییە بۆ دڵنیابوون.'}
+    else{title='نیشانەی AI نەدۆزرایەوە';text='ئەمە بەڵگە نییە کە دەنگەکە ڕاستەقینەیە. دەنگی AIـی نوێ دەتوانێت لەم مۆدێلە تێپەڕێت.'}
+    if(res)R.push({level:res.level,title:'ئەگەری AI بەپێی مۆدێل: '+pct(res.p),text:ps.length>1?'ناوەندی '+ku(ps.length)+' بەش. بەرزترین بەش: '+pct(Math.max(...ps))+'.':'تەنها یەک بەش پشکنرا.'});
+    if(st.narrow)R.push({level:'warn',title:'دەنگەکە وەک دەنگی تەلەفۆنە','text':'وردەکارییە بەرزەکانی دەنگ لابراون، بۆیە ئەنجامەکە کەمتر جێی متمانەیە.'});
+    if(st.activeSec<3)R.push({level:'warn',title:'قسەکە کورتە',text:'تەنها نزیکەی '+ku(Math.max(1,Math.round(st.activeSec)))+' چرکە قسە هەیە. دەنگێکی درێژتر ئەنجامی باشتر دەدات.'});
+    if(st.range<18&&st.speech)R.push({level:'warn',title:'ژاوەژاوی پاشبنەما زۆرە',text:null});
+    if(st.clip>.002)R.push({level:'warn',title:'دەنگەکە تێکچووە بەهۆی بەرزییەوە',text:null});
+    if(au.dur>MAX_SEC)R.push({level:'none',title:'تەنها ٢ خولەکی یەکەم پشکنرا',text:null});
+    let extra=null;if(ps.length>1){const fmt=s=>ku(Math.floor(s/60))+':'+ku(String(Math.floor(s%60)).padStart(2,'0'));
+      extra=[el('div',{class:'bars',role:'group','aria-label':'ئەگەری AI بۆ هەر بەشێک'},ps.map((p,i)=>{const s=win[i][0]/SR;return el('button',{class:'lv-'+(p>=MODEL.strong?'danger':p>=MODEL.warn?'warn':'none'),'aria-label':fmt(s)+'، '+pct(p),title:pct(p),on:{click(){const a=$('#vAudio');a.currentTime=s;a.play()}}},el('i',{style:'height:'+Math.max(4,p*100)+'%'}))})),
+        el('div',{class:'bars-x'},el('span',{text:fmt(0)}),el('span',{text:fmt(au.used)})),el('p',{class:'hint',text:'لەسەر هەر ستوونێک دابگرە بۆ گوێگرتن لەو بەشە.'})]}
+    return verdict({level,score,title,text,reasons:R,extra});
+  }
+};
 
-      /* ========================
-         2. MATRIX BACKGROUND (Optimized)
-      ======================== */
-      const matrixCanvas = document.getElementById("matrixCanvas");
-      const mCtx = matrixCanvas.getContext("2d");
-      const matrixChars = "01アイウエオカキクケコABCDEF0123456789#$%&*";
-      let drops = [];
-      let lastFrameTime = 0;
+/* ---------- CAMERA ---------- */
+function findPoints(d,w,h){
+  const n=w*h,L=new Uint8ClampedArray(n);let sum=0;for(let i=0;i<n;i++){const v=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];L[i]=v;sum+=v}
+  const mean=sum/n,thr=Math.min(235,Math.max(150,mean+85)),seen=new Uint8Array(n),pts=[],stack=[],maxA=Math.max(30,n*.004);
+  for(let s=0;s<n;s++){ if(seen[s]||L[s]<thr)continue;
+    let a=0,sx=0,sy=0,x0=w,x1=0,y0=h,y1=0,pk=0;stack.push(s);seen[s]=1;
+    while(stack.length){const i=stack.pop(),x=i%w,y=(i-x)/w;a++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(L[i]>pk)pk=L[i];
+      if(x>0&&!seen[i-1]&&L[i-1]>=thr){seen[i-1]=1;stack.push(i-1)}if(x<w-1&&!seen[i+1]&&L[i+1]>=thr){seen[i+1]=1;stack.push(i+1)}
+      if(y>0&&!seen[i-w]&&L[i-w]>=thr){seen[i-w]=1;stack.push(i-w)}if(y<h-1&&!seen[i+w]&&L[i+w]>=thr){seen[i+w]=1;stack.push(i+w)}}
+    const bw=x1-x0+1,bh=y1-y0+1;if(a>maxA||Math.max(bw,bh)/Math.min(bw,bh)>2.6||a/(bw*bh)<.45)continue;
+    const cx=sx/a,cy=sy/a,m=Math.max(5,Math.round(Math.max(bw,bh)*1.2)),X0=Math.max(0,x0-m),X1=Math.min(w-1,x1+m),Y0=Math.max(0,y0-m),Y1=Math.min(h-1,y1+m);
+    let ro=0,rn=0,r=0,g=0,b=0,cn=0;for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){const i=y*w+x,edge=x<X0+2||x>X1-2||y<Y0+2||y>Y1-2;if(edge){ro+=L[i];rn++}else if(L[i]>mean+25){r+=d[i*4];g+=d[i*4+1];b+=d[i*4+2];cn++}}
+    ro/=rn||1;if(pk-ro<70)continue;const tint=cn?(r+b)/(2*cn)-g/cn:0;
+    pts.push({x:cx/w,y:cy/h,r:Math.max(bw,bh)/w,peak:pk,violet:tint>=14&&b>=g});
+  }
+  return{pts,mean};
+}
+const near=(a,b,t=.045)=>Math.hypot(a.x-b.x,(a.y-b.y)*.75)<t;
+function compareTorch(cycles){ // cycles: [{off:[pts],on:[pts]}]
+  const cand=[];for(const c of cycles)for(const p of c.on){let q=cand.find(k=>near(k,p));if(!q)cand.push(q={...p,on:0,off:0})}
+  for(const q of cand)for(const c of cycles){if(c.on.some(p=>near(p,q)))q.on++;if(c.off.some(p=>near(p,q)))q.off++}
+  const need=Math.ceil(cycles.length*.66);return{glint:cand.filter(q=>q.on>=need&&q.off===0),lamp:cand.filter(q=>q.on>=need&&q.off>=need)};
+}
+const Cam={
+  stream:null,track:null,tracks:[],busy:false,
+  async start(face){
+    Cam.stop();show('#cOut');
+    try{Cam.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:1280},height:{ideal:720}}})}
+    catch(e){return show('#cOut',errBox(e.name==='NotAllowedError'?'ڕێگە بە کامێرا نەدراوە. لە ڕێکخستنەکانی براوسەر ڕێگەی پێ بدە.':'کامێرا نەدۆزرایەوە یان ئەپێکی تر بەکاری دەهێنێت.'))}
+    Cam.face=face;Cam.track=Cam.stream.getVideoTracks()[0];const v=$('#cVid');v.srcObject=Cam.stream;$('#cLive').hidden=false;await v.play().catch(()=>{});
+    const cap=Cam.track.getCapabilities?.()||{},torch=!!cap.torch;Cam.torchOn=false;
+    $('#cTorch').hidden=$('#cDeep').hidden=$('#cDeepHint').hidden=!torch;$('#cTorch').textContent='فلاش دابگیرسێنە';$('#cNoTorch').hidden=torch||face!=='environment';
+    if(torch&&face==='environment')Cam.torch(true);
+    Cam.cv=el('canvas');Cam.cx=Cam.cv.getContext('2d',{willReadFrequently:true});Cam.tracks=[];Cam.best=new Map();Cam.t=0;reveal($('#cLive'));Cam.loop(Cam.stream);
+  },
+  stop(){if(!Cam.stream)return;Cam.stream.getTracks().forEach(t=>t.stop());Cam.stream=Cam.track=null;$('#cVid').srcObject=null;$('#cLive').hidden=true},
+  async torch(on){try{await Cam.track.applyConstraints({advanced:[{torch:on}]});Cam.torchOn=on;$('#cTorch').textContent=on?'فلاش بکوژێنەوە':'فلاش دابگیرسێنە'}catch{}},
+  grab(){const v=$('#cVid');if(!v.videoWidth)return null;const w=320,h=Math.round(320*v.videoHeight/v.videoWidth);if(Cam.cv.width!==w||Cam.cv.height!==h){Cam.cv.width=w;Cam.cv.height=h}Cam.cx.drawImage(v,0,0,w,h);return findPoints(Cam.cx.getImageData(0,0,w,h).data,w,h)},
+  loop(s){
+    if(Cam.stream!==s)return;const now=performance.now();
+    if(!Cam.busy&&now-Cam.t>90){Cam.t=now;const f=Cam.grab();if(f){
+      for(const t of Cam.tracks)t.hit=false;
+      for(const p of f.pts.slice(0,30)){let t=Cam.tracks.find(t=>!t.hit&&near(t,p,.06));if(t){t.x=p.x;t.y=p.y;t.r=p.r;t.hit=true;t.n=Math.min(8,t.n+1);t.v=t.v*.7+(p.violet?.3:0)}else Cam.tracks.push({...p,n:1,hit:true,v:p.violet?.5:0})}
+      Cam.tracks=Cam.tracks.filter(t=>t.hit||--t.n>0);const on=Cam.tracks.filter(t=>t.n>=4);Cam.seen=on;Cam.paint(on);
+      const vio=on.filter(t=>t.v>.45).length,say=f.mean>95?'ژوورەکە زۆر ڕووناکە. گڵۆپەکان بکوژێنەوە و پەردەکان دابدەوە.':on.length>12?'ڕووناکیی زۆر هەیە. نزیکتر ببەوە و یەک شت بپشکنە.':vio?'خاڵێکی مۆر دیارە. نزیک ببەوە و سەیری بکە.':on.length?ku(on.length)+' خاڵی ڕووناک دیارە. لە گۆشەیەکی ترەوە سەیری بکە.':'هیچ خاڵێکی گوماناوی لەم دیمەنەدا نییە. بە هێواشی بەردەوام بە.';
+      if($('#cSay').textContent!==say)$('#cSay').textContent=say}}
+    requestAnimationFrame(()=>Cam.loop(s));
+  },
+  paint(on){const v=$('#cVid'),c=$('#cOver'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio,x=c.getContext('2d');
+    const k=Math.min(w/v.videoWidth,h/v.videoHeight),vw=v.videoWidth*k,vh=v.videoHeight*k,ox=(w-vw)/2,oy=(h-vh)/2;
+    for(const t of on){x.beginPath();x.arc(ox+t.x*vw,oy+t.y*vh,Math.max(16*devicePixelRatio,t.r*vw*1.4),0,7);x.lineWidth=4*devicePixelRatio;x.strokeStyle=t.v>.45?'#B56BFF':'#F6B400';x.stroke()}},
+  async deep(){
+    if(Cam.busy)return;Cam.busy=true;const b=$('#cDeep');b.disabled=true;const cycles=[];
+    try{for(let i=0;i<3;i++){$('#cSay').textContent='مەیجووڵێنە: '+ku(i+1)+' لە ٣';await Cam.torch(false);await sleep(550);const off=Cam.grab();await Cam.torch(true);await sleep(550);const on=Cam.grab();if(off&&on)cycles.push({off:off.pts,on:on.pts})}
+      const r=compareTorch(cycles);
+      show('#cOut',r.glint.length?verdict({level:'warn',score:.7,title:ku(r.glint.length)+' شت تەنها بە فلاش دەدرەوشێتەوە',text:'هاوێنەی کامێرا بەم شێوەیە ڕەفتار دەکات، بەڵام شووشە و کانزاش وان. نزیک ببەوە و بە دوای کونێکی بچووکی ڕەشدا بگەڕێ.',reasons:r.lamp.length?[{level:'none',title:ku(r.lamp.length)+' خاڵی تر خۆی ڕووناکە',text:'وەک گڵۆپی LED، نەک درەوشانەوە.'}]:[]}):verdict({level:'none',score:0,title:'درەوشانەوەی هاوێنە نەدۆزرایەوە',text:r.lamp.length?'خاڵە ڕووناکەکان خۆیان گڵۆپن، چونکە بەبێ فلاشیش دیارن.':'لەم گۆشەیەوە هیچ نەدرەوشایەوە. لە دوو گۆشەی تر و لە نزیکی یەک مەترەوە دووبارەی بکەوە.'}))}
+    finally{Cam.busy=false;b.disabled=false}
+  }
+};
+const PLACES=['سێنسەری دووکەڵ','کاتژمێری سەر مێز یان دیوار','بارگاویکەری USB','پلاک و وایەری زیادە','ڕاوتەر و سندوقی تەلەفزیۆن','ئاوێنە','کونی هەواگۆڕکێ','چرای سەر مێز','بۆنخۆشکەر و قوتووی کلێنکس','وێنە و تابلۆی دیوار','بورغو و کونی بچووک','بووکەڵە و ئیستێر'];
 
-      function setupMatrix() {
-        matrixCanvas.width = window.innerWidth;
-        matrixCanvas.height = window.innerHeight;
-        drops = Array(Math.ceil(matrixCanvas.width / 15)).fill(1);
-      }
+/* ---------- PHOTO ---------- */
+const DCT=(()=>{const t=[];for(let u=0;u<9;u++){t[u]=[];for(let x=0;x<32;x++)t[u][x]=Math.cos((2*x+1)*u*Math.PI/64)}return t})();
+function hashGray(g){ // 32x32 grey -> 64-bit DCT hash (hex)
+  const v=[];for(let a=0;a<8;a++)for(let b=0;b<8;b++){let s=0;for(let y=0;y<32;y++){let r=0;for(let x=0;x<32;x++)r+=g[y*32+x]*DCT[b][x];s+=r*DCT[a][y]}v.push(s)}
+  const med=[...v.slice(1)].sort((a,b)=>a-b)[31];let h='';for(let i=0;i<64;i+=4)h+=((v[i]>med)<<3|(v[i+1]>med)<<2|(v[i+2]>med)<<1|(v[i+3]>med)).toString(16);return h;
+}
+const ham=(a,b)=>{let d=0;for(let i=0;i<16;i++){let x=parseInt(a[i],16)^parseInt(b[i],16);while(x){d+=x&1;x>>=1}}return d};
+function hashBitmap(bmp,crop=1,mirror=false){
+  const c=el('canvas',{width:256,height:256}),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,256,256);if(mirror){x.translate(256,0);x.scale(-1,1)}
+  const w=bmp.width*crop,h=bmp.height*crop;x.drawImage(bmp,(bmp.width-w)/2,(bmp.height-h)/2,w,h,0,0,256,256);const d=x.getImageData(0,0,256,256).data,g=new Float64Array(1024);
+  for(let y=0;y<256;y++)for(let X=0;X<256;X++){const i=(y*256+X)*4;g[(y>>3)*32+(X>>3)]+=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/64}return hashGray(g);
+}
+const CROPS=[1,.92,.85,.78,.7];
+const printOf=b=>CROPS.map(c=>hashBitmap(b,c));
+const queryOf=b=>[1,.92,.85].flatMap(c=>[hashBitmap(b,c),hashBitmap(b,c,true)]);
+const vaultDist=(q,saved)=>Math.min(...q.flatMap((h,i)=>saved.map((s,j)=>i<2||j===0?ham(h,s):64)));
+function readExif(view,tiff){ // returns {make,model,date,software,lat,lon}
+  const le=view.getUint16(tiff)===0x4949,u16=o=>view.getUint16(o,le),u32=o=>view.getUint32(o,le),out={};
+  const str=(o,n)=>{let s='';for(let i=0;i<n;i++){const c=view.getUint8(o+i);if(!c)break;s+=String.fromCharCode(c)}return s.trim()};
+  const rat=o=>u32(o)/(u32(o+4)||1);
+  const ifd=(off,cb)=>{const n=u16(tiff+off);for(let i=0;i<n;i++){const e=tiff+off+2+i*12,tag=u16(e),cnt=u32(e+4),type=u16(e+2),len=cnt*({1:1,2:1,3:2,4:4,5:8,7:1,10:8}[type]||1),at=len>4?tiff+u32(e+8):e+8;cb(tag,at,cnt,type)}};
+  let ex,gps;ifd(u32(tiff+4),(t,at,c)=>{if(t===0x10f)out.make=str(at,c);if(t===0x110)out.model=str(at,c);if(t===0x131)out.software=str(at,c);if(t===0x132)out.date=str(at,c);if(t===0x8769)ex=u32(at);if(t===0x8825)gps=u32(at)});
+  if(ex)ifd(ex,(t,at,c)=>{if(t===0x9003)out.date=str(at,c)});
+  if(gps){const g={};ifd(gps,(t,at,c)=>{if(t===1||t===3)g[t]=str(at,1);if(t===2||t===4)g[t]=rat(at)+rat(at+8)/60+rat(at+16)/3600});if(g[2]!=null&&g[4]!=null&&(g[2]||g[4])){out.lat=g[2]*(g[1]==='S'?-1:1);out.lon=g[4]*(g[3]==='W'?-1:1)}}
+  return out;
+}
+function photoMeta(buf){
+  const v=new DataView(buf),b=new Uint8Array(buf);let m={};
+  try{
+    if(v.getUint16(0)===0xFFD8){let o=2;while(o+4<b.length&&b[o]===0xFF){const k=b[o+1],n=v.getUint16(o+2);if(k===0xE1&&v.getUint32(o+4)===0x45786966){m=readExif(v,o+10);break}if(k===0xDA)break;o+=2+n}}
+    else if(v.getUint32(0)===0x89504E47){let o=8;while(o+8<b.length){const n=v.getUint32(o),t=String.fromCharCode(...b.slice(o+4,o+8));if(t==='eXIf'){m=readExif(v,o+8);break}if(t==='IEND')break;o+=12+n}}
+    else if(v.getUint32(0)===0x52494646){let o=12;while(o+8<b.length){const t=String.fromCharCode(...b.slice(o,o+4)),n=v.getUint32(o+4,true);if(t==='EXIF'){m=readExif(v,v.getUint32(o+8)===0x45786966?o+14:o+8);break}o+=8+n+(n&1)}}
+  }catch{}
+  const t=new TextDecoder('latin1').decode(b.length>1500000?new Uint8Array([...b.subarray(0,1200000),...b.subarray(-300000)]):b);
+  if(/compositeWithTrainedAlgorithmicMedia/.test(t))m.ai=['edit','Content Credentials'];
+  else if(/trainedAlgorithmicMedia/.test(t))m.ai=['made','Content Credentials'];
+  else{const a=t.match(/Midjourney|Stable Diffusion|DALL[·\-. ]?E|Adobe Firefly|Made with Google AI|NovelAI|ComfyUI|InvokeAI|sd-metadata/i)||(/parameters\0[\s\S]{0,6000}?Steps: \d+/.test(t)?['Stable Diffusion']:null)||(/"class_type"\s*:/.test(t)?['ComfyUI']:null);if(a)m.ai=['made',a[0]]}
+  if(!m.ai&&t.includes('c2pa')&&t.includes('jumb'))m.c2pa=true;return m;
+}
+const Photo={
+  async run(file){
+    const out=$('#pOut');show(out,el('p',{class:'hint',text:'وێنەکە دەخوێندرێتەوە'}));let bmp;
+    try{bmp=await createImageBitmap(file)}catch{return show(out,errBox('ئەم براوسەرە ناتوانێت ئەم وێنەیە بکاتەوە. بیکە بە JPG یان PNG.'))}
+    const m=photoMeta(await file.arrayBuffer()),R=[];let level='ok',score=0;
+    if(m.lat!=null){level='danger';score=.85;const q=m.lat.toFixed(5)+','+m.lon.toFixed(5);R.push({level:'danger',title:'شوێنی گرتنی وێنەکەی تێدایە',text:[ltr(q),' ',el('a',{href:`https://www.openstreetmap.org/?mlat=${m.lat}&mlon=${m.lon}#map=16/${m.lat}/${m.lon}`,target:'_blank',rel:'noopener noreferrer',text:'لەسەر نەخشە ببینە'})]})}
+    const dev=[m.make,m.model].filter(Boolean).join(' ');if(dev){if(level==='ok'){level='warn';score=.3}R.push({level:'warn',title:'جۆری ئامێرەکە دیارە',text:ltr(dev)})}
+    if(m.date){if(level==='ok'){level='warn';score=.3}R.push({level:'warn',title:'کاتی گرتنی دیارە',text:ltr(m.date)})}
+    if(m.software)R.push({level:'none',title:'بەرنامەی بەکارهاتوو',text:ltr(m.software)});
+    if(m.ai)R.unshift({level:'danger',title:m.ai[0]==='edit'?'وێنەکە بە AI دەستکاری کراوە':'وێنەکە بە AI دروستکراوە',text:['ئەم نیشانەیە لەناو فایلەکەدا نووسراوە: ',ltr(m.ai[1])]});
+    else R.push({level:'none',title:'نیشانەی AI لە فایلەکەدا نەدۆزرایەوە',text:m.c2pa?['بڕوانامەی ناوەڕۆکی تێدایە. وردەکارییەکەی لە ',el('a',{href:'https://contentcredentials.org/verify',target:'_blank',rel:'noopener noreferrer',text:'contentcredentials.org'}),' ببینە.']:'زۆربەی تۆڕە کۆمەڵایەتییەکان ئەم نیشانەیە دەسڕنەوە، بۆیە نەبوونی بەڵگە نییە.'});
+    const q=queryOf(bmp),vault=store.get('sg-vault',[]),hit=vault.map(v=>({...v,d:vaultDist(q,v.h)})).sort((a,b)=>a.d-b.d)[0];
+    if(vault.length)R.unshift(hit.d<=10?{level:'danger',title:['لە وێنەی «',el('bdi',{text:hit.name}),'» دەچێت کە هەڵتگرتووە'],text:'جیاوازی: '+ku(hit.d)+' لە ٦٤ بت.'}:{level:'none',title:'لە هیچ وێنەیەکی هەڵگیراوت ناچێت',text:null});
+    try{if('BarcodeDetector'in window){const t=await readQr(file);if(t)R.push({level:'warn',title:'کۆدی QRـی تێدایە',text:[ltr(t.slice(0,120)),' ',el('button',{class:'btn line small',text:'لینکەکە بپشکنە',on:{async click(){await go('link');$('#lText').value=t;Link.run(t)}}})]})}}catch{}
+    const url=URL.createObjectURL(file),title=m.ai?'ئەم وێنەیە بە AI دروست یان دەستکاری کراوە':m.lat!=null?'وێنەکە شوێنەکەت ئاشکرا دەکات':level==='warn'?'وێنەکە زانیاریی تۆی تێدایە':'زانیاریی کەسی تێدا نەدۆزرایەوە';
+    show(out,el('img',{class:'thumb',src:url,alt:'وێنە هەڵبژێردراوەکە'}),verdict({level:m.ai?'danger':level,score:m.ai?1:score,title,text:m.lat!=null||dev||m.date?'کۆپییەکی پاک دابەزێنە و ئەو بنێرە.':null,reasons:R}),
+      el('div',{class:'row'},el('button',{class:'btn',text:'وێنەی پاک دابەزێنە',on:{click:()=>Photo.clean(bmp,file)}}),el('button',{class:'btn line',text:'پەنجەمۆرەکەی هەڵبگرە',on:{click:e=>Photo.save(bmp,file,e.currentTarget)}})),
+      el('dl',{class:'facts'},[['قەبارە',ku(bmp.width)+' × '+ku(bmp.height)],['فایل',size(file.size)],['پەنجەمۆر (pHash)',ltr(q[0])]].map(([a,b])=>el('div',{},el('dt',{text:a}),el('dd',{},b)))));
+  },
+  clean(bmp,file){const c=el('canvas',{width:bmp.width,height:bmp.height}),png=file.type==='image/png';c.getContext('2d').drawImage(bmp,0,0);c.toBlob(b=>{const u=URL.createObjectURL(b),a=el('a',{href:u,download:'safeguard-clean.'+(png?'png':'jpg')});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3e4)},png?'image/png':'image/jpeg',.94)},
+  save(bmp,file,btn){const v=store.get('sg-vault',[]);v.push({name:file.name.slice(0,60),h:printOf(bmp),t:Date.now()});btn.textContent=store.set('sg-vault',v)?'هەڵگیرا':'هەڵنەگیرا: بیرگەی براوسەر داخراوە';btn.disabled=true;Photo.list()},
+  list(){const v=store.get('sg-vault',[]);show('#pVault',...(v.length?v.map((x,i)=>el('li',{},el('span',{},el('bdi',{text:x.name})),el('button',{class:'btn line small',text:'سڕینەوە',on:{click(){const n=store.get('sg-vault',[]);n.splice(i,1);store.set('sg-vault',n);Photo.list()}}}))):[el('li',{},el('span',{text:'هێشتا هیچ پەنجەمۆرێک هەڵنەگیراوە. وێنەیەک هەڵبژێرە و «پەنجەمۆرەکەی هەڵبگرە» دابگرە.'}))]))}
+};
 
-      function renderMatrix(timestamp) {
-        if (!document.hidden && timestamp - lastFrameTime >= 45) {
-          lastFrameTime = timestamp;
-          mCtx.fillStyle = "rgba(2, 6, 11, 0.08)";
-          mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-          mCtx.font = "bold 15px Consolas, monospace";
-          for (let i = 0; i < drops.length; i++) {
-            mCtx.fillStyle = i % 2 === 0 ? "#00ff88" : "#00e5ff";
-            const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
-            mCtx.fillText(char, i * 15, drops[i] * 15);
-            drops[i] = drops[i] * 15 > matrixCanvas.height && Math.random() > 0.975 ? 0 : drops[i] + 1;
-          }
-        }
-        requestAnimationFrame(renderMatrix);
-      }
+/* ---------- PASSWORD ---------- */
+const COMMON='123456 password 12345678 qwerty 123456789 12345 1234 111111 1234567 dragon 123123 abc123 letmein monkey iloveyou admin welcome login princess solo passw0rd starwars master hello freedom whatever trustno1 qwerty123 1q2w3e4r zaq12wsx 000000 654321 superman 666666 987654321 kurdistan kurdistan1 kurd kurdish hawler slemani sulaimani duhok kirkuk halabja peshmerga barcelona realmadrid messi ronaldo iraq baghdad kurd123 allah muhammad ahmed'.split(' ');
+function strength(p){
+  if(!p)return null;const low=p.toLowerCase(),flat=low.replace(/@/g,'a').replace(/0/g,'o').replace(/3/g,'e').replace(/\$/g,'s').replace(/1/g,'i'),why=[];
+  let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=33;
+  let eff=0;for(let i=0;i<p.length;i++){const a=p.charCodeAt(i),b=p.charCodeAt(i-1);eff+=i&&(a===b||Math.abs(a-b)===1)?.25:1}
+  if(eff<p.length*.65)why.push('پیت یان ژمارەی دووبارە و ڕیزکراوی تێدایە (وەک 1234 یان aaaa).');
+  const w=COMMON.filter(c=>c.length>=4&&(low.includes(c)||flat.includes(c))).sort((a,b)=>b.length-a.length)[0];if(w){eff-=w.length*.85;why.push('وشەیەکی باوی تێدایە: '+w)}
+  if(/(19|20)\d\d/.test(p)){eff-=2.5;why.push('ساڵی تێدایە، کە ئاسان دەزانرێت.')}
+  if(/07\d{8,9}/.test(p)){eff-=9;why.push('ژمارەی مۆبایلی تێدایە.')}
+  if(p.length<12)why.push('کورتە. لانیکەم ١٢ پیت بەکاربهێنە.');
+  const bits=Math.max(1,eff)*Math.log2(pool||2);return{bits,why,level:bits<45?'danger':bits<70?'warn':'ok'};
+}
+function crackTime(bits){const s=2**(bits-1)/1e10;if(s<1)return'کەمتر لە چرکەیەک';const U=[[60,'چرکە'],[60,'خولەک'],[24,'کاتژمێر'],[365,'ڕۆژ'],[1000,'ساڵ']];let v=s;for(const[d,n]of U){if(v<d)return'نزیکەی '+ku(Math.round(v))+' '+n;v/=d}return'هەزاران ساڵ یان زیاتر'}
+async function pwned(p){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(p)))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch('https://api.pwnedpasswords.com/range/'+h.slice(0,5),{signal:c.signal,credentials:'omit'});if(!r.ok)throw 0;const l=(await r.text()).split(/\r?\n/).find(x=>x.startsWith(h.slice(5)+':'));return l?+l.split(':')[1]:0}finally{clearTimeout(t)}}
+function generate(n=20){const A='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!#%+=?@-_',max=256-256%A.length;for(;;){let s='';while(s.length<n){for(const b of crypto.getRandomValues(new Uint8Array(32)))if(b<max&&s.length<n)s+=A[b%A.length]}if(/[a-z]/.test(s)&&/[A-Z]/.test(s)&&/\d/.test(s)&&/[^A-Za-z0-9]/.test(s))return s}}
+const Pass={
+  draw(leak){const p=$('#wText').value,s=strength(p);if(!s)return show('#wOut');let level=s.level,title={danger:'وشەیەکی لاوازە',warn:'مامناوەندە',ok:'بەهێزە'}[level],R=s.why.map(t=>({level:s.level==='ok'?'none':s.level,title:t}));
+    if(leak>0){level='danger';title='ئەم وشەیە دزراوە';R.unshift({level:'danger',title:ku(leak.toLocaleString('en'))+' جار لە داتا دزراوەکاندا بینراوە',text:'لە هەموو شوێنێک بیگۆڕە، تەنانەت ئەگەر بەهێزیش دیار بێت.'})}
+    else if(leak===0)R.unshift({level:'none',title:'لە داتا دزراوە ناسراوەکاندا نییە',text:null});else if(leak==='err')R.unshift({level:'warn',title:'پشکنینی دزران نەکرا',text:'پەیوەندی بە Have I Been Pwned نەکرا. ئینتەرنێتەکەت بپشکنە.'});
+    show('#wOut',verdict({level,score:leak>0?1:Math.max(.05,1-s.bits/90),title,text:'کاتی شکاندن بە کۆمپیوتەری خێرا: '+crackTime(s.bits),reasons:R}))},
+  async check(){if(!$('#wText').value)return show('#wOut',errBox('سەرەتا وشەیەک بنووسە.'));const b=$('#wGo');b.disabled=true;let r;try{r=await pwned($('#wText').value)}catch{r='err'}b.disabled=false;Pass.draw(r)}
+};
 
-      setupMatrix();
-      window.addEventListener("resize", setupMatrix);
-      requestAnimationFrame(renderMatrix);
+/* ---------- FILE ---------- */
+const SIG=[['4d5a','exe','بەرنامەی ویندۆز'],['7f454c46','elf','بەرنامەی لینوکس'],['504b0304','zip','ئەرشیفی ZIP'],['25504446','pdf','PDF'],['ffd8ff','jpg','وێنەی JPG'],['89504e47','png','وێنەی PNG'],['47494638','gif','وێنەی GIF'],['526172211a07','rar','ئەرشیفی RAR'],['377abcaf271c','7z','ئەرشیفی 7z'],['d0cf11e0','ole','فایلی کۆنی Office یان MSI'],['494433','mp3','دەنگی MP3'],['4f676753','ogg','دەنگی OGG'],['1a45dfa3','mkv','ڤیدیۆ'],['4c000000','lnk','کورتکراوەی ویندۆز'],['1f8b','gz','ئەرشیفی GZIP'],['cafebabe','class','کۆدی Java یان macOS']];
+const EXT_OK={exe:['exe','scr','dll','msi','com','sys'],zip:['zip','apk','xapk','apks','docx','xlsx','pptx','docm','xlsm','pptm','jar','epub','odt','ods','odp','ipa','aab','pages','numbers','key'],pdf:['pdf'],jpg:['jpg','jpeg','jfif'],png:['png'],gif:['gif'],rar:['rar'],'7z':['7z'],ole:['doc','xls','ppt','msi','msg'],mp3:['mp3'],ogg:['ogg','oga','opus'],mkv:['mkv','webm'],lnk:['lnk'],gz:['gz','tgz'],elf:['','so','elf','bin'],class:['class','dylib']};
+const RUNS=new Set('exe scr msi bat cmd com ps1 vbs vbe js jse wsf hta lnk jar reg iso img dmg pkg apk xapk apks aab sh'.split(' '));
+const PERMS={READ_SMS:[30,'نامەکانت و کۆدی OTP دەخوێنێتەوە'],RECEIVE_SMS:[30,'نامە و کۆدی OTP وەردەگرێت'],SEND_SMS:[20,'بە ناوی تۆوە نامە دەنێرێت'],BIND_ACCESSIBILITY_SERVICE:[35,'دەتوانێت شاشەکەت ببینێت و لەجیاتی تۆ دابگرێت'],BIND_NOTIFICATION_LISTENER_SERVICE:[25,'هەموو ئاگادارکردنەوەکانت دەخوێنێتەوە'],BIND_DEVICE_ADMIN:[28,'دەبێتە بەڕێوەبەری ئامێر و سڕینەوەی قورس دەبێت'],REQUEST_INSTALL_PACKAGES:[20,'دەتوانێت بەرنامەی تر دابمەزرێنێت'],SYSTEM_ALERT_WINDOW:[15,'دەتوانێت پەنجەرەی ساختە بخاتە سەر ئەپەکانی تر'],READ_CALL_LOG:[12,'لیستی پەیوەندییەکانت دەبینێت'],READ_CONTACTS:[8,'ناوەکانی مۆبایلەکەت دەبینێت'],MANAGE_EXTERNAL_STORAGE:[10,'هەموو فایلەکانت دەبینێت'],RECORD_AUDIO:[8,'مایکرۆفۆن بەکاردەهێنێت'],CAMERA:[5,'کامێرا بەکاردەهێنێت'],ACCESS_FINE_LOCATION:[6,'شوێنت دەزانێت'],QUERY_ALL_PACKAGES:[6,'لیستی هەموو ئەپەکانت دەبینێت']};
+async function zipList(file){
+  const tail=new DataView(await file.slice(Math.max(0,file.size-66000)).arrayBuffer());let e=-1;for(let i=tail.byteLength-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)return null;
+  const n=tail.getUint16(e+10,true),len=tail.getUint32(e+12,true),off=tail.getUint32(e+16,true),cd=await file.slice(off,off+len).arrayBuffer(),v=new DataView(cd),dec=new TextDecoder(),L=[];
+  for(let o=0,i=0;i<n&&o+46<=cd.byteLength;i++){if(v.getUint32(o,true)!==0x02014b50)break;const nl=v.getUint16(o+28,true),x=v.getUint16(o+30,true),c=v.getUint16(o+32,true);L.push({name:dec.decode(new Uint8Array(cd,o+46,nl)),method:v.getUint16(o+10,true),flags:v.getUint16(o+8,true),csize:v.getUint32(o+20,true),size:v.getUint32(o+24,true),off:v.getUint32(o+42,true)});o+=46+nl+x+c}return L;
+}
+async function zipRead(file,en){const h=new DataView(await file.slice(en.off,en.off+30).arrayBuffer()),s=en.off+30+h.getUint16(26,true)+h.getUint16(28,true),d=file.slice(s,s+en.csize);if(en.method===0)return new Uint8Array(await d.arrayBuffer());return new Uint8Array(await new Response(d.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+async function studyFile(file){
+  const R=[];let score=0;const add=(w,level,title,text)=>{score+=w;R.push({w,level,title,text})};
+  const name=file.name,clean=name.replace(/[\u202a-\u202e\u2066-\u2069]/g,''),parts=clean.toLowerCase().split('.'),ext=parts.length>1?parts.pop():'',head=new Uint8Array(await file.slice(0,16).arrayBuffer()),hex=[...head].map(b=>b.toString(16).padStart(2,'0')).join(''),sig=SIG.find(s=>hex.startsWith(s[0]));let kind=sig?sig[2]:null,apk=null;
+  if(clean!==name)add(70,'danger','ناوی فایلەکە بە پیتی شاراوە پێچەوانە کراوەتەوە',['ناوی ڕاستەقینە: ',ltr(clean)]);
+  if(parts.length>1&&RUNS.has(ext)&&/^(pdf|jpe?g|png|docx?|xlsx?|mp[34]|txt|zip)$/.test(parts.at(-1)))add(60,'danger','دوو کۆتایی هەیە بۆ فریودان',['وا دیارە ',ltr('.'+parts.at(-1)),' بێت، بەڵام لە ڕاستیدا ',ltr('.'+ext),'ـە.']);
+  if(sig&&EXT_OK[sig[1]]&&!EXT_OK[sig[1]].includes(ext)){const run=sig[1]==='exe'||sig[1]==='elf'||sig[1]==='lnk';add(run?75:22,run?'danger':'warn','ناوەڕۆک و ناوی فایلەکە یەک ناگرنەوە',['ناوەکە ',ltr('.'+(ext||'?')),'ـە، بەڵام ناوەڕۆکەکە '+sig[2]+'ـە.'])}
+  if(sig?.[1]==='zip'){const L=await zipList(file).catch(()=>null);if(L){const has=r=>L.some(x=>r.test(x.name));
+    if(has(/^AndroidManifest\.xml$/)){kind='ئەپی ئەندرۆید (APK)';apk={perms:[]};add(22,'warn','ئەپێکە لە دەرەوەی Google Play','ئەپ تەنها لە فرۆشگای فەرمی دابمەزرێنە، مەگەر سەرچاوەکە بە تەواوی بناسیت.');
+      try{const raw=await zipRead(file,L.find(x=>x.name==='AndroidManifest.xml')),txt=new TextDecoder('utf-16le').decode(raw)+new TextDecoder('utf-16le').decode(raw.subarray(1))+new TextDecoder('latin1').decode(raw);apk.perms=[...new Set([...txt.matchAll(/android\.permission\.([A-Z_]+)/g)].map(m=>m[1]))]}catch{add(20,'warn','مۆڵەتەکانی نەخوێندرانەوە','فایلەکە بە شێوەیەکی نائاسایی پێچراوەتەوە، کە هەندێک جار بۆ شاردنەوەی ماڵوێرە.')}
+      for(const p of apk.perms)if(PERMS[p])add(PERMS[p][0],PERMS[p][0]>=20?'danger':'warn',PERMS[p][1],ltr(p))}
+    else if(has(/vbaProject\.bin$/i)){kind='فایلی Office';add(45,'danger','ماکرۆی تێدایە','ماکرۆ دەتوانێت بەرنامە لەسەر کۆمپیوتەرەکەت جێبەجێ بکات. «Enable Content» دامەگرە.')}
+    else if(has(/^(word|xl|ppt)\//))kind='فایلی Office';
+    else{const r=L.filter(x=>RUNS.has(x.name.toLowerCase().split('.').pop()));if(r.length)add(38,'danger','فایلی جێبەجێکراو لەناو ئەرشیفەکەدایە',ltr(r.slice(0,3).map(x=>x.name).join(', ')))}
+    if(!apk&&L.some(x=>x.flags&1))add(15,'warn','ئەرشیفەکە بە وشەی نهێنی داخراوە','ئانتیڤایرۆس ناتوانێت ناوەڕۆکی ببینێت.')}}
+  else if(sig?.[1]==='pdf'){const t=new TextDecoder('latin1').decode(await file.slice(0,2e7).arrayBuffer());if(/\/(JavaScript|JS)\b/.test(t))add(30,'warn','کۆدی JavaScriptـی تێدایە',null);if(/\/Launch\b/.test(t))add(45,'danger','هەوڵ دەدات بەرنامەیەک بکاتەوە',null);if(/\/EmbeddedFile/.test(t))add(15,'warn','فایلی تری تێدا شاردراوەتەوە',null)}
+  if(RUNS.has(ext)&&!apk&&!R.some(r=>r.w>=60))add(40,'warn','ئەمە بەرنامەیە، نەک بەڵگەنامە','کردنەوەی واتای جێبەجێکردنی کۆدە. تەنها لە ماڵپەڕی فەرمی دایبەزێنە.');
+  R.sort((a,b)=>b.w-a.w);score=Math.min(100,score);return{score,level:score>=48?'danger':score>=15?'warn':'ok',reasons:R,kind,ext,apk};
+}
+const Files={
+  async run(file){
+    const out=$('#fOut');show(out,el('p',{class:'hint',text:'فایلەکە دەپشکنرێت'}));
+    if(file.size>5e8)return show(out,errBox('فایلەکە لە ٥٠٠ مێگابایت گەورەترە و لێرە ناپشکنرێت.'));
+    try{const r=await studyFile(file),sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('');
+      const T={danger:['ئەم فایلە مەکەرەوە','نیشانەی بەهێزی مەترسی دۆزرایەوە.'],warn:['ئاگاداربە لەم فایلە','پێش کردنەوە لە VirusTotal سەیری بکە.'],ok:['نیشانەی مەترسی نەدۆزرایەوە','ئەمە ئانتیڤایرۆس نییە. بۆ دڵنیایی زیاتر لە VirusTotal سەیری بکە.']}[r.level];
+      show(out,verdict({level:r.level,score:r.score/100,title:T[0],text:T[1],reasons:r.reasons.slice(0,9)}),el('div',{class:'row'},el('a',{class:'btn line',href:'https://www.virustotal.com/gui/file/'+sha,target:'_blank',rel:'noopener noreferrer',text:'لە VirusTotal سەیری بکە'})),
+        el('dl',{class:'facts'},[['ناو',el('bdi',{text:file.name})],['جۆری ڕاستەقینە',r.kind||'نەناسراو'],['قەبارە',size(file.size)],['SHA-256',ltr(sha)]].map(([a,b])=>el('div',{},el('dt',{text:a}),el('dd',{},b)))));reveal(out)}
+    catch(e){console.error(e);show(out,errBox('فایلەکە نەخوێندرایەوە. دووبارە هەڵیبژێرە.'))}
+  }
+};
 
-      /* ========================
-         3. SAFE STORAGE & HELPERS
-      ======================== */
-      function getLocalVault() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch {
-          return [];
-        }
-      }
-
-      function saveLocalVault(list) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        } catch (err) {
-          console.warn("Could not write to localStorage:", err);
-        }
-      }
-
-      function withTimeout(promise, ms) {
-        return Promise.race([
-          promise,
-          new Promise((_, reject) => setTimeout(() => reject(new Error("TIMEOUT")), ms))
-        ]);
-      }
-
-      function formatFileSize(bytes) {
-        if (bytes < 1024) return `${bytes} B`;
-        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-      }
-
-      /* ========================
-         4. PHASH ENGINE (64-BIT)
-      ======================== */
-      const hashCanvas = document.getElementById("hashCanvas");
-      const hashCtx = hashCanvas.getContext("2d", { willReadFrequently: true });
-
-      function computeAverageHash(img) {
-        hashCtx.clearRect(0, 0, 8, 8);
-        hashCtx.drawImage(img, 0, 0, 8, 8);
-        const { data } = hashCtx.getImageData(0, 0, 8, 8);
-        const lums = new Array(64);
-        let sum = 0;
-
-        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
-          const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-          lums[p] = lum;
-          sum += lum;
-        }
-
-        const avg = Math.floor(sum / 64);
-        let bits = "";
-        for (let i = 0; i < 64; i++) {
-          bits += lums[i] >= avg ? "1" : "0";
-        }
-        return bits;
-      }
-
-      function getHammingDistance(a, b) {
-        const len = Math.min(a.length, b.length);
-        let dist = 0;
-        for (let i = 0; i < len; i++) {
-          if (a[i] !== b[i]) dist++;
-        }
-        return dist;
-      }
-
-      function getSimilarityPercent(distance) {
-        return Math.max(0, Math.round(((64 - distance) / 64) * 100));
-      }
-
-      /* ========================
-         5. DOM ELEMENTS & STATE
-      ======================== */
-      const imageInput = document.getElementById("imageInput");
-      const pickImageBtn = document.getElementById("pickImageBtn");
-      const uploadBox = document.getElementById("uploadBox");
-      const previewGrid = document.getElementById("previewGrid");
-      const imagePreview = document.getElementById("imagePreview");
-      const fileMetaText = document.getElementById("fileMetaText");
-      const hashOutput = document.getElementById("hashOutput");
-      const statusBadge = document.getElementById("statusBadge");
-      const statusMessage = document.getElementById("statusMessage");
-      const userIdInput = document.getElementById("userIdInput");
-      const clearHashesBtn = document.getElementById("clearHashesBtn");
-      const copyHashBtn = document.getElementById("copyHashBtn");
-      const vaultCountStat = document.getElementById("vaultCountStat");
-
-      let isProcessing = false;
-      let currentPreviewUrl = null;
-
-      function updateStatus(type, badgeText, detailText) {
-        statusBadge.className = `status-pill ${type}`;
-        statusBadge.textContent = badgeText;
-        statusMessage.textContent = detailText;
-      }
-
-      async function refreshVaultCount() {
-        const localCount = getLocalVault().length;
-        vaultCountStat.textContent = String(localCount);
-
-        if (firestoreDb) {
-          try {
-            const snap = await withTimeout(firestoreDb.collection("protected_hashes").get(), FIRESTORE_TIMEOUT_MS);
-            vaultCountStat.textContent = String(Math.max(localCount, snap.size));
-          } catch {
-            // Keep local count silently
-          }
-        }
-      }
-
-      /* ========================
-         6. CORE VERIFICATION FLOW
-      ======================== */
-      async function checkAndRegisterHash(hash, ownerId) {
-        // Step A: Try Cloud Firestore with timeout protection
-        if (firestoreDb) {
-          try {
-            const snap = await withTimeout(
-              firestoreDb.collection("protected_hashes").get(),
-              FIRESTORE_TIMEOUT_MS
-            );
-
-            for (const doc of snap.docs) {
-              const d = doc.data();
-              if (!d || typeof d.hash !== "string") continue;
-              const dist = getHammingDistance(hash, d.hash);
-              if (dist <= HAMMING_THRESHOLD) {
-                return {
-                  duplicate: true,
-                  source: "Firebase Cloud Firestore",
-                  ownerId: d.ownerId || "123",
-                  distance: dist
-                };
-              }
-            }
-
-            await withTimeout(
-              firestoreDb.collection("protected_hashes").add({
-                hash,
-                ownerId,
-                createdAt: firebase.firestore.FieldValue.serverTimestamp()
-              }),
-              FIRESTORE_TIMEOUT_MS
-            );
-
-            // Sync to local vault too for offline SDK consistency
-            const local = getLocalVault();
-            if (!local.some((item) => getHammingDistance(hash, item.hash) <= HAMMING_THRESHOLD)) {
-              local.push({ hash, ownerId, createdAt: Date.now() });
-              saveLocalVault(local);
-            }
-
-            return { duplicate: false, source: "Firebase Cloud + Local Vault", ownerId };
-          } catch {
-            // Fallback seamlessly to local vault below
-          }
-        }
-
-        // Step B: Local Vault fallback
-        const stored = getLocalVault();
-        for (const item of stored) {
-          if (!item || typeof item.hash !== "string") continue;
-          const dist = getHammingDistance(hash, item.hash);
-          if (dist <= HAMMING_THRESHOLD) {
-            return {
-              duplicate: true,
-              source: "Local Hash Vault",
-              ownerId: item.ownerId || "123",
-              distance: dist
-            };
-          }
-        }
-
-        stored.push({ hash, ownerId, createdAt: Date.now() });
-        saveLocalVault(stored);
-        return { duplicate: false, source: "Local Hash Vault", ownerId };
-      }
-
-      function processFile(file) {
-        if (isProcessing) return;
-
-        if (!file.type || !file.type.startsWith("image/")) {
-          previewGrid.hidden = false;
-          updateStatus("blocked", "فایلی نادروست", "تکایە تەنها فایلی وێنە (PNG, JPG, WEBP) هەڵبژێرە.");
-          return;
-        }
-
-        if (file.size > MAX_FILE_SIZE_BYTES) {
-          previewGrid.hidden = false;
-          updateStatus("blocked", "قەبارەی فایل زۆر گەورەیە", "قەبارەی وێنەکە دەبێت کەمتر بێت لە 25MB.");
-          return;
-        }
-
-        isProcessing = true;
-        pickImageBtn.disabled = true;
-        previewGrid.hidden = false;
-        hashOutput.value = "";
-        fileMetaText.textContent = `${file.name} • ${formatFileSize(file.size)}`;
-        updateStatus("neutral", "خەریکی سکان و پشکنین...", "دروستکردنی پەنجەمۆری ٦٤-بتی لەناو ئامێرەکەتدا (0 KB ناردن بۆ سێرڤەر)...");
-
-        if (currentPreviewUrl) {
-          URL.revokeObjectURL(currentPreviewUrl);
-        }
-        currentPreviewUrl = URL.createObjectURL(file);
-
-        const img = new Image();
-        img.onload = async () => {
-          try {
-            imagePreview.src = currentPreviewUrl;
-            const hash = computeAverageHash(img);
-            hashOutput.value = hash;
-
-            const ownerId = userIdInput.value.trim() || "123";
-            const result = await checkAndRegisterHash(hash, ownerId);
-
-            if (result.duplicate) {
-              const similarity = getSimilarityPercent(result.distance);
-              updateStatus(
-                "blocked",
-                "قەدەغەکراو • وێنەی پارێزراوە",
-                `ئەم وێنەیە پێشتر بە ناسنامەی (${result.ownerId}) لە ${result.source} تۆمار کراوە (ڕێژەی لێکچوون: ${similarity}% • هامینگ: ${result.distance}).`
-              );
-            } else {
-              updateStatus(
-                "safe",
-                `سەلامەت و تۆمارکراو (${result.source})`,
-                `پەنجەمۆری وێنەکە بە ناسنامەی (${result.ownerId}) پاشەکەوت کرا. ئێستا دەتوانیت لە لاپەڕەی سۆشیال میدیا SDK تاقی بکەیتەوە و ببینیت چۆن بلۆک دەکرێت!`
-              );
-            }
-
-            refreshVaultCount();
-          } catch (err) {
-            updateStatus("blocked", "هەڵە لە پشکنین", "نەتوانرا کۆدی pHash بۆ ئەم وێنەیە دروست بکرێت. تکایە وێنەیەکی تر تاقی بکەرەوە.");
-          } finally {
-            isProcessing = false;
-            pickImageBtn.disabled = false;
-          }
-        };
-
-        img.onerror = () => {
-          updateStatus("blocked", "وێنەکە نەخوێندرایەوە", "فایلەکە تێکچووە یان شێوازەکەی لەلایەن براوسەرەوە پشتگیری ناکرێت.");
-          isProcessing = false;
-          pickImageBtn.disabled = false;
-        };
-
-        img.src = currentPreviewUrl;
-      }
-
-      /* ========================
-         7. EVENT LISTENERS
-      ======================== */
-      pickImageBtn.addEventListener("click", () => {
-        if (!isProcessing) imageInput.click();
-      });
-
-      imageInput.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        imageInput.value = ""; // Allows selecting the same image again
-        if (file) processFile(file);
-      });
-
-      uploadBox.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        uploadBox.classList.add("dragover");
-      });
-
-      uploadBox.addEventListener("dragleave", () => {
-        uploadBox.classList.remove("dragover");
-      });
-
-      uploadBox.addEventListener("drop", (e) => {
-        e.preventDefault();
-        uploadBox.classList.remove("dragover");
-        const file = e.dataTransfer?.files?.[0];
-        if (file) processFile(file);
-      });
-
-      clearHashesBtn.addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEY);
-        refreshVaultCount();
-        previewGrid.hidden = false;
-        updateStatus("neutral", "تۆماری ناوخۆیی پاککرایەوە", "سەرجەم هاشە پاشەکەوتکراوەکانی ناو براوسەرەکەت سڕانەوە.");
-      });
-
-      copyHashBtn.addEventListener("click", async () => {
-        if (!hashOutput.value) return;
-        try {
-          await navigator.clipboard.writeText(hashOutput.value);
-          copyHashBtn.textContent = "کۆپی کرا ✓";
-          setTimeout(() => {
-            copyHashBtn.textContent = "کۆپیکردنی کۆدی pHash";
-          }, 1800);
-        } catch {
-          hashOutput.select();
-          document.execCommand("copy");
-        }
-      });
-
-      refreshVaultCount();
-    })();
-  </script>
+/* ---------- wiring ---------- */
+async function routeFile(f){
+  const ext=f.name.toLowerCase().split('.').pop();
+  if(/^(audio|video)\//.test(f.type)||/^(opus|ogg|oga|m4a|mp3|wav|amr|aac|flac)$/.test(ext)){await go('voice');Voice.set(f)}
+  else if(/^image\//.test(f.type)&&!RUNS.has(ext)){await go('photo');Photo.run(f)}
+  else{await go('file');Files.run(f)}
+}
+const onFile=(id,fn)=>$(id).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)fn(f)});
+$('#intakeGo').onclick=async()=>{const t=$('#intake').value.trim();if(!t)return $('#intake').focus();await go('link');$('#lText').value=t;Link.run(t)};
+onFile('#intakeFile',routeFile);onFile('#vFile',Voice.set);onFile('#lQr',Link.qr);onFile('#pFile',Photo.run);onFile('#fFile',Files.run);
+$('#vRec').onclick=Voice.record;$('#vGo').onclick=Voice.run;
+$('#cFront').onclick=()=>Cam.start('user');$('#cBack').onclick=()=>Cam.start('environment');$('#cStop').onclick=()=>Cam.stop();$('#cTorch').onclick=()=>Cam.torch(!Cam.torchOn);$('#cDeep').onclick=Cam.deep;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Cam.stop()});
+$('#lGo').onclick=()=>Link.run($('#lText').value);$$('[data-try]').forEach(b=>b.onclick=()=>{$('#lText').value=b.dataset.try;Link.run(b.dataset.try)});
+$('#wText').oninput=()=>Pass.draw();$('#wGo').onclick=Pass.check;$('#wShow').onclick=()=>{const i=$('#wText'),h=i.type==='password';i.type=h?'text':'password';$('#wShow').textContent=h?'شاردنەوە':'پیشاندان'};
+$('#wGen').onclick=async()=>{const p=generate();$('#wText').value=p;$('#wText').type='text';$('#wShow').textContent='شاردنەوە';Pass.draw();$('#wOut').append(el('div',{class:'row'},el('button',{class:'btn line small',text:'کۆپی بکە',on:{async click(e){const b=e.currentTarget;try{await navigator.clipboard.writeText(p);b.textContent='کۆپی کرا'}catch{b.textContent='خۆت کۆپی بکە'}}}})))};
+const countPlaces=()=>{const n=$$('#cPlaces input:checked').length;$('#cCount').textContent=ku(n)+' لە '+ku(PLACES.length)+' شوێن پشکنرا'};
+$('#cPlaces').append(...PLACES.map(p=>el('li',{},el('label',{},el('input',{type:'checkbox',on:{change:countPlaces}}),el('span',{text:p})))));countPlaces();
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer?.files?.[0];if(f)routeFile(f)});
+Photo.list();route();
+window.SafeGuard={analyzeLink,analyzeMessage,studyAudio,pickWindows,combine,findPoints,compareTorch,photoMeta,strength,studyFile,skel,punyLabel};
+</script>
 </body>
 </html>
