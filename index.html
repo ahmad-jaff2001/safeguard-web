@@ -157,6 +157,7 @@ ol{list-style:arabic-indic}
 .meter{height:12px;background:var(--none-bg);border-radius:6px;overflow:hidden;margin-top:16px;direction:ltr}
 .meter i{display:block;height:100%;width:0;background:var(--danger)}
 audio{width:100%;margin-top:16px;display:block}
+.err summary{cursor:pointer;margin-top:6px;color:var(--mute)}
 .err{margin-top:16px;padding:14px 18px;background:var(--danger-bg);border-inline-start:6px solid var(--danger);border-radius:12px 4px 4px 12px}
 
 /* camera */
@@ -391,7 +392,7 @@ const ltr=t=>el('bdi',{class:'ltr',dir:'ltr',text:t});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 const size=b=>b<1024?ku(b)+' بایت':b<1048576?ku(Math.round(b/1024))+' کیلۆبایت':ku((b/1048576).toFixed(1)).replace('.','٫')+' مێگابایت';
-function errBox(t){return el('p',{class:'err',text:t})}
+function errBox(t,why){return el('div',{class:'err'},t,why&&el('details',{},el('summary',{text:'وردەکاری'}),ltr(String(why.message||why).slice(0,300))))}
 
 /* the 21-ray sun: rays fill up with the level of risk */
 function sunParts(svg,{score=1,lit='var(--sun)',off='none',stroke=null,r0=25,r1=48,core=17,mark=null}={}){
@@ -652,17 +653,30 @@ async function readQr(blob){
 const LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
 const MODEL={id:'Tamarillo/voice-deepfake-guard-tiny-en',revision:'a93d93c25ac3f96e57fafc45895dc03a9ca11b6b',warn:.2136,strong:.5883};
 const SR=16000, WIN=4, MAX_SEC=120, MAX_WIN=24;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+// ONNX Runtime asks for a shared memory of up to 4 GB and iPhone refuses it. Ask for less, and halve on refusal.
+function capMemory(ios){
+  const Real=WebAssembly.Memory; if(Real.capped)return;
+  const Capped=new Proxy(Real,{construct(T,[d]){
+    if(!d||!d.shared||!d.maximum)return new T(d);
+    let max=ios?Math.min(d.maximum,16384):d.maximum;
+    for(;;){try{return new T({...d,maximum:max})}catch(e){if(max<=4096||!/memory/i.test(String(e&&e.message)))throw e;max=Math.max(4096,max>>1)}}
+  },get(T,k){return k==='capped'?true:Reflect.get(T,k)}});
+  Object.defineProperty(WebAssembly,'Memory',{value:Capped,configurable:true,writable:true});
+}
 // Shared by the worker and the main-thread fallback.
 async function makeClassifier(lib,id,revision,onProgress){
-  lib.env.allowLocalModels=false; let last;
+  lib.env.allowLocalModels=false; try{lib.env.backends.onnx.wasm.numThreads=1}catch{} let last;
   for(const dtype of['fp16','fp32']){
     try{return await lib.pipeline('audio-classification',id,{dtype,revision,progress_callback:onProgress})}
-    catch(e){last=e; if(/fetch|network|load failed|locate file|unauthorized/i.test(String(e&&e.message)))break}
+    catch(e){last=e; if(/fetch|network|load failed|locate file|unauthorized|out of memory|no available backend/i.test(String(e&&e.message)))break}
   }
   throw last;
 }
 const fakeScore=o=>{const f=o.find(x=>/fake/i.test(x.label));return f?f.score:1-o[0].score};
 const WORKER_SRC=`import * as lib from '${LIB}';
+${capMemory.toString()}
+capMemory(${IOS});
 ${makeClassifier.toString()}
 const fakeScore=${fakeScore.toString()};
 let clf;
@@ -678,20 +692,63 @@ const Engine={
     const prog=p=>Engine.onProgress?.(p);
     try{return await new Promise((ok,no)=>{
       const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})),{type:'module'}), wait=new Map(); let up=false;
-      w.onerror=e=>{e.preventDefault?.();const er=new Error(e.message||'worker');er.boot=!up;no(er);wait.forEach(x=>x.no(er))};
+      w.onerror=e=>{e.preventDefault?.();const er=new Error(e.message||'worker');er.boot=!up;w.terminate();no(er);wait.forEach(x=>x.no(er))};
       w.onmessage=({data:m})=>{
         if(m.type==='boot'){up=true;w.postMessage({type:'load',id:MODEL.id,revision:MODEL.revision})}
         else if(m.type==='progress')prog(m.p);
         else if(m.type==='ready')ok(audio=>new Promise((ok,no)=>{const n=Math.random();wait.set(n,{ok,no});w.postMessage({type:'run',n,audio})}));
         else if(m.type==='score'){wait.get(m.n)?.ok(m.p);wait.delete(m.n)}
-        else if(m.type==='error'){const er=new Error(m.message);no(er);wait.forEach(x=>x.no(er));wait.clear()}
+        else if(m.type==='error'){const er=new Error(m.message);Engine.ready=null;w.terminate();no(er);wait.forEach(x=>x.no(er));wait.clear()}
       }})}
-    catch(e){ if(!e.boot)throw e; const lib=await import(LIB), clf=await makeClassifier(lib,MODEL.id,MODEL.revision,prog); return async a=>{await sleep(0);return fakeScore(await clf(a,{top_k:2}))} }
+    catch(e){ if(!e.boot)throw e; capMemory(IOS); const lib=await import(LIB), clf=await makeClassifier(lib,MODEL.id,MODEL.revision,prog); return async a=>{await sleep(0);return fakeScore(await clf(a,{top_k:2}))} }
   }
 };
+/* iPhone Safari rejects the audio header that .mov files carry. Copy the AAC track, untouched, into a plain M4A (or raw AAC). */
+async function aacTrack(blob){
+  const four=(v,o)=>String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3)); let moov=null;
+  for(let o=0;o+8<=blob.size;){const h=new DataView(await blob.slice(o,o+16).arrayBuffer());let n=h.getUint32(0),k=8;const t=four(h,4);if(n===1&&h.byteLength===16){n=Number(h.getBigUint64(8));k=16}if(n===0)n=blob.size-o;if(n<k||!/^[\w ©]{4}$/.test(t))break;if(t==='moov')moov=await blob.slice(o+k,o+n).arrayBuffer();o+=n}
+  if(!moov)return null; const v=new DataView(moov),u32=o=>v.getUint32(o),u16=o=>v.getUint16(o);
+  const kids=(s,e)=>{const L=[];while(s+8<=e){let n=u32(s);const t=four(v,s+4);if(n===0)n=e-s;if(n<8||s+n>e)break;L.push({t,at:s,s:s+8,e:s+n});s+=n}return L}, kid=(b,t)=>b&&kids(b.s,b.e).find(x=>x.t===t);
+  for(const trak of kids(0,moov.byteLength).filter(x=>x.t==='trak')){
+    const mdia=kid(trak,'mdia'),stbl=kid(kid(mdia,'minf'),'stbl'),stsd=kid(stbl,'stsd');if(!stsd||four(v,stsd.s+12)!=='mp4a')continue;
+    const en=stsd.s+8,ver=u16(en+16),ch=u16(en+24),rate=u32(en+32)>>>16,from=en+36+(ver===1?16:ver===2?36:0),sub=kids(from,en+u32(en));
+    const esds=sub.find(x=>x.t==='esds')||kid(sub.find(x=>x.t==='wave'),'esds');if(!esds)continue;
+    let p=esds.s+4,asc=null;const tag=()=>{const t=v.getUint8(p++);let n=0,c;do{c=v.getUint8(p++);n=n<<7|c&127}while(c&128);return[t,n]};
+    while(p<esds.e-2){const[t,n]=tag();if(t===3){const f=v.getUint8(p+2);p+=3+(f&128?2:0)+(f&32?2:0)}else if(t===4)p+=13;else{if(t===5)asc=new Uint8Array(moov,p,n);break}}
+    if(!asc)continue;
+    const z=kid(stbl,'stsz'),c=kid(stbl,'stsc'),co=kid(stbl,'stco'),co8=kid(stbl,'co64'),stts=kid(stbl,'stts'),md=kid(mdia,'mdhd'),q=co||co8;if(!z||!c||!q||!stts)continue;
+    const fixed=u32(z.s+4),N=u32(z.s+8);if(!N)continue;const sizes=Array.from({length:N},(_,i)=>fixed||u32(z.s+12+i*4)),runs=Array.from({length:u32(c.s+4)},(_,i)=>[u32(c.s+8+i*12),u32(c.s+12+i*12)]);
+    const parts=[];for(let i=0,k=0,r=0,C=u32(q.s+4);k<C&&i<N;k++){while(r+1<runs.length&&runs[r+1][0]<=k+1)r++;const off=co?u32(q.s+8+k*4):Number(v.getBigUint64(q.s+8+k*8));let len=0;for(let j=0;j<runs[r][1]&&i<N;j++)len+=sizes[i++];parts.push(blob.slice(off,off+len))}
+    const raw=o=>new Uint8Array(moov.slice(o.at,o.e)),v1=v.getUint8(md.s)===1,scale=u32(md.s+(v1?20:12)),dur=v1?Number(v.getBigUint64(md.s+24)):u32(md.s+16);
+    return{data:new Uint8Array(await new Blob(parts).arrayBuffer()),sizes,asc:asc.slice(),esds:raw(esds),stts:raw(stts),ch,rate,scale,dur};
+  }
+  return null;
+}
+const joinBytes=a=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+function toM4a(t){
+  const be=(...n)=>{const o=new Uint8Array(n.length*4),d=new DataView(o.buffer);n.forEach((x,i)=>d.setUint32(i*4,x>>>0));return o},tx=s=>Uint8Array.from(s,c=>c.charCodeAt(0)),box=(t,...b)=>{const c=joinBytes(b);return joinBytes([be(c.length+8),tx(t),c])};
+  const mat=be(0x10000,0,0,0,0x10000,0,0,0,0x40000000),N=t.sizes.length,ftyp=box('ftyp',tx('M4A '),be(0),tx('M4A mp42isom'));
+  const mp4a=box('mp4a',be(0),Uint8Array.of(0,0,0,1),be(0,0),be(t.ch<<16|16,0,t.rate<<16),t.esds);
+  const moov=off=>box('moov',box('mvhd',be(0,0,0,t.scale,t.dur,0x10000,0x1000000,0,0),mat,be(0,0,0,0,0,0,2)),box('trak',box('tkhd',be(7,0,0,1,0,t.dur,0,0,0,0x1000000),mat,be(0,0)),box('mdia',box('mdhd',be(0,0,0,t.scale,t.dur,0x55c40000)),box('hdlr',be(0,0),tx('soun'),be(0,0,0),Uint8Array.of(0)),
+    box('minf',box('smhd',be(0,0)),box('dinf',box('dref',be(0,1),box('url ',be(1)))),box('stbl',box('stsd',be(0,1),mp4a),t.stts,box('stsc',be(0,1,1,N,1)),box('stsz',be(0,0,N),sizeBytes(t.sizes)),box('stco',be(0,1,off)))))));
+  const m=moov(ftyp.length+moov(0).length+8);return joinBytes([ftyp,m,be(t.data.length+8),tx('mdat'),t.data]);
+}
+function sizeBytes(a){const o=new Uint8Array(a.length*4),d=new DataView(o.buffer);a.forEach((x,i)=>d.setUint32(i*4,x));return o}
+function toAdts(t){
+  const f=(t.asc[0]&7)<<1|t.asc[1]>>7,c=t.asc[1]>>3&15,out=[];let p=0;if(f>12||!c)return null;
+  for(const n of t.sizes){const L=n+7;out.push(Uint8Array.of(255,0xF1,1<<6|f<<2|c>>2,(c&3)<<6|L>>11,L>>3&255,(L&7)<<5|31,252),t.data.subarray(p,p+n));p+=n}return joinBytes(out);
+}
+async function decodeAny(ac,blob){
+  const h=new Uint8Array(await blob.slice(4,8).arrayBuffer()),kind=String.fromCharCode(...h);
+  if(/^(ftyp|moov|wide|mdat|free|skip)$/.test(kind)){
+    const t=await aacTrack(blob).catch(e=>{console.warn(e);return null});
+    if(t)for(const make of[toM4a,toAdts]){try{const b=make(t);if(b){const a=await ac.decodeAudioData(b.buffer);decodeAny.how=make.name;return a}}catch(e){console.warn(e)}}
+  }
+  decodeAny.how='native';return ac.decodeAudioData(await blob.arrayBuffer());
+}
 async function decodeAudio(blob){
   const AC=window.AudioContext||window.webkitAudioContext, ac=new AC(); let a;
-  try{a=await ac.decodeAudioData(await blob.arrayBuffer())}finally{ac.close?.()}
+  try{a=await decodeAny(ac,blob)}finally{ac.close?.()}
   const used=Math.min(a.duration,MAX_SEC), off=new OfflineAudioContext(1,Math.max(1,Math.floor(used*SR)),SR), s=off.createBufferSource();
   s.buffer=a;s.connect(off.destination);s.start(); return{pcm:(await off.startRendering()).getChannelData(0),dur:a.duration,used};
 }
@@ -730,6 +787,9 @@ async function voiceTag(blob){
   const t=(await Promise.all(parts.map(async b=>new TextDecoder('latin1').decode(await b.arrayBuffer())))).join('\n');
   const m=t.match(/elevenlabs|trainedAlgorithmicMedia|suno\.(?:com|ai)|udio\.com|openai|play\.ht|murf\.ai|resemble\.ai|speechify|heygen|synthesia/i);return m?m[0]:null;
 }
+function toWav(chunks,rate){const n=chunks.reduce((a,c)=>a+c.length,0),b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');b.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,rate,true);b.setUint32(28,rate*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n*2,true);
+  let o=44;for(const c of chunks)for(const x of c){b.setInt16(o,Math.max(-1,Math.min(1,x))*32767,true);o+=2}return new Blob([b.buffer],{type:'audio/wav'})}
 const Voice={
   blob:null,rec:null,
   set(blob){Voice.blob=blob;const a=$('#vAudio');if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(blob);$('#vReady').hidden=false;show('#vOut')},
@@ -737,32 +797,31 @@ const Voice={
     if(Voice.rec)return Voice.stopRec();
     let s;try{s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
     catch(e){return show('#vOut',errBox(e.name==='NotAllowedError'?'ڕێگە بە مایکرۆفۆن نەدراوە. لە ڕێکخستنەکانی براوسەر ڕێگەی پێ بدە.':'مایکرۆفۆن نەدۆزرایەوە.'))}
-    const b=$('#vRec'),mr=new MediaRecorder(s),ch=[],t0=Date.now(),ac=new(window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();ac.createMediaStreamSource(s).connect(an);const d=new Uint8Array(an.fftSize);
-    Voice.rec=mr;b.className='btn rec';$('#vMeter').hidden=false;show('#vOut');
-    const tick=()=>{if(Voice.rec!==mr)return;an.getByteTimeDomainData(d);let pk=0;for(const v of d)pk=Math.max(pk,Math.abs(v-128));$('#vMeter i').style.width=Math.min(100,pk/1.28)+'%';const sec=Math.floor((Date.now()-t0)/1000);b.textContent='وەستاندن ('+ku(sec)+' چرکە)';if(sec>=60)return Voice.stopRec();requestAnimationFrame(tick)};
-    mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
-    mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());ac.close();b.className='btn line';b.textContent='تۆمارکردن';$('#vMeter').hidden=true;if(ch.length)Voice.set(new Blob(ch,{type:mr.mimeType}))};
-    mr.start();tick();
+    const b=$('#vRec'),ac=new(window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(s),tap=ac.createScriptProcessor(4096,1,1),ch=[],t0=Date.now();let pk=0;
+    ac.resume?.();tap.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);ch.push(new Float32Array(d));pk=0;for(const x of d)pk=Math.max(pk,Math.abs(x))};src.connect(tap);tap.connect(ac.destination);
+    const me=Voice.rec={stop(){tap.onaudioprocess=null;src.disconnect();tap.disconnect();s.getTracks().forEach(t=>t.stop());const rate=ac.sampleRate;ac.close();b.className='btn line';b.textContent='تۆمارکردن';$('#vMeter').hidden=true;if(ch.length)Voice.set(toWav(ch,rate))}};
+    b.className='btn rec';$('#vMeter').hidden=false;show('#vOut');
+    const tick=()=>{if(Voice.rec!==me)return;$('#vMeter i').style.width=Math.min(100,pk*100)+'%';const sec=Math.floor((Date.now()-t0)/1000);b.textContent='وەستاندن ('+ku(sec)+' چرکە)';if(sec>=60)return Voice.stopRec();requestAnimationFrame(tick)};tick();
   },
-  stopRec(){const r=Voice.rec;Voice.rec=null;if(r&&r.state!=='inactive')r.stop()},
+  stopRec(){const r=Voice.rec;Voice.rec=null;if(r)r.stop()},
   async run(){
     const btn=$('#vGo'),out=$('#vOut'),blob=Voice.blob;btn.disabled=true;
     const bar=el('i'),say=el('p',{text:'دەنگەکە دەخوێندرێتەوە'}),pg=el('div',{class:'prog'},el('div',{},bar),say);show(out,pg);
     const step=(w,t)=>{bar.style.width=w*100+'%';if(t)say.textContent=t};
     try{
       const tag=await voiceTag(blob); let au;
-      try{au=await decodeAudio(blob)}catch{return show(out,errBox('ئەم براوسەرە ناتوانێت ئەم جۆرە فایلە بخوێنێتەوە. بیکە بە MP3، M4A یان WAV و دووبارە هەوڵ بدەوە.'))}
+      try{au=await decodeAudio(blob)}catch(e){return show(out,errBox('ئەم براوسەرە ناتوانێت ئەم جۆرە فایلە بخوێنێتەوە. بیکە بە MP3، M4A یان WAV و دووبارە هەوڵ بدەوە.',e))}
       const st=studyAudio(au.pcm);
       if(!st.speech&&!tag)return show(out,verdict({level:'none',score:0,title:'قسەی ڕوون نەدۆزرایەوە',text:'مۆدێلەکە تەنها بۆ قسەکردنە. گۆرانی، ژاوەژاو و بێدەنگی ئەنجامی هەڵە دەدەن، بۆیە پشکنینەکە نەکرا.'}));
       let ps=[],win=[],res=null;
       if(st.speech){
         let run;try{run=await Engine.load(p=>{if(p.status==='progress'&&p.total>5e6)step(.6*p.loaded/p.total,'مۆدێل دادەبەزێت: '+ku(Math.round(p.loaded/1048576))+' لە '+ku(Math.round(p.total/1048576))+' مێگابایت');else if(p.status==='done')say.textContent='مۆدێل ئامادە دەکرێت'})}
-        catch(e){console.error(e);if(!tag)return show(out,errBox('مۆدێلەکە دانەبەزی یان لەم براوسەرەدا کار ناکات، بۆیە هیچ ئەنجامێک نییە. ئینتەرنێتەکەت بپشکنە، پاشان دووبارە هەوڵ بدەوە یان Chrome بەکاربهێنە.'))}
+        catch(e){console.error(e);if(!tag)return show(out,errBox('مۆدێلەکە دانەبەزی یان لەم براوسەرەدا کار ناکات، بۆیە هیچ ئەنجامێک نییە. ئینتەرنێتەکەت بپشکنە، پاشان دووبارە هەوڵ بدەوە یان لە کۆمپیوتەرێکەوە تاقی بکەوە.',e))}
         if(run){win=pickWindows(au.pcm,st);for(let i=0;i<win.length;i++){step(.6+.4*i/win.length,'بەشی '+ku(i+1)+' لە '+ku(win.length)+' دەپشکنرێت');ps.push(await run(au.pcm.slice(...win[i])))}
           if(ps.length)res=combine(ps)}
       }
       Voice.last={ps,res,st}; show(out,Voice.draw({tag,res,ps,win,st,au})); reveal(out);
-    }catch(e){console.error(e);show(out,errBox('پشکنینەکە تەواو نەبوو. لاپەڕەکە نوێ بکەرەوە و دووبارە هەوڵ بدەوە.'))}
+    }catch(e){console.error(e);show(out,errBox('پشکنینەکە تەواو نەبوو. لاپەڕەکە نوێ بکەرەوە و دووبارە هەوڵ بدەوە.',e))}
     finally{btn.disabled=false}
   },
   draw({tag,res,ps,win,st,au}){
