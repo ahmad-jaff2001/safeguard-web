@@ -1,0 +1,6 @@
+transformers==4.48.3
+huggingface_hub<1.0
+torchaudio
+numpy<2.4
+scipy
+pyloudnorm

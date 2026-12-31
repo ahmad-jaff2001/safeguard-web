@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SafeGuard | پشکنینی دەنگی AI، کامێرای شاراوە و لینکی ساختە</title>
-<meta name="description" content="دەنگی AI، کامێرای شاراوە، لینک و نامەی ساختە، وێنە، وشەی نهێنی و فایل بپشکنە. دەنگ و وێنە و فایلەکانت لە ئامێرەکەت ناچنە دەرەوە.">
+<meta name="description" content="دەنگی AI، کامێرای شاراوە، لینک و نامەی ساختە، وێنە، وشەی نهێنی و فایل بپشکنە. وێنە و فایلەکانت لە ئامێرەکەت ناچنە دەرەوە.">
 <meta property="og:title" content="SafeGuard | گومانت هەیە؟ لێرە بیپشکنە">
 <meta property="og:description" content="پشکنینی دەنگی AI، کامێرای شاراوە، لینکی ساختە و فایلی مەترسیدار بە کوردی.">
 <meta property="og:type" content="website">
@@ -95,7 +95,7 @@ textarea::placeholder,input::placeholder{color:#5A736B;opacity:1}
 .tools h2{font-size:clamp(1.3rem,5.4vw,1.9rem)}
 .tools p{color:var(--mute);max-width:38em}
 .tools a:hover h2{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--sun);text-underline-offset:10px}
-@media(min-width:860px){.tools{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}.tools a{height:100%;padding:30px 0}}
+@media(min-width:860px){.tools{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}.tools li:first-child{grid-column:1/-1}.tools a{height:100%;padding:30px 0}}
 
 .priv{margin-top:clamp(40px,7vw,80px)}
 .priv h2,.block h3{font-size:1.45rem}
@@ -144,8 +144,8 @@ ol{list-style:arabic-indic}
 .advice{margin-top:16px}
 .advice h3{font-size:1.1rem}
 
-.bars{display:flex;gap:4px;align-items:flex-end;height:96px;margin-top:20px;direction:ltr;border-bottom:2px solid var(--ink)}
-.bars button{flex:1;min-width:8px;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;cursor:pointer}
+.bars{display:flex;gap:3px;align-items:flex-end;height:96px;margin-top:20px;direction:ltr;border-bottom:2px solid var(--ink)}
+.bars button{flex:1;min-width:6px;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;cursor:pointer}
 .bars i{display:block;width:100%;min-height:4px;background:var(--lv);border-radius:3px 3px 0 0}
 .bars button:hover i{filter:brightness(.85)}
 .bars-x{display:flex;justify-content:space-between;direction:ltr;color:var(--mute);font-size:.9rem}
@@ -159,6 +159,14 @@ ol{list-style:arabic-indic}
 audio{width:100%;margin-top:16px;display:block}
 .err summary{cursor:pointer;margin-top:6px;color:var(--mute)}
 .err{margin-top:16px;padding:14px 18px;background:var(--danger-bg);border-inline-start:6px solid var(--danger);border-radius:12px 4px 4px 12px}
+
+/* family code */
+.fam{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;background:var(--pine);color:var(--on-pine);border-radius:18px;padding:24px clamp(16px,4vw,30px)}
+.fam svg{width:92px;height:92px}
+.fam ol{list-style:none;margin:0;padding:0;font:800 clamp(1.5rem,7vw,2.3rem)/1.5 var(--display)}
+.fam p{grid-column:1/-1;color:var(--on-pine-mute)}
+.pair{font-size:1.35rem;letter-spacing:.06em;display:block;margin-top:12px;font-weight:700}
+@media(min-width:620px){.fam{grid-template-columns:140px 1fr;gap:30px}.fam svg{width:140px;height:140px}}
 
 /* camera */
 .cam{position:relative;background:#000;border-radius:12px;overflow:hidden;margin-top:18px}
@@ -191,7 +199,7 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
 <header class="bar"><div class="bar-in">
   <a class="brand" href="#home"><svg viewBox="-50 -50 100 100" aria-hidden="true" data-sun="logo"></svg>SafeGuard</a>
   <nav class="tabs" aria-label="ئامرازەکان">
-    <a href="#voice">دەنگی AI</a><a href="#camera">کامێرای شاراوە</a><a href="#link">لینک و نامە</a><a href="#photo">وێنە</a><a href="#password">وشەی نهێنی</a><a href="#file">فایل</a>
+    <a href="#voice">دەنگی AI</a><a href="#family">کۆدی خێزان</a><a href="#camera">کامێرای شاراوە</a><a href="#link">لینک و نامە</a><a href="#photo">وێنە</a><a href="#password">وشەی نهێنی</a><a href="#file">فایل</a>
   </nav>
 </div></header>
 
@@ -214,6 +222,7 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
   <div class="wrap">
     <ul class="tools">
       <li><a href="#voice"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="9"/><path d="M6 20v8M13 13v22M24 6v36M35 13v22M42 20v8"/></svg><h2>دەنگی AI یان ڕاستەقینە؟</h2><p>فایلی دەنگ یان تۆمارێک بدە بە مۆدێلێک کە بۆ ناسینەوەی دەنگی دروستکراو ڕاهێنراوە.</p></a></li>
+      <li><a href="#family"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="30" r="7"/><path d="M6 22L24 6l18 16M11 19v23h26V19"/></svg><h2>کۆدی خێزان</h2><p>سێ وشە کە هەر خولەکێک دەگۆڕێن. دەنگ لاسایی دەکرێتەوە، ئەم وشانە نا.</p></a></li>
       <li><a href="#camera"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="14"/><path d="M6 14V6h8M34 6h8v8M42 34v8h-8M14 42H6v-8"/></svg><h2>کامێرای شاراوە</h2><p>بە کامێرای مۆبایلەکەت ژوور بپشکنە بۆ تیشکی ژێرسوور و درەوشانەوەی هاوێنە.</p></a></li>
       <li><a href="#link"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="8"/><path d="M20 30l-5 5a8 8 0 01-11-11l8-8a8 8 0 0111 0M28 18l5-5a8 8 0 0111 11l-8 8a8 8 0 01-11 0"/></svg><h2>لینک، نامە و QR</h2><p>دۆمەینی لاساییکراو، نامەی فێڵ و کۆدی QR پێش کردنەوە بناسەوە.</p></a></li>
       <li><a href="#photo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="33" cy="17" r="6"/><path d="M5 9h38v30H5zM5 33l11-12 10 10 6-6 11 9"/></svg><h2>وێنە</h2><p>شوێن و زانیاریی شاراوەی ناو وێنە ببینە و بیسڕەوە، و پەنجەمۆری وێنەکانت هەڵبگرە.</p></a></li>
@@ -223,7 +232,9 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
     <div class="priv">
       <h2>چی لە ئامێرەکەت دەچێتە دەرەوە؟</h2>
       <dl>
-        <div><dt>دەنگ، وێنە، کامێرا، فایل</dt><dd>هیچ. هەمووی لەناو براوسەرەکەتدا دەپشکنرێت. تەنها مۆدێلی دەنگ جارێک دادەبەزێت.</dd></div>
+        <div><dt>وێنە، کامێرا، فایل، کۆدی خێزان</dt><dd>هیچ. هەمووی لەناو براوسەرەکەتدایە.</dd></div>
+        <div data-strong><dt>دەنگ</dt><dd>بۆ پشکنینی بەهێز دەنێردرێت بۆ سێرڤەری SafeGuard لەسەر Hugging Face و دوای پشکنین یەکسەر دەسڕدرێتەوە. دەتوانیت تەنها لە مۆبایلەکەتدا بیپشکنیت.</dd></div>
+        <div data-local><dt>دەنگ</dt><dd>هیچ. لەناو براوسەرەکەتدا دەپشکنرێت. تەنها مۆدێلەکە جارێک دادەبەزێت.</dd></div>
         <div><dt>لینک</dt><dd>تەنها ناوی دۆمەینەکە دەنێردرێت بۆ Cloudflare، Google و تۆماری دۆمەین (RDAP). دەتوانیت ئەمە بکوژێنیتەوە.</dd></div>
         <div><dt>وشەی نهێنی</dt><dd>تەنها ٥ پیتی یەکەمی کۆدی SHA-1 دەنێردرێت بۆ Have I Been Pwned، نەک وشەکە خۆی.</dd></div>
       </dl>
@@ -245,7 +256,11 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
     <div id="vReady" hidden>
       <audio id="vAudio" controls></audio>
       <div class="row"><button class="btn" id="vGo">دەنگەکە بپشکنە</button></div>
-      <p class="hint" id="vSize">جاری یەکەم مۆدێلەکە دادەبەزێت (زیاتر لە ٤٨ مێگابایت، باشترە بە Wi-Fi). دوای ئەوە لە براوسەرەکەتدا دەمێنێتەوە.</p>
+      <div data-strong>
+        <label class="check"><input type="checkbox" id="vLocal"><span>دەنگەکە مەنێرە، تەنها لە مۆبایلەکەمدا بیپشکنە. مۆدێلەکە بچووکترە و زۆر لاوازترە.</span></label>
+        <p class="hint">بەبێ ئەم هەڵبژاردنە، دەنگەکە دەنێردرێت بۆ سێرڤەری SafeGuard و دوای پشکنین یەکسەر دەسڕدرێتەوە.</p>
+      </div>
+      <p class="hint" id="vSize" data-local>جاری یەکەم مۆدێلەکە دادەبەزێت (زیاتر لە ٤٨ مێگابایت، باشترە بە Wi-Fi). دوای ئەوە لە براوسەرەکەتدا دەمێنێتەوە.</p>
     </div>
     <div id="vOut" aria-live="polite"></div>
   </div>
@@ -254,15 +269,42 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
     <ol class="steps">
       <li>دایبخە و خۆت پەیوەندی بکە بەو ژمارەیەی کە پێشتر هەتبوو.</li>
       <li>پرسیارێک بکە کە تەنها ئەو کەسە وەڵامەکەی دەزانێت.</li>
-      <li>لەگەڵ خێزانەکەت وشەیەکی نهێنی دابنێن بۆ کاتی تەنگانە.</li>
+      <li>داوای <a href="#family">کۆدی خێزان</a> بکە. ئەوەی کۆدەکەی نییە، پارەی بۆ مەنێرە.</li>
     </ol>
     <p style="margin-top:10px">ئەم سێ هەنگاوە لە هەر مۆدێلێک باوەڕپێکراوترن.</p>
   </div>
-  <details class="limits"><summary>وردیی ئەم پشکنینە چەندە؟</summary><ul>
+  <details class="limits" data-strong><summary>وردیی ئەم پشکنینە چەندە؟</summary><ul>
+    <li>مۆدێلەکە <span class="ltr">pellav3</span>ـە. لە پێوانەی Podonosـدا، لە ٤٥٢٤ دەنگی ئینگلیزیی پاک، ٠٫٢٪ی دەنگە ڕاستەقینەکان بە هەڵە بە AI دانران و ٠٫٨٪ی دەنگە AIـیەکان لەدەستی دەرچوون.</li>
+    <li>ئەم ژمارانە بۆ کوردی نین، و بۆ دەنگی تەلەفۆن و واتساپیش بڵاو نەکراونەتەوە. لەوانەدا هەڵە زیاتر چاوەڕوان بکە.</li>
+    <li>ئامرازی نوێی دروستکردنی دەنگ دەتوانێت لە هەر مۆدێلێک تێپەڕێت. بۆ پارە، هەمیشە بە ڕێگەیەکی تریش دڵنیا ببەوە.</li>
+    <li>ئەنجامەکە وەک بەڵگەی یاسایی یان تۆمەت بەکارمەهێنە.</li>
+  </ul></details>
+  <details class="limits" data-local><summary>وردیی ئەم پشکنینە چەندە؟</summary><ul>
     <li>مۆدێلەکە <span class="ltr">voice-deepfake-guard-tiny-en</span>ـە و بە ئینگلیزی ڕاهێنراوە. بۆ کوردی تاقی نەکراوەتەوە.</li>
     <li>بەپێی ژمارەکانی دروستکەرەکەی، نزیکەی ٧٠٪ی دەنگی ئامرازە بازرگانییەکان دەدۆزێتەوە کاتێک ٥٪ی دەنگە ڕاستەقینەکان بە هەڵە نیشان دەکرێن.</li>
     <li>دەنگی واتساپ و تەلەفۆن پەستێنراوە، بۆیە وردی زۆر کەمتر دەبێت.</li>
     <li>ئەنجامەکە وەک بەڵگەی یاسایی یان تۆمەت بەکارمەهێنە.</li>
+  </ul></details>
+</div></section>
+
+<!-- FAMILY -->
+<section class="view" id="v-family" hidden><div class="tool">
+  <h1 tabindex="-1">کۆدی خێزان</h1>
+  <p class="lead">هەموو ئەندامانی خێزانەکەت لە یەک کاتدا هەمان سێ وشە دەبینن. وشەکان هەر خولەکێک دەگۆڕێن و بەبێ ئینتەرنێتیش کار دەکەن.</p>
+  <div class="work" id="fam"></div>
+  <div class="block">
+    <h3>کاتێک کەسێک پەیوەندی دەکات و داوای پارە یان کۆد دەکات</h3>
+    <ol class="steps">
+      <li>بڵێ: «سێ وشەکەی ئێستا بڵێ». با ئەو بیانڵێت، تۆ هەرگیز مەیانڵێ.</li>
+      <li>لەگەڵ شاشەکەی خۆت بەراوردی بکە.</li>
+      <li>ئەگەر نەیزانی، هەڵە بوو یان بیانووی هێنایەوە، دایبخە و خۆت پەیوەندی بە ژمارە کۆنەکەی بکە.</li>
+    </ol>
+  </div>
+  <details class="limits"><summary>کەی ئەم کۆدە یارمەتی نادات؟</summary><ul>
+    <li>ئەگەر مۆبایلی کەسەکە دزرابێت و کرابێتەوە.</li>
+    <li>ئەگەر کەسێک بە فێڵ وشەکانت لێ وەربگرێت. بۆیە تەنها کاتێک وشەکان بڵێ کە خۆت پەیوەندیت کردووە.</li>
+    <li>ئەگەر کۆدی بەستن بە نامە نێردرابێت و کەسێکی تر بینیبێتی. تەنها ڕووبەڕوو بیدە.</li>
+    <li>هەندێک براوسەر دوای ماوەیەک بیرگەکەی دەسڕێتەوە. کۆدی بەستن لەسەر کاغەزێک لە ماڵەوە هەڵبگرە.</li>
   </ul></details>
 </div></section>
 
@@ -432,12 +474,13 @@ function show(out,...n){const o=typeof out==='string'?$(out):out;o.replaceChildr
 function reveal(node){node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 
 /* ---------- views ---------- */
-const VIEWS=['home','voice','camera','link','photo','password','file'];
+const VIEWS=['home','voice','family','camera','link','photo','password','file'];
 let current='home';
 function route(){
   const id=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   if(id!==current&&current==='camera')Cam.stop();
   if(id!==current&&current==='voice')Voice.stopRec();
+  id==='family'?Family.open():Family.close();
   current=id;
   VIEWS.forEach(v=>$('#v-'+v).hidden=v!==id);
   $$('.tabs a').forEach(a=>{const on=a.hash==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const t=a.parentElement;t.scrollLeft+=a.getBoundingClientRect().left+a.offsetWidth/2-t.getBoundingClientRect().left-t.offsetWidth/2}});
@@ -650,6 +693,46 @@ async function readQr(blob){
 }
 
 /* ---------- VOICE ---------- */
+/* The strong check runs on your Hugging Face Space. Write its name here, for example 'dana/safeguard-voice'.
+   While it is empty, the site uses the small model inside the browser. */
+const SPACE='';
+const Strong={
+  on:/^[\w.-]+\/[\w.-]+$/.test(SPACE), sub:SPACE.toLowerCase().replace(/[^a-z0-9]+/g,'-'),
+  async req(url,opt={},ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+    try{const r=await fetch(url,{...opt,signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{code:r.status===429?'quota':r.status===413?'big':'server'});return opt.text?await r.text():await r.json()}
+    catch(e){throw e.code&&typeof e.code==='string'?e:Object.assign(new Error(String(e.message||e)),{code:e.name==='AbortError'?'slow':'net'})}finally{clearTimeout(t)}},
+  async wake(say){ // a Space that nobody used for two days is asleep and needs a few minutes
+    for(let i=0;i<60;i++){
+      let j;try{j=await Strong.req('https://huggingface.co/api/spaces/'+SPACE,{},9000)}catch(e){return}
+      if(j.subdomain)Strong.sub=j.subdomain; const st=j.runtime?.stage||'RUNNING';
+      if(/^RUNNING/.test(st))return;
+      if(/ERROR|PAUSED|STOPPED|DELETING|NO_APP/.test(st))throw Object.assign(new Error('Space: '+st),{code:'down'});
+      say(.05+.3*(1-Math.exp(-i/15)),'سێرڤەرەکە خەوتبوو و هەڵدەستێت. دەکرێت چەند خولەکێک بخایەنێت، لاپەڕەکە دامەخە');
+      if(st==='SLEEPING')fetch('https://'+Strong.sub+'.hf.space/',{mode:'no-cors'}).catch(()=>{});
+      await sleep(5000);
+    }
+    throw Object.assign(new Error('Space did not wake up'),{code:'slow'});
+  },
+  async pack(blob,au){ // only the sound leaves the device, never the picture of a video
+    const h=String.fromCharCode(...new Uint8Array(await blob.slice(4,8).arrayBuffer()));
+    if(/^(ftyp|moov|wide|mdat|free|skip)$/.test(h)){const t=await aacTrack(blob).catch(()=>null);if(t){const b=new Blob([toM4a(t)],{type:'audio/mp4'});if(b.size<8e6)return[b,'voice.m4a']}}
+    else if(!/^video\//.test(blob.type)&&blob.type!=='audio/wav'&&blob.size<8e6)return[blob,'voice'+((blob.name||'').match(/\.[a-z0-9]{2,4}$/i)||['.bin'])[0].toLowerCase()];
+    if(au)return[toWav([au.pcm],SR),'voice.wav'];
+    throw Object.assign(new Error('cannot extract the sound'),{code:'decode'});
+  },
+  async check(blob,au,say){
+    const[file,name]=await Strong.pack(blob,au); await Strong.wake(say); say(.4,'دەنگەکە دەنێردرێت');
+    const B='https://'+Strong.sub+'.hf.space/gradio_api',fd=new FormData();fd.append('files',file,name);
+    const up=await Strong.req(B+'/upload',{method:'POST',body:fd},120000); say(.65,'مۆدێلە بەهێزەکە دەنگەکە دەپشکنێت');
+    const{event_id}=await Strong.req(B+'/call/check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({data:[{path:up[0],orig_name:name,meta:{_type:'gradio.FileData'}}]})},30000);
+    const t=await Strong.req(B+'/call/check/'+event_id,{text:true},240000), ev=[...t.matchAll(/event: *(\w+)\r?\ndata: *(.*)/g)].filter(m=>m[1]!=='heartbeat').at(-1);
+    if(!ev||ev[1]!=='complete')throw Object.assign(new Error('server: '+(ev?ev[2]:'no answer')),{code:/quota/i.test(ev?.[2]||'')?'quota':'server'});
+    const x=JSON.parse(ev[2])[0]; if(!x?.ok)throw Object.assign(new Error('server: '+x?.error),{code:x?.error||'server'});
+    if(!(x.p>=0&&x.p<=1)||!x.windows?.length)throw Object.assign(new Error('bad answer'),{code:'server'}); return x;
+  },
+  why:{quota:'سنووری ڕۆژانەی پشکنینی خۆڕایی بۆ ئەم ئینتەرنێتە تەواو بووە. سبەی دووبارە هەوڵ بدەوە.',busy:'سێرڤەرەکە ئێستا قەرەباڵغە. دوای خولەکێک دووبارە هەوڵ بدەوە.',big:'فایلەکە زۆر گەورەیە. بەشێکی کورتتری لێ ببڕە.',decode:'سێرڤەرەکە نەیتوانی ئەم فایلە بخوێنێتەوە. بیکە بە MP3 یان M4A.',short:'دەنگەکە زۆر کورتە. لانیکەم ٤ چرکە پێویستە.',down:'سێرڤەری پشکنین کوژاوەتەوە.',model:'مۆدێلەکە لەسەر سێرڤەرەکە ئامادە نییە.',slow:'سێرڤەرەکە وەڵامی نەدایەوە. دوای چەند خولەکێک دووبارە هەوڵ بدەوە.',net:'پەیوەندی بە سێرڤەرەوە نەکرا. ئینتەرنێتەکەت بپشکنە.',server:'سێرڤەرەکە هەڵەیەکی تێدابوو. دووبارە هەوڵ بدەوە.'}
+};
+$$(Strong.on?'[data-local]':'[data-strong]').forEach(e=>e.remove());
 const LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
 const MODEL={id:'Tamarillo/voice-deepfake-guard-tiny-en',revision:'a93d93c25ac3f96e57fafc45895dc03a9ca11b6b',warn:.2136,strong:.5883};
 const SR=16000, WIN=4, MAX_SEC=120, MAX_WIN=24;
@@ -777,10 +860,10 @@ function pickWindows(pcm,st){
   const good=all.filter(([a,b])=>{let k=0,n=0;for(let i=Math.floor(a/st.hop);i<Math.floor(b/st.hop);i++){n++;if(st.active[i])k++}return k/n>=.2});
   if(good.length<=MAX_WIN)return good;return Array.from({length:MAX_WIN},(_,i)=>good[Math.floor(i*good.length/MAX_WIN)]);
 }
-function combine(ps){
-  const lg=ps.map(p=>{p=Math.min(1-1e-5,Math.max(1e-5,p));return Math.log(p/(1-p))}),m=lg.reduce((a,b)=>a+b,0)/lg.length,p=1/(1+Math.exp(-m));
-  let run=0,best=0;ps.forEach(x=>{run=x>=MODEL.strong?run+1:0;best=Math.max(best,run)});
-  return{p,part:best>=2,level:p>=MODEL.strong?'danger':p>=MODEL.warn||best>=2?'warn':'none'};
+function combine(ps,cfg=MODEL,whole=null){
+  const lg=ps.map(p=>{p=Math.min(1-1e-5,Math.max(1e-5,p));return Math.log(p/(1-p))}),m=lg.reduce((a,b)=>a+b,0)/lg.length,p=whole??1/(1+Math.exp(-m));
+  let run=0,best=0;ps.forEach(x=>{run=x>=(cfg.part||cfg.strong)?run+1:0;best=Math.max(best,run)});
+  return{p,part:best>=2,level:p>=cfg.strong?'danger':p>=cfg.warn||best>=2?'warn':'none'};
 }
 async function voiceTag(blob){
   const k=262144,parts=[blob.slice(0,k)];if(blob.size>k)parts.push(blob.slice(Math.max(k,blob.size-k)));
@@ -804,42 +887,82 @@ const Voice={
     const tick=()=>{if(Voice.rec!==me)return;$('#vMeter i').style.width=Math.min(100,pk*100)+'%';const sec=Math.floor((Date.now()-t0)/1000);b.textContent='وەستاندن ('+ku(sec)+' چرکە)';if(sec>=60)return Voice.stopRec();requestAnimationFrame(tick)};tick();
   },
   stopRec(){const r=Voice.rec;Voice.rec=null;if(r)r.stop()},
-  async run(){
-    const btn=$('#vGo'),out=$('#vOut'),blob=Voice.blob;btn.disabled=true;
+  async run(local=false){
+    const strong=Strong.on&&!local,btn=$('#vGo'),out=$('#vOut'),blob=Voice.blob;btn.disabled=true;
     const bar=el('i'),say=el('p',{text:'دەنگەکە دەخوێندرێتەوە'}),pg=el('div',{class:'prog'},el('div',{},bar),say);show(out,pg);
     const step=(w,t)=>{bar.style.width=w*100+'%';if(t)say.textContent=t};
     try{
-      const tag=await voiceTag(blob); let au;
-      try{au=await decodeAudio(blob)}catch(e){return show(out,errBox('ئەم براوسەرە ناتوانێت ئەم جۆرە فایلە بخوێنێتەوە. بیکە بە MP3، M4A یان WAV و دووبارە هەوڵ بدەوە.',e))}
-      const st=studyAudio(au.pcm);
-      if(!st.speech&&!tag)return show(out,verdict({level:'none',score:0,title:'قسەی ڕوون نەدۆزرایەوە',text:'مۆدێلەکە تەنها بۆ قسەکردنە. گۆرانی، ژاوەژاو و بێدەنگی ئەنجامی هەڵە دەدەن، بۆیە پشکنینەکە نەکرا.'}));
-      let ps=[],win=[],res=null;
-      if(st.speech){
+      const tag=await voiceTag(blob); let au=null,bad;
+      try{au=await decodeAudio(blob)}catch(e){bad=e;if(!strong&&!tag)return show(out,errBox('ئەم براوسەرە ناتوانێت ئەم جۆرە فایلە بخوێنێتەوە. بیکە بە MP3، M4A یان WAV و دووبارە هەوڵ بدەوە.',e))}
+      const st=au?studyAudio(au.pcm):null;
+      if(st&&!st.speech&&!tag)return show(out,verdict({level:'none',score:0,title:'قسەی ڕوون نەدۆزرایەوە',text:'مۆدێلەکە تەنها بۆ قسەکردنە. گۆرانی، ژاوەژاو و بێدەنگی ئەنجامی هەڵە دەدەن، بۆیە پشکنینەکە نەکرا.'}));
+      let ps=[],at=[],res=null,cfg=MODEL;
+      if(strong&&(!st||st.speech)){
+        try{const x=await Strong.check(blob,au,step),t=x.threshold||.5;cfg={strong:t,warn:t*.4,part:Math.max(.9,t),big:true};ps=x.windows.map(w=>w.p);at=x.windows.map(w=>w.t);res=combine(ps,cfg,x.p);au??={dur:x.seconds,used:x.seconds}}
+        catch(e){console.error(e);if(!tag)return show(out,errBox(Strong.why[e.code]||Strong.why.server,e),bad?'':el('div',{class:'row'},el('button',{class:'btn line',text:'لە مۆبایلەکەمدا بیپشکنە (لاوازتر)',on:{click:()=>Voice.run(true)}})))}
+      }else if(st?.speech){
         let run;try{run=await Engine.load(p=>{if(p.status==='progress'&&p.total>5e6)step(.6*p.loaded/p.total,'مۆدێل دادەبەزێت: '+ku(Math.round(p.loaded/1048576))+' لە '+ku(Math.round(p.total/1048576))+' مێگابایت');else if(p.status==='done')say.textContent='مۆدێل ئامادە دەکرێت'})}
         catch(e){console.error(e);if(!tag)return show(out,errBox('مۆدێلەکە دانەبەزی یان لەم براوسەرەدا کار ناکات، بۆیە هیچ ئەنجامێک نییە. ئینتەرنێتەکەت بپشکنە، پاشان دووبارە هەوڵ بدەوە یان لە کۆمپیوتەرێکەوە تاقی بکەوە.',e))}
-        if(run){win=pickWindows(au.pcm,st);for(let i=0;i<win.length;i++){step(.6+.4*i/win.length,'بەشی '+ku(i+1)+' لە '+ku(win.length)+' دەپشکنرێت');ps.push(await run(au.pcm.slice(...win[i])))}
+        if(run){const win=pickWindows(au.pcm,st);at=win.map(w=>w[0]/SR);for(let i=0;i<win.length;i++){step(.6+.4*i/win.length,'بەشی '+ku(i+1)+' لە '+ku(win.length)+' دەپشکنرێت');ps.push(await run(au.pcm.slice(...win[i])))}
           if(ps.length)res=combine(ps)}
       }
-      Voice.last={ps,res,st}; show(out,Voice.draw({tag,res,ps,win,st,au})); reveal(out);
+      Voice.last={ps,res,st,cfg}; show(out,Voice.draw({tag,res,ps,at,st,au,cfg})); reveal(out);
     }catch(e){console.error(e);show(out,errBox('پشکنینەکە تەواو نەبوو. لاپەڕەکە نوێ بکەرەوە و دووبارە هەوڵ بدەوە.',e))}
     finally{btn.disabled=false}
   },
-  draw({tag,res,ps,win,st,au}){
+  draw({tag,res,ps,at,st,au,cfg}){
+    st??={activeSec:9,range:99,clip:0};
     const R=[];let level=res?res.level:'none',score=res?res.p:0,title,text;
     if(tag){level='danger';score=1;title='فایلەکە نیشانەی AIـی تێدایە';text=['ناوی ئامرازی دروستکردنی دەنگ لەناو فایلەکەدا نووسراوە: ',ltr(tag)]}
     else if(level==='danger'){title='نیشانەی بەهێزی دەنگی AI';text='مۆدێلەکە ئەم دەنگەی بە دروستکراو زانی. پێش بڕیاردان بە ڕێگەیەکی تریش دڵنیا ببەوە.'}
-    else if(level==='warn'){title=res.part&&res.p<MODEL.warn?'بەشێکی دەنگەکە گوماناوییە':'گوماناوییە، یەکلا نەبووەوە';text='هەندێک نیشانەی دەنگی دروستکراو هەیە، بەڵام بەس نییە بۆ دڵنیابوون.'}
+    else if(level==='warn'){title=res.part&&res.p<cfg.warn?'بەشێکی دەنگەکە گوماناوییە':'گوماناوییە، یەکلا نەبووەوە';text='هەندێک نیشانەی دەنگی دروستکراو هەیە، بەڵام بەس نییە بۆ دڵنیابوون.'}
     else{title='نیشانەی AI نەدۆزرایەوە';text='ئەمە بەڵگە نییە کە دەنگەکە ڕاستەقینەیە. دەنگی AIـی نوێ دەتوانێت لەم مۆدێلە تێپەڕێت.'}
-    if(res)R.push({level:res.level,title:'ئەگەری AI بەپێی مۆدێل: '+pct(res.p),text:ps.length>1?'ناوەندی '+ku(ps.length)+' بەش. بەرزترین بەش: '+pct(Math.max(...ps))+'.':'تەنها یەک بەش پشکنرا.'});
+    if(res)R.push({level:res.level,title:'نمرەی AI: '+ku(Math.round(res.p*100))+' لە ١٠٠',text:ps.length>1?'ناوەندی '+ku(ps.length)+' بەش. بەرزترین بەش: '+ku(Math.round(Math.max(...ps)*100))+'.':'تەنها یەک بەش پشکنرا.'});
+    if(Strong.on&&res&&!cfg.big)R.push({level:'warn',title:'ئەمە پشکنینی لاوازەکەیە',text:'تەنها مۆدێلە بچووکەکەی ناو مۆبایلەکەت بەکارهات.'});
     if(st.narrow)R.push({level:'warn',title:'دەنگەکە وەک دەنگی تەلەفۆنە','text':'وردەکارییە بەرزەکانی دەنگ لابراون، بۆیە ئەنجامەکە کەمتر جێی متمانەیە.'});
     if(st.activeSec<3)R.push({level:'warn',title:'قسەکە کورتە',text:'تەنها نزیکەی '+ku(Math.max(1,Math.round(st.activeSec)))+' چرکە قسە هەیە. دەنگێکی درێژتر ئەنجامی باشتر دەدات.'});
     if(st.range<18&&st.speech)R.push({level:'warn',title:'ژاوەژاوی پاشبنەما زۆرە',text:null});
     if(st.clip>.002)R.push({level:'warn',title:'دەنگەکە تێکچووە بەهۆی بەرزییەوە',text:null});
-    if(au.dur>MAX_SEC)R.push({level:'none',title:'تەنها ٢ خولەکی یەکەم پشکنرا',text:null});
-    let extra=null;if(ps.length>1){const fmt=s=>ku(Math.floor(s/60))+':'+ku(String(Math.floor(s%60)).padStart(2,'0'));
-      extra=[el('div',{class:'bars',role:'group','aria-label':'ئەگەری AI بۆ هەر بەشێک'},ps.map((p,i)=>{const s=win[i][0]/SR;return el('button',{class:'lv-'+(p>=MODEL.strong?'danger':p>=MODEL.warn?'warn':'none'),'aria-label':fmt(s)+'، '+pct(p),title:pct(p),on:{click(){const a=$('#vAudio');a.currentTime=s;a.play()}}},el('i',{style:'height:'+Math.max(4,p*100)+'%'}))})),
+    if(au?.dur>MAX_SEC)R.push({level:'none',title:'تەنها ٢ خولەکی یەکەم پشکنرا',text:null});
+    let extra=null;const g=Math.ceil(ps.length/30);if(g>1){at=at.filter((_,i)=>i%g===0);ps=at.map((_,i)=>Math.max(...ps.slice(i*g,i*g+g)))}
+    if(ps.length>1){const fmt=s=>ku(Math.floor(s/60))+':'+ku(String(Math.floor(s%60)).padStart(2,'0'));
+      extra=[el('div',{class:'bars',role:'group','aria-label':'نمرەی AI بۆ هەر بەشێک'},ps.map((p,i)=>{const s=at[i];return el('button',{class:'lv-'+(p>=cfg.strong?'danger':p>=cfg.warn?'warn':'none'),'aria-label':fmt(s)+'، '+pct(p),title:pct(p),on:{click(){const a=$('#vAudio');a.currentTime=s;a.play()}}},el('i',{style:'height:'+Math.max(4,p*100)+'%'}))})),
         el('div',{class:'bars-x'},el('span',{text:fmt(0)}),el('span',{text:fmt(au.used)})),el('p',{class:'hint',text:'لەسەر هەر ستوونێک دابگرە بۆ گوێگرتن لەو بەشە.'})]}
-    return verdict({level,score,title,text,reasons:R,extra});
+    const advice=level==='none'?['ئەگەر داوای پارە یان کۆدی کرد، هەر بە کۆدی خێزان یان ژمارە کۆنەکەی دڵنیا ببەوە.']:['پارە مەنێرە و هیچ کۆدێک مەدە.','دایبخە و خۆت پەیوەندی بکە بەو ژمارەیەی پێشتر هەتبوو.','داوای کۆدی خێزان بکە.'];
+    return verdict({level,score,title,text,reasons:R,extra,advice});
+  }
+};
+
+/* ---------- FAMILY CODE ---------- */
+const WORDS='نان ئاو چیا دار گوڵ مانگ خۆر ئەستێرە باران بەفر ڕووبار دەریا بەرد ئاگر هەور سێو هەنار ترێ هەنجیر گوێز بادام شەکر خوێ هەنگوین پەنیر ماست برنج گەنم ئەسپ بزن سەگ پشیلە شێر گورگ ڕێوی کەروێشک کۆتر هەڵۆ ماسی پەپوولە کلیل دەرگا پەنجەرە کورسی مێز چرا کتێب قەڵەم کاغەز کڵاو پێڵاو چاکەت شەمەندەفەر فڕۆکە کەشتی پرد گوند شمشاڵ هێلکە کراس نینۆک پەنجە زەنگ سابوون'.split(' ');
+const Family={
+  A:'0123456789ABCDEFGHJKMNPQRSTVWXYZ',step:60,timer:0,seen:null,
+  now:()=>Math.floor(Date.now()/1000),
+  async mac(code,msg){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode('safeguard-family:'+code),{name:'HMAC',hash:'SHA-256'},false,['sign']);return new Uint8Array(await crypto.subtle.sign('HMAC',k,e.encode(msg)))},
+  async words(code,n){const m=await Family.mac(code,'words:'+n);return[0,1,2].map(i=>WORDS[m[i]&63])},
+  async seal(body){return body+Family.A[(await Family.mac(body,'check'))[0]&31]}, // last letter catches typing mistakes
+  make(){return Family.seal([...crypto.getRandomValues(new Uint8Array(15))].map(b=>Family.A[b&31]).join(''))},
+  clean:s=>s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,''),
+  pretty:c=>c.match(/.{4}/g).join(' '),
+  async valid(s){const c=Family.clean(s);return/^[0-9A-HJKMNP-TV-Z]{16}$/.test(c)&&await Family.seal(c.slice(0,15))===c?c:null},
+  close(){clearInterval(Family.timer);Family.timer=0},
+  open(){Family.close();const c=store.get('sg-family',null);c?Family.live(c):Family.setup()},
+  save(c,fresh){if(!store.set('sg-family',c))return show('#fam',errBox('براوسەرەکەت ڕێگە بە هەڵگرتن نادات. لە دۆخی تایبەت (Private) بچۆ دەرەوە و دووبارە هەوڵ بدەوە.'));Family.live(c,fresh)},
+  setup(){
+    const inp=el('input',{type:'text',class:'ltr',dir:'ltr','aria-label':'کۆدی بەستن',autocomplete:'off',autocapitalize:'characters',spellcheck:'false',placeholder:'XXXX XXXX XXXX XXXX'}),msg=el('div',{'aria-live':'polite'});
+    show('#fam',el('h3',{text:'مۆبایلی یەکەم'}),el('p',{class:'hint',text:'یەک کەس لە خێزانەکە کۆدەکە دروست دەکات.'}),el('div',{class:'row'},el('button',{class:'btn',text:'کۆدی خێزان دروست بکە',on:{click:async()=>Family.save(await Family.make(),true)}})),
+      el('div',{class:'block'},el('h3',{text:'مۆبایلەکانی تر'}),el('p',{text:'کۆدی بەستن لە مۆبایلی یەکەمەوە ڕووبەڕوو وەربگرە و لێرە بینووسە. کۆدێک کە بە نامە یان بە تەلەفۆن بۆت هات، وەریمەگرە.'}),el('div',{style:'margin-top:14px'},inp),el('div',{class:'row'},el('button',{class:'btn line',text:'بیبەستەوە',on:{async click(){const c=await Family.valid(inp.value);c?Family.save(c):show(msg,errBox('کۆدەکە دروست نییە. هەر ١٦ پیتەکە بپشکنە.'))}}})),msg));
+  },
+  live(c,fresh){
+    Family.close();
+    const pair=el('div',{hidden:!fresh},el('p',{class:'hint',text:'ئەم کۆدە لە مۆبایلی هەر ئەندامێکی خێزانەکەت بنووسە. تەنها ڕووبەڕوو، نەک بە واتساپ یان نامە.'}),el('span',{class:'ltr pair',text:Family.pretty(c)}));
+    const face=el('div',{class:'fam'}),del=el('button',{class:'btn line small',text:'لەم مۆبایلە بیسڕەوە',on:{click(){if(del.dataset.sure){store.set('sg-family',null);Family.open()}else{del.dataset.sure=1;del.textContent='دڵنیایت؟ دیسان دایبگرە'}}}});
+    show('#fam',face,el('div',{class:'row'},el('button',{class:'btn small',text:'مۆبایلێکی تر ببەستەوە',on:{click(){pair.hidden=!pair.hidden}}}),del),pair);
+    const tick=async()=>{const t=Family.now(),n=Math.floor(t/Family.step),left=Family.step-t%Family.step;
+      if(Family.seen?.n!==n||Family.seen.c!==c)Family.seen={n,c,w:await Family.words(c,n),old:await Family.words(c,n-1)};
+      const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox','-50 -50 100 100');v.setAttribute('role','img');v.setAttribute('aria-label',ku(left)+' چرکە ماوە');sunParts(v,{score:left/Family.step,lit:'#F6B400',stroke:'#F6B400'});
+      show(face,v,el('ol',{},Family.seen.w.map(w=>el('li',{text:w}))),el('p',{text:'خولەکی پێشوو: '+Family.seen.old.join('، ')}))};
+    tick();Family.timer=setInterval(tick,1000);
   }
 };
 
@@ -1043,7 +1166,7 @@ async function routeFile(f){
 const onFile=(id,fn)=>$(id).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)fn(f)});
 $('#intakeGo').onclick=async()=>{const t=$('#intake').value.trim();if(!t)return $('#intake').focus();await go('link');$('#lText').value=t;Link.run(t)};
 onFile('#intakeFile',routeFile);onFile('#vFile',Voice.set);onFile('#lQr',Link.qr);onFile('#pFile',Photo.run);onFile('#fFile',Files.run);
-$('#vRec').onclick=Voice.record;$('#vGo').onclick=Voice.run;
+$('#vRec').onclick=Voice.record;$('#vGo').onclick=()=>Voice.run(!!$('#vLocal')?.checked);
 $('#cFront').onclick=()=>Cam.start('user');$('#cBack').onclick=()=>Cam.start('environment');$('#cStop').onclick=()=>Cam.stop();$('#cTorch').onclick=()=>Cam.torch(!Cam.torchOn);$('#cDeep').onclick=Cam.deep;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Cam.stop()});
 $('#lGo').onclick=()=>Link.run($('#lText').value);$$('[data-try]').forEach(b=>b.onclick=()=>{$('#lText').value=b.dataset.try;Link.run(b.dataset.try)});
@@ -1053,7 +1176,7 @@ const countPlaces=()=>{const n=$$('#cPlaces input:checked').length;$('#cCount').
 $('#cPlaces').append(...PLACES.map(p=>el('li',{},el('label',{},el('input',{type:'checkbox',on:{change:countPlaces}}),el('span',{text:p})))));countPlaces();
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer?.files?.[0];if(f)routeFile(f)});
 Photo.list();route();
-window.SafeGuard={analyzeLink,analyzeMessage,studyAudio,pickWindows,combine,findPoints,compareTorch,photoMeta,strength,studyFile,skel,punyLabel};
+window.SafeGuard={Family,WORDS,Strong,analyzeLink,analyzeMessage,studyAudio,pickWindows,combine,findPoints,compareTorch,photoMeta,strength,studyFile,skel,punyLabel};
 </script>
 </body>
 </html>
