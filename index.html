@@ -160,6 +160,19 @@ audio{width:100%;margin-top:16px;display:block}
 .err summary{cursor:pointer;margin-top:6px;color:var(--mute)}
 .err{margin-top:16px;padding:14px 18px;background:var(--danger-bg);border-inline-start:6px solid var(--danger);border-radius:12px 4px 4px 12px}
 
+/* model test */
+.state{margin-top:18px;padding:14px 18px;border-radius:12px 4px 4px 12px;border-inline-start:8px solid var(--lv);background:var(--lv-bg)}
+.state b{display:block;color:var(--lv)}
+.truth{border:0;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 26px}
+.truth legend{font-weight:700;padding:0;margin-bottom:6px}
+.truth label{display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer}
+.truth input{width:22px;height:22px;accent-color:var(--safe);margin:0}
+.log{width:100%;border-collapse:collapse;margin-top:14px;font-size:.98rem}
+.log th,.log td{text-align:start;padding:10px 0 10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.log th{color:var(--mute);font-weight:600}
+.log td:first-child{overflow-wrap:anywhere}
+.log td b{color:var(--lv)}
+
 /* family code */
 .fam{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;background:var(--pine);color:var(--on-pine);border-radius:18px;padding:24px clamp(16px,4vw,30px)}
 .fam svg{width:92px;height:92px}
@@ -221,7 +234,7 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
   </div></div>
   <div class="wrap">
     <ul class="tools">
-      <li><a href="#voice"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="9"/><path d="M6 20v8M13 13v22M24 6v36M35 13v22M42 20v8"/></svg><h2>دەنگی AI یان ڕاستەقینە؟</h2><p>فایلی دەنگ یان تۆمارێک بدە بە مۆدێلێک کە بۆ ناسینەوەی دەنگی دروستکراو ڕاهێنراوە.</p></a></li>
+      <li><a href="#voice"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="9"/><path d="M6 20v8M13 13v22M24 6v36M35 13v22M42 20v8"/></svg><h2>دەنگی AI یان ڕاستەقینە؟</h2><p data-live>فایلی دەنگ یان تۆمارێک بدە بە مۆدێلێک کە بۆ ناسینەوەی دەنگی دروستکراو ڕاهێنراوە.</p><p data-test>لە دۆخی تاقیکردنەوەدایە. پشت بە ئەنجامەکەی مەبەستە.</p></a></li>
       <li><a href="#family"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="30" r="7"/><path d="M6 22L24 6l18 16M11 19v23h26V19"/></svg><h2>کۆدی خێزان</h2><p>سێ وشە کە هەر خولەکێک دەگۆڕێن. دەنگ لاسایی دەکرێتەوە، ئەم وشانە نا.</p></a></li>
       <li><a href="#camera"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="14"/><path d="M6 14V6h8M34 6h8v8M42 34v8h-8M14 42H6v-8"/></svg><h2>کامێرای شاراوە</h2><p>بە کامێرای مۆبایلەکەت ژوور بپشکنە بۆ تیشکی ژێرسوور و درەوشانەوەی هاوێنە.</p></a></li>
       <li><a href="#link"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="8"/><path d="M20 30l-5 5a8 8 0 01-11-11l8-8a8 8 0 0111 0M28 18l5-5a8 8 0 0111 11l-8 8a8 8 0 01-11 0"/></svg><h2>لینک، نامە و QR</h2><p>دۆمەینی لاساییکراو، نامەی فێڵ و کۆدی QR پێش کردنەوە بناسەوە.</p></a></li>
@@ -245,7 +258,9 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
 <!-- VOICE -->
 <section class="view" id="v-voice" hidden><div class="tool">
   <h1 tabindex="-1">دەنگی AI یان ڕاستەقینە؟</h1>
-  <p class="lead">فایلێک هەڵبژێرە یان تۆماری بکە. مۆدێلەکە دەنگەکە بەش بە بەش دەپشکنێت و پیشانت دەدات کام بەش گوماناوییە.</p>
+  <p class="lead" data-test>دەنگێک هەڵبژێرە یان تۆماری بکە، پاشان مۆدێلەکەت دابنێ و هەمان دەنگ دووبارە تاقی بکەوە.</p>
+  <div class="state" id="labState" data-test aria-live="polite"></div>
+  <p class="lead" data-live>فایلێک هەڵبژێرە یان تۆماری بکە. مۆدێلەکە دەنگەکە بەش بە بەش دەپشکنێت و پیشانت دەدات کام بەش گوماناوییە.</p>
   <div class="work">
     <div class="row">
       <label class="btn file">فایلی دەنگ هەڵبژێرە<input type="file" id="vFile" accept="audio/*,video/*,.opus,.ogg,.oga,.m4a,.amr"></label>
@@ -255,6 +270,8 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
     <div class="meter" id="vMeter" hidden><i></i></div>
     <div id="vReady" hidden>
       <audio id="vAudio" controls></audio>
+      <fieldset class="truth" data-test><legend>ئەم دەنگە لە ڕاستیدا چییە؟</legend>
+        <label><input type="radio" name="truth" value="real" checked>ڕاستەقینە</label><label><input type="radio" name="truth" value="ai">دەنگی AI</label></fieldset>
       <div class="row"><button class="btn" id="vGo">دەنگەکە بپشکنە</button></div>
       <div data-strong>
         <label class="check"><input type="checkbox" id="vLocal"><span>دەنگەکە مەنێرە، تەنها لە مۆبایلەکەمدا بیپشکنە. مۆدێلەکە بچووکترە و زۆر لاوازترە.</span></label>
@@ -264,6 +281,14 @@ footer p{max-width:1180px;margin:auto;padding:0 var(--gutter)}
     </div>
     <div id="vOut" aria-live="polite"></div>
   </div>
+  <div class="block" data-test>
+    <h3>مۆدێلەکەت لێرە دابنێ</h3>
+    <p>ناو یان لینکی مۆدێلەکە لە Hugging Face بنووسە. تەنها لەم براوسەرەدا کار دەکات، بۆیە کەسی تر نایبینێت.</p>
+    <div style="margin-top:14px"><input type="text" id="labName" class="ltr" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/model" aria-label="ناوی مۆدێلەکە"></div>
+    <div class="row"><button class="btn line" id="labAdd">مۆدێلەکە دابنێ</button></div>
+    <div id="labMsg" aria-live="polite"></div>
+  </div>
+  <div class="block" data-test id="labLog" hidden></div>
   <div class="block">
     <h3>ئەگەر کەسێک بە تەلەفۆن داوای پارەی لێ کردیت</h3>
     <ol class="steps">
@@ -470,7 +495,7 @@ async function shareText(t,btn){
   try{ if(navigator.share){await navigator.share({text:t});return} await navigator.clipboard.writeText(t); btn.textContent='کۆپی کرا'; }
   catch(e){ if(e.name!=='AbortError')btn.textContent='نەکرا، خۆت کۆپی بکە' }
 }
-function show(out,...n){const o=typeof out==='string'?$(out):out;o.replaceChildren(...n);return o}
+function show(out,...n){const o=typeof out==='string'?$(out):out;o.replaceChildren(...n.filter(k=>k!=null&&k!==false));return o}
 function reveal(node){node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 
 /* ---------- views ---------- */
@@ -696,14 +721,17 @@ async function readQr(blob){
 /* The strong check runs on your Hugging Face Space. Write its name here, for example 'dana/safeguard-voice'.
    While it is empty, the site uses the small model inside the browser. */
 const SPACE='';
+/* Test mode: with no model installed every voice is called AI. Set to false when the real model is in place. */
+const TEST=true;
 const Strong={
-  on:/^[\w.-]+\/[\w.-]+$/.test(SPACE), sub:SPACE.toLowerCase().replace(/[^a-z0-9]+/g,'-'),
+  on:/^[\w.-]+\/[\w.-]+$/.test(SPACE), name:'', sub:'',
+  use(n){Strong.name=n;Strong.sub=n.toLowerCase().replace(/[^a-z0-9]+/g,'-')},
   async req(url,opt={},ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
     try{const r=await fetch(url,{...opt,signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{code:r.status===429?'quota':r.status===413?'big':'server'});return opt.text?await r.text():await r.json()}
     catch(e){throw e.code&&typeof e.code==='string'?e:Object.assign(new Error(String(e.message||e)),{code:e.name==='AbortError'?'slow':'net'})}finally{clearTimeout(t)}},
   async wake(say){ // a Space that nobody used for two days is asleep and needs a few minutes
     for(let i=0;i<60;i++){
-      let j;try{j=await Strong.req('https://huggingface.co/api/spaces/'+SPACE,{},9000)}catch(e){return}
+      let j;try{j=await Strong.req('https://huggingface.co/api/spaces/'+Strong.name,{},9000)}catch(e){return}
       if(j.subdomain)Strong.sub=j.subdomain; const st=j.runtime?.stage||'RUNNING';
       if(/^RUNNING/.test(st))return;
       if(/ERROR|PAUSED|STOPPED|DELETING|NO_APP/.test(st))throw Object.assign(new Error('Space: '+st),{code:'down'});
@@ -732,7 +760,9 @@ const Strong={
   },
   why:{quota:'سنووری ڕۆژانەی پشکنینی خۆڕایی بۆ ئەم ئینتەرنێتە تەواو بووە. سبەی دووبارە هەوڵ بدەوە.',busy:'سێرڤەرەکە ئێستا قەرەباڵغە. دوای خولەکێک دووبارە هەوڵ بدەوە.',big:'فایلەکە زۆر گەورەیە. بەشێکی کورتتری لێ ببڕە.',decode:'سێرڤەرەکە نەیتوانی ئەم فایلە بخوێنێتەوە. بیکە بە MP3 یان M4A.',short:'دەنگەکە زۆر کورتە. لانیکەم ٤ چرکە پێویستە.',down:'سێرڤەری پشکنین کوژاوەتەوە.',model:'مۆدێلەکە لەسەر سێرڤەرەکە ئامادە نییە.',slow:'سێرڤەرەکە وەڵامی نەدایەوە. دوای چەند خولەکێک دووبارە هەوڵ بدەوە.',net:'پەیوەندی بە سێرڤەرەوە نەکرا. ئینتەرنێتەکەت بپشکنە.',server:'سێرڤەرەکە هەڵەیەکی تێدابوو. دووبارە هەوڵ بدەوە.'}
 };
+Strong.use(SPACE);
 $$(Strong.on?'[data-local]':'[data-strong]').forEach(e=>e.remove());
+$$(TEST?'[data-live],#v-voice [data-local],#v-voice [data-strong]':'[data-test]').forEach(e=>e.remove());
 const LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
 const MODEL={id:'Tamarillo/voice-deepfake-guard-tiny-en',revision:'a93d93c25ac3f96e57fafc45895dc03a9ca11b6b',warn:.2136,strong:.5883};
 const SR=16000, WIN=4, MAX_SEC=120, MAX_WIN=24;
@@ -748,9 +778,9 @@ function capMemory(ios){
   Object.defineProperty(WebAssembly,'Memory',{value:Capped,configurable:true,writable:true});
 }
 // Shared by the worker and the main-thread fallback.
-async function makeClassifier(lib,id,revision,onProgress){
+async function makeClassifier(lib,id,revision,onProgress,dtypes){
   lib.env.allowLocalModels=false; try{lib.env.backends.onnx.wasm.numThreads=1}catch{} let last;
-  for(const dtype of['fp16','fp32']){
+  for(const dtype of dtypes||['fp16','fp32']){
     try{return await lib.pipeline('audio-classification',id,{dtype,revision,progress_callback:onProgress})}
     catch(e){last=e; if(/fetch|network|load failed|locate file|unauthorized|out of memory|no available backend/i.test(String(e&&e.message)))break}
   }
@@ -761,29 +791,29 @@ const WORKER_SRC=`import * as lib from '${LIB}';
 ${capMemory.toString()}
 capMemory(${IOS});
 ${makeClassifier.toString()}
-const fakeScore=${fakeScore.toString()};
 let clf;
 onmessage=async({data:m})=>{try{
-  if(m.type==='load'){clf=await makeClassifier(lib,m.id,m.revision,p=>postMessage({type:'progress',p:{status:p.status,file:p.file,loaded:p.loaded,total:p.total}}));postMessage({type:'ready'})}
-  else postMessage({type:'score',n:m.n,p:fakeScore(await clf(m.audio,{top_k:2}))});
+  if(m.type==='load'){clf=await makeClassifier(lib,m.id,m.revision,p=>postMessage({type:'progress',p:{status:p.status,file:p.file,loaded:p.loaded,total:p.total}}),m.dtypes);postMessage({type:'ready'})}
+  else postMessage({type:'score',n:m.n,o:await clf(m.audio,{top_k:null})});
 }catch(e){postMessage({type:'error',message:String(e&&e.message||e)})}};
 postMessage({type:'boot'});`;
 const Engine={
   ready:null,
-  load(onProgress){ Engine.onProgress=onProgress; return Engine.ready??=Engine.start().catch(e=>{Engine.ready=null;throw e}) },
-  async start(){
+  load(onProgress,spec=MODEL){ Engine.onProgress=onProgress; if(Engine.id!==spec.id){Engine.worker?.terminate();Engine.worker=Engine.ready=null;Engine.id=spec.id}
+    return Engine.ready??=Engine.start(spec).catch(e=>{Engine.ready=null;throw e}) },
+  async start(spec){
     const prog=p=>Engine.onProgress?.(p);
     try{return await new Promise((ok,no)=>{
-      const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})),{type:'module'}), wait=new Map(); let up=false;
+      const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})),{type:'module'}), wait=new Map(); let up=false; Engine.worker=w;
       w.onerror=e=>{e.preventDefault?.();const er=new Error(e.message||'worker');er.boot=!up;w.terminate();no(er);wait.forEach(x=>x.no(er))};
       w.onmessage=({data:m})=>{
-        if(m.type==='boot'){up=true;w.postMessage({type:'load',id:MODEL.id,revision:MODEL.revision})}
+        if(m.type==='boot'){up=true;w.postMessage({type:'load',id:spec.id,revision:spec.revision,dtypes:spec.dtypes})}
         else if(m.type==='progress')prog(m.p);
         else if(m.type==='ready')ok(audio=>new Promise((ok,no)=>{const n=Math.random();wait.set(n,{ok,no});w.postMessage({type:'run',n,audio})}));
-        else if(m.type==='score'){wait.get(m.n)?.ok(m.p);wait.delete(m.n)}
+        else if(m.type==='score'){wait.get(m.n)?.ok(m.o);wait.delete(m.n)}
         else if(m.type==='error'){const er=new Error(m.message);Engine.ready=null;w.terminate();no(er);wait.forEach(x=>x.no(er));wait.clear()}
       }})}
-    catch(e){ if(!e.boot)throw e; capMemory(IOS); const lib=await import(LIB), clf=await makeClassifier(lib,MODEL.id,MODEL.revision,prog); return async a=>{await sleep(0);return fakeScore(await clf(a,{top_k:2}))} }
+    catch(e){ if(!e.boot)throw e; capMemory(IOS); const lib=await import(LIB), clf=await makeClassifier(lib,spec.id,spec.revision,prog,spec.dtypes); return async a=>{await sleep(0);return clf(a,{top_k:null})} }
   }
 };
 /* iPhone Safari rejects the audio header that .mov files carry. Copy the AAC track, untouched, into a plain M4A (or raw AAC). */
@@ -888,6 +918,7 @@ const Voice={
   },
   stopRec(){const r=Voice.rec;Voice.rec=null;if(r)r.stop()},
   async run(local=false){
+    if(TEST)return Lab.run();
     const strong=Strong.on&&!local,btn=$('#vGo'),out=$('#vOut'),blob=Voice.blob;btn.disabled=true;
     const bar=el('i'),say=el('p',{text:'دەنگەکە دەخوێندرێتەوە'}),pg=el('div',{class:'prog'},el('div',{},bar),say);show(out,pg);
     const step=(w,t)=>{bar.style.width=w*100+'%';if(t)say.textContent=t};
@@ -903,7 +934,7 @@ const Voice={
       }else if(st?.speech){
         let run;try{run=await Engine.load(p=>{if(p.status==='progress'&&p.total>5e6)step(.6*p.loaded/p.total,'مۆدێل دادەبەزێت: '+ku(Math.round(p.loaded/1048576))+' لە '+ku(Math.round(p.total/1048576))+' مێگابایت');else if(p.status==='done')say.textContent='مۆدێل ئامادە دەکرێت'})}
         catch(e){console.error(e);if(!tag)return show(out,errBox('مۆدێلەکە دانەبەزی یان لەم براوسەرەدا کار ناکات، بۆیە هیچ ئەنجامێک نییە. ئینتەرنێتەکەت بپشکنە، پاشان دووبارە هەوڵ بدەوە یان لە کۆمپیوتەرێکەوە تاقی بکەوە.',e))}
-        if(run){const win=pickWindows(au.pcm,st);at=win.map(w=>w[0]/SR);for(let i=0;i<win.length;i++){step(.6+.4*i/win.length,'بەشی '+ku(i+1)+' لە '+ku(win.length)+' دەپشکنرێت');ps.push(await run(au.pcm.slice(...win[i])))}
+        if(run){const win=pickWindows(au.pcm,st);at=win.map(w=>w[0]/SR);for(let i=0;i<win.length;i++){step(.6+.4*i/win.length,'بەشی '+ku(i+1)+' لە '+ku(win.length)+' دەپشکنرێت');ps.push(fakeScore(await run(au.pcm.slice(...win[i]))))}
           if(ps.length)res=combine(ps)}
       }
       Voice.last={ps,res,st,cfg}; show(out,Voice.draw({tag,res,ps,at,st,au,cfg})); reveal(out);
@@ -930,6 +961,78 @@ const Voice={
         el('div',{class:'bars-x'},el('span',{text:fmt(0)}),el('span',{text:fmt(au.used)})),el('p',{class:'hint',text:'لەسەر هەر ستوونێک دابگرە بۆ گوێگرتن لەو بەشە.'})]}
     const advice=level==='none'?['ئەگەر داوای پارە یان کۆدی کرد، هەر بە کۆدی خێزان یان ژمارە کۆنەکەی دڵنیا ببەوە.']:['پارە مەنێرە و هیچ کۆدێک مەدە.','دایبخە و خۆت پەیوەندی بکە بەو ژمارەیەی پێشتر هەتبوو.','داوای کۆدی خێزان بکە.'];
     return verdict({level,score,title,text,reasons:R,extra,advice});
+  }
+};
+
+/* ---------- MODEL TEST ---------- */
+const AI_LABEL=/fake|spoof|synth|generat|clone|deepfake|artificial|machine|\bai\b|\btts\b/i, REAL_LABEL=/real|bona|human|genuine|authentic|natural/i;
+const Lab={
+  get model(){return store.get('sg-model',null)},
+  aiScore(o,pick){ // labels differ between models; pick is the owner's answer when the names say nothing
+    const sum=f=>o.filter(f).reduce((a,x)=>a+x.score,0), clear=x=>AI_LABEL.test(x.label)!==REAL_LABEL.test(x.label);
+    if(pick)return sum(x=>x.label===pick); if(!o.every(clear))throw Object.assign(new Error('labels'),{labels:o.map(x=>x.label)});
+    return o.some(x=>AI_LABEL.test(x.label))?sum(x=>AI_LABEL.test(x.label)):1-sum(x=>REAL_LABEL.test(x.label));
+  },
+  async find(text){ // a Hugging Face name or link -> how to run it
+    const t=text.trim().replace(/^https?:\/\/(www\.)?(huggingface\.co|hf\.co)\//i,''), only=/^spaces\//.test(t), id=(t.replace(/^(spaces|models)\//,'').match(/^[\w.-]+\/[\w.-]+/)||[])[0];
+    if(!id)throw new Error('ناوەکە دەبێت بەم شێوەیە بێت: owner/model');
+    const ask=async u=>{try{return await Strong.req('https://huggingface.co/api/'+u,{},12000)}catch(e){if(/HTTP 40[134]/.test(e.message))return null;throw new Error('پەیوەندی بە Hugging Face نەکرا. ئینتەرنێتەکەت بپشکنە.')}};
+    const m=only?null:await ask('models/'+id+'?blobs=true');
+    if(m){
+      if(m.gated)throw new Error('ئەم مۆدێلە داخراوە و داوای ڕەزامەندی دەکات، بۆیە ماڵپەڕەکە ناتوانێت ڕاستەوخۆ دایبەزێنێت.');
+      const K={'onnx/model_fp16.onnx':'fp16','onnx/model.onnx':'fp32','onnx/model_quantized.onnx':'q8'},f=(m.siblings||[]).filter(x=>K[x.rfilename]).map(x=>{const extra=(m.siblings||[]).find(y=>y.rfilename===x.rfilename+'_data');return{d:K[x.rfilename],size:(x.size||0)+(extra?.size||0)}});
+      if(!f.length)throw new Error('مۆدێلەکە دۆزرایەوە، بەڵام وەشانی براوسەری (ONNX) نییە. ئەم جۆرە تەنها لەسەر سێرڤەر کار دەکات.');
+      const order=['fp16','fp32','q8'],fit=f.filter(x=>x.size<=4e8).sort((a,b)=>order.indexOf(a.d)-order.indexOf(b.d)),best=fit[0]||f.sort((a,b)=>a.size-b.size)[0];
+      return{kind:'model',id,revision:m.sha,dtypes:[best.d],size:best.size};
+    }
+    if(await ask('spaces/'+id))return{kind:'space',id};
+    throw new Error('هیچ مۆدێلێک بەم ناوە نەدۆزرایەوە. ناوەکە لە پەڕەی مۆدێلەکەوە کۆپی بکە.');
+  },
+  async add(){
+    const b=$('#labAdd');b.disabled=true;show('#labMsg',el('p',{class:'hint',text:'بەدوای مۆدێلەکەدا دەگەڕێت'}));
+    try{const m=await Lab.find($('#labName').value);if(!store.set('sg-model',m))throw new Error('براوسەرەکەت ڕێگە بە هەڵگرتن نادات. لە دۆخی تایبەت (Private) بچۆ دەرەوە.');
+      Lab.draw();show('#labMsg',el('p',{class:'hint'},'مۆدێلەکە دانرا. ',m.kind==='space'?'لەمەودوا دەنگەکە دەنێردرێت بۆ ئەم سێرڤەرە.':m.size?'قەبارەی: '+size(m.size)+(m.size>2e8?'. ڕەنگە بۆ مۆبایل قورس بێت، لە کۆمپیوتەر تاقی بکەوە.':'.'):''),Voice.blob?el('div',{class:'row'},el('button',{class:'btn',text:'هەمان دەنگ دووبارە بپشکنە',on:{click:()=>Lab.run()}})):el('p',{class:'hint',text:'ئێستا هەمان دەنگ دووبارە هەڵبژێرە.'}))}
+    catch(e){show('#labMsg',errBox(e.message))}finally{b.disabled=false}
+  },
+  async score(m,blob,step){ // -> {p, limit}
+    let au=null,bad;try{au=await decodeAudio(blob)}catch(e){bad=e} const st=au&&studyAudio(au.pcm);
+    if(st&&!st.speech)throw new Error('لەم دەنگەدا قسەی ڕوون نەدۆزرایەوە.');
+    if(m.kind==='space'){Strong.use(m.id);const x=await Strong.check(blob,au,step);return{p:x.p,limit:x.threshold||.5}}
+    if(!au)throw Object.assign(new Error('ئەم براوسەرە ناتوانێت ئەم فایلە بخوێنێتەوە. بیکە بە MP3 یان M4A.'),{why:bad});
+    let run;try{run=await Engine.load(p=>{if(p.status==='progress'&&p.total>5e6)step(.6*p.loaded/p.total,'مۆدێل دادەبەزێت: '+ku(Math.round(p.loaded/1048576))+' لە '+ku(Math.round(p.total/1048576))+' مێگابایت')},m)}
+    catch(e){throw Object.assign(new Error('مۆدێلەکە لەم براوسەرەدا کار ناکات. ڕەنگە زۆر گەورە بێت یان جۆرەکەی گونجاو نەبێت.'),{why:e})}
+    const win=pickWindows(au.pcm,st),ps=[];for(let i=0;i<win.length;i++){step(.6+.4*i/win.length,'بەشی '+ku(i+1)+' لە '+ku(win.length)+' دەپشکنرێت');ps.push(Lab.aiScore(await run(au.pcm.slice(...win[i])),m.pick))}
+    return{p:combine(ps).p,limit:.5};
+  },
+  async run(){
+    const blob=Voice.blob,out=$('#vOut'),btn=$('#vGo'),m=Lab.model,truth=$('[name=truth]:checked').value;if(!blob)return;btn.disabled=true;
+    const bar=el('i'),say=el('p',{text:'دەنگەکە دەخوێندرێتەوە'});show(out,el('div',{class:'prog'},el('div',{},bar),say));reveal(out);
+    try{
+      const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('');
+      const log=store.get('sg-lab',[]),row=log.find(x=>x.id===id)||{id,name:(blob.name||'تۆمار').slice(0,40)};if(!log.includes(row))log.push(row);row.truth=truth;
+      let ai=true,p=1;
+      if(m){const x=await Lab.score(m,blob,(w,t)=>{bar.style.width=w*100+'%';if(t)say.textContent=t});p=x.p;ai=p>=x.limit;row.after={m:m.id,ai,p}} else row.before=true;
+      store.set('sg-lab',log.slice(-40)); const right=ai===(truth==='ai');
+      show(out,m?verdict({level:ai?'danger':'ok',score:p,title:ai?'مۆدێلەکە دەڵێت: ئەم دەنگە AIـە':'مۆدێلەکە دەڵێت: ئەم دەنگە AI نییە',text:['مۆدێل: ',ltr(m.id)],reasons:[{level:right?'ok':'danger',title:right?'وەڵامەکە دروستە':'وەڵامەکە هەڵەیە',text:truth==='ai'?'تۆ وتت ئەمە دەنگی AIـە.':'تۆ وتت ئەمە دەنگی ڕاستەقینەیە.'},{level:'none',title:'نمرەی AI: '+ku(Math.round(p*100))+' لە ١٠٠',text:null}]})
+        :verdict({level:'danger',score:1,title:'ئەم دەنگە AIـە',text:'تاقیکردنەوە: ئەمە وەڵامی جێگیرە و بۆ هەموو دەنگێک هەر وایە، چونکە هێشتا مۆدێل دانەنراوە.'}));
+      Lab.draw();
+    }catch(e){
+      console.error(e);
+      if(e.labels)show(out,el('div',{class:'err'},'ناوی وەڵامەکانی ئەم مۆدێلە ڕوون نین. لە پەڕەی مۆدێلەکە سەیر بکە و دیاری بکە: کامیان واتای AIـە؟',el('div',{class:'row'},e.labels.map(l=>el('button',{class:'btn line small',on:{click(){store.set('sg-model',{...m,pick:l});Lab.run()}}},ltr(l))))));
+      else show(out,errBox(e.code?Strong.why[e.code]||Strong.why.server:e.message,e.why||(e.code&&e)));
+    }finally{btn.disabled=false}
+  },
+  draw(){
+    if(!TEST)return; const m=Lab.model,st=$('#labState');st.className='state lv-'+(m?'ok':'warn');
+    show(st,el('b',{text:m?'مۆدێل دانراوە':'دۆخی تاقیکردنەوە: مۆدێل نییە'}),m?ltr(m.id):'هەموو دەنگێک بە AI دادەنرێت، تەنانەت ئەگەر ڕاستەقینەش بێت. پشت بەم ئەنجامە مەبەستە.',
+      m&&el('div',{class:'row'},el('button',{class:'btn line small',text:'مۆدێلەکە لاببە',on:{click(){store.set('sg-model',null);show('#labMsg');show('#vOut');Lab.draw()}}})));
+    const log=store.get('sg-lab',[]),box=$('#labLog');box.hidden=!log.length;if(!log.length)return;
+    const say=(ai,truth)=>el('b',{class:'lv-'+(ai===(truth==='ai')?'ok':'danger'),text:(ai?'AI':'AI نییە')+(ai===(truth==='ai')?' ✓':' ✗')}), done=log.filter(x=>x.after&&x.after.m===m?.id), of=t=>{const a=done.filter(x=>x.truth===t);return[a.filter(x=>x.after.ai===(t==='ai')).length,a.length]},[r,R]=of('real'),[a,A]=of('ai');
+    show(box,el('h3',{text:'ئەنجامی تاقیکردنەوەکان'}),el('table',{class:'log'},el('thead',{},el('tr',{},['دەنگ','لە ڕاستیدا','بێ مۆدێل','بە مۆدێل'].map(t=>el('th',{scope:'col',text:t})))),
+      el('tbody',{},log.map(x=>el('tr',{},el('td',{},el('bdi',{text:x.name})),el('td',{text:x.truth==='ai'?'AI':'ڕاستەقینە'}),el('td',{},x.before?say(true,x.truth):'-'),el('td',{},x.after&&x.after.m===m?.id?say(x.after.ai,x.truth):'-'))))),
+      m&&done.length?el('p',{style:'margin-top:16px'},R?'دەنگی ڕاستەقینە: '+ku(r)+' لە '+ku(R)+' دروست. ':'',A?'دەنگی AI: '+ku(a)+' لە '+ku(A)+' دروست.':''):null,
+      m&&done.length&&(!R||!A)?el('p',{class:'hint',text:R?'ئێستا دەنگێکی AIـیش تاقی بکەوە. مۆدێلێک کە بە هەموو دەنگێک بڵێت «AI نییە»، لەم تاقیکردنەوەیە دەردەچێت بەڵام بێ سوودە.':'ئێستا دەنگێکی ڕاستەقینەش تاقی بکەوە. مۆدێلێک کە بە هەموو دەنگێک بڵێت «AI»، بێ سوودە.'}):null,
+      el('div',{class:'row'},el('button',{class:'btn line small',text:'لیستەکە پاک بکەوە',on:{click(){store.set('sg-lab',[]);Lab.draw()}}})));
   }
 };
 
@@ -1175,8 +1278,9 @@ $('#wGen').onclick=async()=>{const p=generate();$('#wText').value=p;$('#wText').
 const countPlaces=()=>{const n=$$('#cPlaces input:checked').length;$('#cCount').textContent=ku(n)+' لە '+ku(PLACES.length)+' شوێن پشکنرا'};
 $('#cPlaces').append(...PLACES.map(p=>el('li',{},el('label',{},el('input',{type:'checkbox',on:{change:countPlaces}}),el('span',{text:p})))));countPlaces();
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer?.files?.[0];if(f)routeFile(f)});
+if(TEST){$('#labAdd').onclick=Lab.add;$('#labName').onkeydown=e=>{if(e.key==='Enter')Lab.add()};Lab.draw()}
 Photo.list();route();
-window.SafeGuard={Family,WORDS,Strong,analyzeLink,analyzeMessage,studyAudio,pickWindows,combine,findPoints,compareTorch,photoMeta,strength,studyFile,skel,punyLabel};
+window.SafeGuard={Lab,Family,WORDS,Strong,analyzeLink,analyzeMessage,studyAudio,pickWindows,combine,findPoints,compareTorch,photoMeta,strength,studyFile,skel,punyLabel};
 </script>
 </body>
 </html>
